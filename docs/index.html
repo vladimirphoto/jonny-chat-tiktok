@@ -211,7 +211,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(
 <section id="app-tour" style="padding-top:40px"><div class="w"><h2 class="fade">Вся программа <span class="g">в одном окне</span></h2>
 <div class="gt fade" id="gt"><button class="on" data-i="live">Эфир</button><button data-i="voice">Озвучка</button><button data-i="widgets">Виджеты</button><button data-i="overlay">Оверлей чата</button><button data-i="kaspi">Донаты Каспи</button></div>
 <p class="gcap fade" id="gcap">Подключите платформы по нику и слушайте чат вслух</p>
-<div class="gframe fade"><img id="gimg" src="img/app-live.webp" alt="Окно программы ЭхоЧат LIVE" loading="lazy" width="1600" height="1084"></div></div></section>
+<div class="gframe fade"><img id="gimg" src="img/app-live.webp" alt="Окно программы ЭхоЧат LIVE" loading="lazy" width="1342" height="991"></div></div></section>
 
 <section id="avatar" style="padding-top:60px"><div class="w"><h2 class="fade">Аватар, который <span class="g">повторяет вас</span> и говорит голосом чата</h2><p class="sub fade">Live2D или VRM-модель двигается вслед за вашим лицом. Сообщение зрителя появляется в облачке над головой. Нажмите «Тест» и посмотрите.</p>
 <div class="avs fade"><div class="avl">
@@ -289,18 +289,20 @@ function status(t,e){fst.textContent=t;fst.className='fst'+(e?' err':'')}
 function draw(){var W=osc.width,H=osc.height;ctx2.clearRect(0,0,W,H);
 if(an){var d=new Uint8Array(an.frequencyBinCount);an.getByteFrequencyData(d);var n=56,bw=W/n;for(var i=0;i<n;i++){var v=d[Math.floor(i*d.length*.6/n)]/255,h=Math.max(6,v*H*.9),g=ctx2.createLinearGradient(0,H,0,0);g.addColorStop(0,'#8b5cf6');g.addColorStop(1,'#ec4899');ctx2.fillStyle=g;ctx2.beginPath();ctx2.roundRect(i*bw+3,(H-h)/2,bw-6,h,4);ctx2.fill()}}
 raf=requestAnimationFrame(draw)}
+function call(text,model){return fetch('https://api.fish.audio/v1/tts',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+TTS.key,'model':model},body:JSON.stringify({text:text,reference_id:sel.value||undefined,format:'mp3',mp3_bitrate:128,normalize:true,language:'ru',latency:'balanced'})})}
+function play(b){var a=new Audio(URL.createObjectURL(b));AC=AC||new (window.AudioContext||window.webkitAudioContext)();var src=AC.createMediaElementSource(a);an=AC.createAnalyser();an.fftSize=256;src.connect(an);an.connect(AC.destination);
+a.onended=function(){status('Готово. Попробуйте другую фразу')};cancelAnimationFrame(raf);draw();AC.resume();status('Играет голос Fish Audio');return a.play()}
 function fish(text){
 status('Синтез голоса…');
-var direct=!!TTS.key;return fetch(direct?'https://api.fish.audio/v1/tts':TTS.endpoint,{method:'POST',headers:direct?{'Content-Type':'application/json','Authorization':'Bearer '+TTS.key,'model':TTS.model}:{'Content-Type':'application/json'},body:JSON.stringify(direct?{text:text,reference_id:sel.value||undefined,format:'mp3',latency:'balanced'}:{text:text,voice:sel.value})}).then(function(r){if(r.status===429)throw new Error('limit');if(r.status===402||r.status===401)throw new Error('pay');if(!r.ok)throw new Error('http');return r.blob()}).then(function(b){
-var a=new Audio(URL.createObjectURL(b));AC=AC||new (window.AudioContext||window.webkitAudioContext)();var src=AC.createMediaElementSource(a);an=AC.createAnalyser();an.fftSize=256;src.connect(an);an.connect(AC.destination);
-a.onended=function(){status('Готово. Попробуйте другую фразу')};cancelAnimationFrame(raf);draw();AC.resume();status('Играет голос Fish Audio');return a.play()})}
+if(!TTS.key){return fetch(TTS.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text,voice:sel.value})}).then(function(r){if(r.status===429)throw new Error('limit');if(!r.ok)throw new Error('http');return r.blob()}).then(play)}
+return call(text,'s2.1-pro').then(function(r){if(r.status===402)return call(text,'s2.1-pro-free');return r}).then(function(r){if(r.status===429)throw new Error('limit');if(!r.ok){var e=new Error('http');e.code=r.status;throw e}return r.blob()}).then(function(b){if(b.size<200)throw new Error('empty');return play(b)})}
 function sys(text){var s=window.speechSynthesis;if(!s){status('Озвучка в этом браузере недоступна',1);return}
 s.cancel();var u=new SpeechSynthesisUtterance(text);u.lang='ru-RU';var v=s.getVoices().filter(function(v){return /^ru/i.test(v.lang)})[0];if(v)u.voice=v;
 var t0=0;cancelAnimationFrame(raf);an=null;(function fake(){var W=osc.width,H=osc.height;ctx2.clearRect(0,0,W,H);for(var i=0;i<56;i++){var h=10+Math.abs(Math.sin(performance.now()/160+i*.5))*H*.5;ctx2.fillStyle='#8b5cf6';ctx2.beginPath();ctx2.roundRect(i*(W/56)+3,(H-h)/2,W/56-6,h,4);ctx2.fill()}raf=requestAnimationFrame(fake)})();
 u.onend=u.onerror=function(){cancelAnimationFrame(raf);ctx2.clearRect(0,0,osc.width,osc.height);status('Демо-режим: системный голос браузера. В программе голоса Fish Audio')};status('Играет системный голос (демо-режим)');s.speak(u)}
 function go(){var t=$('#dm').value.trim();if(!t)return;var now=Date.now();if(now-last<TTS.cooldownMs){status('Подождите пару секунд перед следующей фразой');return}last=now;
 if(!TTS.endpoint&&!TTS.key){sys(t);return}
-fish(t).catch(function(e){if(e.message==='limit'){status('Лимит демо исчерпан. В программе озвучка без лимита',1)}else{status('Fish недоступен, включён системный голос',1);sys(t)}})}
+fish(t).catch(function(e){console.warn('Fish',e);if(e.message==='limit'){status('Лимит демо исчерпан. В программе озвучка без лимита',1)}else{status('Fish не ответил'+(e.code?' (код '+e.code+')':' (браузер заблокировал запрос)')+', включён системный голос',1);sys(t)}})}
 $('#dgo').onclick=go;$('#dm').addEventListener('keydown',function(e){if(e.key==='Enter')go()});
 document.querySelectorAll('.ex button').forEach(function(b){b.onclick=function(){$('#dm').value=b.dataset.m;go()}});
 /* ---- tour ---- */
