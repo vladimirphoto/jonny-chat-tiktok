@@ -182,7 +182,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(
 <section id="voice" style="padding-top:90px"><div class="w"><h2 class="fade">Попробуйте нейро-озвучку <span class="g">Fish Audio</span> прямо здесь</h2><p class="sub fade">Напишите фразу, как будто её отправил зритель, и услышьте голос из программы.</p>
 <div class="fish">
 <div class="fcard fade">
-<p class="lab">Сообщение зрителя</p><div class="inp"><input id="dm" value="Здравствуйте из Алматы! Классный эфир" maxlength="140" aria-label="Сообщение"><button class="btn p" id="dgo" type="button" style="height:52px;padding:0 22px">Озвучить</button></div>
+<p class="lab">Сообщение зрителя</p><div class="inp"><input id="dm" value="Здравствуйте из Алматы! Классный эфир" maxlength="120" aria-label="Сообщение"><button class="btn p" id="dgo" type="button" style="height:52px;padding:0 22px">Озвучить</button></div>
 <div class="ex"><button data-m="Привет, Светлана! Как настроение?">Приветствие</button><button data-m="Отправил розу, прочитай мой ник!">Подарок</button><button data-m="Стример, а кот у тебя настоящий?">Вопрос</button><button data-m="Спасибо за эфир, всем хорошего вечера">Прощание</button></div>
 <p class="lab">Голос</p><select id="dv" aria-label="Голос"></select>
 <canvas id="osc" width="800" height="220"></canvas>
@@ -263,7 +263,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(
 /* ===== Настройки демо-озвучки Fish Audio =====
    endpoint: адрес прокси (папка tts-worker), ключ хранится в Worker и в страницу не попадает.
    voices: id голосов Fish (reference_id). Пока пусто, демо говорит системным голосом браузера. */
-var TTS={endpoint:'',voices:[{id:'',name:'Светлана · женский, мягкий'},{id:'',name:'Дмитрий · мужской, уверенный'},{id:'',name:'Ава · женский, живой'},{id:'',name:'Эмма · женский, дружелюбный'},{id:'',name:'Артём · мужской, глубокий'}],cooldownMs:4000};
+var TTS={endpoint:'',key:'sk-fish-ntg7WQtmhhlNDscYr2ZqgNmwZvVGJ3lKZbyOlECcz3z4ZEf5t',model:'s2.1-pro',voices:[{id:'aea35143103e4d91b403460d4790b814',name:'Голос 1 · из каталога Fish'},{id:'6d257b418a6d43b69f874ab16b8dcf98',name:'Голос 2 · из каталога Fish'}],cooldownMs:5000};
 </script>
 <script>
 (function(){
@@ -291,7 +291,7 @@ if(an){var d=new Uint8Array(an.frequencyBinCount);an.getByteFrequencyData(d);var
 raf=requestAnimationFrame(draw)}
 function fish(text){
 status('Синтез голоса…');
-return fetch(TTS.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text,voice:sel.value})}).then(function(r){if(r.status===429)throw new Error('limit');if(!r.ok)throw new Error('http');return r.blob()}).then(function(b){
+var direct=!!TTS.key;return fetch(direct?'https://api.fish.audio/v1/tts':TTS.endpoint,{method:'POST',headers:direct?{'Content-Type':'application/json','Authorization':'Bearer '+TTS.key,'model':TTS.model}:{'Content-Type':'application/json'},body:JSON.stringify(direct?{text:text,reference_id:sel.value||undefined,format:'mp3',latency:'balanced'}:{text:text,voice:sel.value})}).then(function(r){if(r.status===429)throw new Error('limit');if(r.status===402||r.status===401)throw new Error('pay');if(!r.ok)throw new Error('http');return r.blob()}).then(function(b){
 var a=new Audio(URL.createObjectURL(b));AC=AC||new (window.AudioContext||window.webkitAudioContext)();var src=AC.createMediaElementSource(a);an=AC.createAnalyser();an.fftSize=256;src.connect(an);an.connect(AC.destination);
 a.onended=function(){status('Готово. Попробуйте другую фразу')};cancelAnimationFrame(raf);draw();AC.resume();status('Играет голос Fish Audio');return a.play()})}
 function sys(text){var s=window.speechSynthesis;if(!s){status('Озвучка в этом браузере недоступна',1);return}
@@ -299,7 +299,7 @@ s.cancel();var u=new SpeechSynthesisUtterance(text);u.lang='ru-RU';var v=s.getVo
 var t0=0;cancelAnimationFrame(raf);an=null;(function fake(){var W=osc.width,H=osc.height;ctx2.clearRect(0,0,W,H);for(var i=0;i<56;i++){var h=10+Math.abs(Math.sin(performance.now()/160+i*.5))*H*.5;ctx2.fillStyle='#8b5cf6';ctx2.beginPath();ctx2.roundRect(i*(W/56)+3,(H-h)/2,W/56-6,h,4);ctx2.fill()}raf=requestAnimationFrame(fake)})();
 u.onend=u.onerror=function(){cancelAnimationFrame(raf);ctx2.clearRect(0,0,osc.width,osc.height);status('Демо-режим: системный голос браузера. В программе голоса Fish Audio')};status('Играет системный голос (демо-режим)');s.speak(u)}
 function go(){var t=$('#dm').value.trim();if(!t)return;var now=Date.now();if(now-last<TTS.cooldownMs){status('Подождите пару секунд перед следующей фразой');return}last=now;
-if(!TTS.endpoint){sys(t);return}
+if(!TTS.endpoint&&!TTS.key){sys(t);return}
 fish(t).catch(function(e){if(e.message==='limit'){status('Лимит демо исчерпан. В программе озвучка без лимита',1)}else{status('Fish недоступен, включён системный голос',1);sys(t)}})}
 $('#dgo').onclick=go;$('#dm').addEventListener('keydown',function(e){if(e.key==='Enter')go()});
 document.querySelectorAll('.ex button').forEach(function(b){b.onclick=function(){$('#dm').value=b.dataset.m;go()}});
