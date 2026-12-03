@@ -1,214 +1,245 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ЭхоЧат LIVE — чат вашего стрима читают живые голоса</title>
-<meta name="description" content="Озвучка чата TikTok LIVE, Twitch, YouTube и Kick, виджеты для OBS, оверлей, аватар по камере и донаты на экране. Lite бесплатно, Pro от 5 000 ₸ в месяц.">
-<meta name="theme-color" content="#0a0a11">
+<title>ЭхоЧат LIVE — мультистриминг и нейро-озвучка чата</title>
+<meta name="description" content="Чаты TikTok, Twitch, YouTube и Kick в одной ленте, нейро-озвучка Fish Audio, виджеты для OBS, аватар с облачком, донаты Каспи и DonationAlerts, анонсы в Telegram. Lite бесплатно, Pro от 5 000 ₸ в месяц.">
+<meta name="theme-color" content="#0b0912">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ЭхоЧат LIVE — чат вашего стрима читают живые голоса">
-<meta property="og:description" content="Озвучка чата, оверлей, виджеты для OBS, аватар по камере и донаты на экране. Lite бесплатно, 3 дня полный доступ.">
+<meta property="og:title" content="ЭхоЧат LIVE — один чат на четыре платформы, один голос">
+<meta property="og:description" content="Мультистриминг до 4 платформ, нейро-озвучка, виджеты, аватар, донаты Каспи.">
 <meta property="og:image" content="https://vladimirphoto.github.io/jonny-chat-tiktok/img/og.png">
 <meta property="og:url" content="https://vladimirphoto.github.io/jonny-chat-tiktok/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
 <link rel="canonical" href="https://vladimirphoto.github.io/jonny-chat-tiktok/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ЭхоЧат LIVE","operatingSystem":"Windows, macOS","applicationCategory":"MultimediaApplication","description":"Озвучка чата TikTok LIVE, Twitch, YouTube и Kick, оверлей, виджеты для OBS, аватар по камере, донаты Каспи и DonationAlerts.","offers":[{"@type":"Offer","name":"Lite","price":"0","priceCurrency":"KZT"},{"@type":"Offer","name":"Pro, подписка на 30 дней","price":"5000","priceCurrency":"KZT"}]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ЭхоЧат LIVE","operatingSystem":"Windows, macOS","applicationCategory":"MultimediaApplication","description":"Мультистриминг до 4 платформ (TikTok, Twitch, YouTube, Kick), нейро-озвучка чата, виджеты для OBS, аватар, донаты Каспи и DonationAlerts.","offers":[{"@type":"Offer","name":"Lite","price":"0","priceCurrency":"KZT"},{"@type":"Offer","name":"Pro, подписка на 30 дней","price":"5000","priceCurrency":"KZT"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700;900&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0a0a11;--bg2:#101019;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);--tx:#ecebf5;--mut:#8c8aa3;--dim:#5f5d78;--a:#8b5cf6;--b:#ec4899;--c:#22d3ee;--ok:#34d399;--grad:linear-gradient(135deg,#8b5cf6,#ec4899);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-behavior:smooth;scroll-padding-top:calc(84px + env(safe-area-inset-top,0px))}
+:root{color-scheme:dark;--bg:#0b0912;--s1:#13101e;--s2:#1a1629;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);--tx:#efedf8;--mut:#9391ab;--dim:#65637e;--a:#8b5cf6;--b:#ec4899;--c:#22d3ee;--ok:#34d399;--tt:#25f4ee;--tw:#a970ff;--yt:#ff4e45;--kk:#53fc18;--grad:linear-gradient(120deg,#8b5cf6,#ec4899);--disp:"Unbounded","Manrope",system-ui,sans-serif}
 *,*::before,*::after{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{background:var(--bg);color:var(--tx);font:400 16px/1.6 "Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(10,10,17,.85);z-index:90}
-a{color:inherit;text-decoration:none}.w{max-width:1160px;margin:0 auto;padding:0 24px}
-em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:sh 6s linear infinite}@keyframes sh{to{background-position:-200% 0}}
-/* mesh bg */
-.mesh{position:absolute;inset:-100px 0 auto;height:900px;z-index:-1;overflow:hidden;pointer-events:none;mask-image:linear-gradient(#000 55%,transparent)}
-.mesh i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:fl 14s ease-in-out infinite alternate}
-.mesh i:nth-child(1){width:520px;height:520px;background:#8b5cf6;left:8%;top:60px}.mesh i:nth-child(2){width:460px;height:460px;background:#ec4899;right:6%;top:120px;animation-delay:-5s}.mesh i:nth-child(3){width:380px;height:380px;background:#22d3ee;left:42%;top:260px;opacity:.3;animation-delay:-9s}
-@keyframes fl{to{transform:translate(60px,40px) scale(1.15)}}
-.mesh::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(closest-side at 50% 30%,#000,transparent);opacity:.7}
+a{color:inherit;text-decoration:none}img{max-width:100%}
+.w{max-width:1200px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:2px solid var(--c);outline-offset:3px;border-radius:6px}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:-.03em;line-height:1.08}
+h2{font-size:clamp(28px,4.4vw,52px);max-width:900px}
+.sub{color:var(--mut);margin-top:18px;max-width:620px;font-size:18px}
+section{padding:110px 0;position:relative}
 /* nav */
-.nav{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:30px;padding:8px 8px 8px 22px;border:1px solid var(--line2);border-radius:999px;background:rgba(16,16,25,.6);backdrop-filter:blur(18px);width:min(920px,calc(100% - 24px));justify-content:space-between}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}.logo i{width:26px;height:26px;border-radius:8px;background:var(--grad);display:grid;place-items:center}.logo i::after{content:"";width:10px;height:10px;border-radius:50%;background:#0a0a11}
-.links{display:flex;gap:26px;font-size:14px;color:var(--mut)}.links a:hover{color:var(--tx)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 26px;border-radius:999px;font:700 14.5px "Manrope",sans-serif;border:1px solid var(--line2);color:var(--tx);background:rgba(255,255,255,.02);cursor:pointer;transition:.25s}
-.btn:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.07)}
-.btn.p{background:var(--tx);color:#0a0910;border-color:transparent}.btn.p:hover{background:#fff;box-shadow:0 10px 50px rgba(139,92,246,.6);transform:translateY(-2px)}.nav .btn{height:40px;padding:0 20px}
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:80;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:8px 8px 8px 18px;border:1px solid var(--line2);border-radius:999px;background:rgba(19,16,30,.7);backdrop-filter:blur(18px);width:min(980px,calc(100% - 24px))}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:15px}
+.links{display:flex;gap:22px;font-size:14px;color:var(--mut)}.links a:hover{color:var(--tx)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 26px;border-radius:14px;font:700 15px "Manrope",sans-serif;border:1px solid var(--line2);color:var(--tx);background:rgba(255,255,255,.03);cursor:pointer;transition:.25s}
+.btn:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.08)}
+.btn.p{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 12px 40px -12px rgba(236,72,153,.7)}.btn.p:hover{transform:translateY(-2px);box-shadow:0 18px 50px -10px rgba(236,72,153,.9)}
+.nav .btn{height:40px;padding:0 20px;border-radius:999px}
 /* hero */
-.hero{position:relative;text-align:center;padding:150px 0 40px}
-.tag{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:var(--mut);border:1px solid var(--line2);border-radius:999px;padding:7px 16px;background:rgba(255,255,255,.03);backdrop-filter:blur(8px)}.tag b{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok);animation:pu 1.6s infinite}@keyframes pu{50%{opacity:.3}}
-h1{font-size:clamp(42px,8vw,92px);line-height:1;letter-spacing:-.045em;font-weight:800;margin:28px auto 24px;max-width:980px}
-.lead{font-size:clamp(17px,2vw,21px);color:var(--mut);max-width:640px;margin:0 auto 36px}
-.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.note{margin-top:20px;font-size:13px;color:var(--dim)}
-.stage{position:relative;max-width:980px;margin:80px auto 0;perspective:1400px}
-.app{position:relative;border:1px solid var(--line2);border-radius:22px;background:linear-gradient(180deg,#171320,#0b0911);box-shadow:0 80px 140px -40px rgba(139,92,246,.5),0 0 0 1px rgba(255,255,255,.03) inset;text-align:left;overflow:hidden;transform:rotateX(6deg);transition:transform .4s ease;transform-origin:50% 100%}
-.bar{display:flex;align-items:center;gap:7px;padding:14px 18px;border-bottom:1px solid var(--line)}.bar i{width:10px;height:10px;border-radius:50%;background:#2c2839}.bar span{margin-left:auto;font-size:12px;color:var(--ok);display:inline-flex;align-items:center;gap:6px}.bar span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok);animation:pu 1.6s infinite}
-.sbar{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}.sbar div{padding:14px 20px;border-right:1px solid var(--line)}.sbar div:last-child{border:0}.sbar small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}.sbar b{font-size:22px;font-weight:800;letter-spacing:-.02em}
-.body{display:grid;grid-template-columns:1.5fr 1fr}.feed{padding:20px;display:flex;flex-direction:column;justify-content:flex-end;gap:9px;border-right:1px solid var(--line);overflow:hidden;height:320px}
-.m{font-size:14px;padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);max-width:90%;animation:in .5s ease both}.m u{text-decoration:none;font-weight:700;color:var(--a);margin-right:8px}.m.g u{color:var(--b)}.m.x{opacity:.45;border-color:rgba(248,113,113,.4)}.m.x::after{content:" · отфильтровано";font-size:11px;color:#f87171}@keyframes in{from{opacity:0;transform:translateY(10px)}}
-.voice{padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}.vh{display:flex;align-items:center;gap:12px}.av{width:44px;height:44px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:800;color:#0a0910}.vh b{display:block;line-height:1.2}.vh small{color:var(--mut);font-size:12px}
-.wave{display:flex;align-items:center;gap:4px;height:60px}.wave i{flex:1;border-radius:3px;background:var(--grad);height:12%;animation:wv 1.1s ease-in-out infinite}@keyframes wv{50%{height:92%}}.say{font-size:13px;color:var(--mut);min-height:40px;margin-top:10px}
-.fc{position:absolute;z-index:3;padding:14px 18px;border-radius:16px;background:rgba(20,17,31,.78);backdrop-filter:blur(14px);border:1px solid var(--line2);box-shadow:0 30px 60px rgba(0,0,0,.5);font-size:13px;text-align:left;animation:bob 6s ease-in-out infinite alternate}
-.fc b{display:block;font-size:20px;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.fc small{color:var(--mut);display:block}
-.fc.a{left:-50px;top:30%}.fc.b{right:-40px;top:14%;animation-delay:-2s}.fc.c{right:-30px;bottom:12%;animation-delay:-4s}@keyframes bob{to{transform:translateY(-16px)}}
-.mq{margin-top:90px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}.mq div{display:flex;gap:56px;width:max-content;animation:mq 30s linear infinite;color:var(--dim);font-weight:700;font-size:18px;letter-spacing:-.01em}.mq span{white-space:nowrap}@keyframes mq{to{transform:translateX(-50%)}}
-/* sections */
-section{padding:120px 0;position:relative}.eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--a);font-weight:700;margin-bottom:16px}
-h2{font-size:clamp(32px,5vw,58px);line-height:1.05;letter-spacing:-.04em;font-weight:800;max-width:800px}.sub{color:var(--mut);margin-top:18px;max-width:580px;font-size:18px}
-/* demo */
-.demo{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line2);border-radius:28px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));box-shadow:0 60px 120px -50px rgba(139,92,246,.4)}
-.dl{padding:36px;border-right:1px solid var(--line)}.dr{padding:36px;background:#09070f;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:380px}
-.lab{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:700;margin:0 0 10px}
-.inp{display:flex;gap:10px}.inp input{flex:1;min-width:0;height:50px;border-radius:14px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--tx);padding:0 16px;font:500 15px "Manrope",sans-serif;outline:0}.inp input:focus{border-color:var(--a);box-shadow:0 0 0 4px rgba(139,92,246,.2)}.inp .btn{height:50px;border-radius:14px;padding:0 22px}
-.ex{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 26px}.ex button,.sw label{font:500 13px "Manrope",sans-serif;color:#d9d6e6;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;transition:.2s}.ex button:hover{border-color:var(--line2);background:rgba(255,255,255,.08)}
-.sw{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}.sw input{display:none}.sw input:checked+label{background:rgba(139,92,246,.2);border-color:var(--a);color:#fff}
-select{width:100%;height:46px;border-radius:12px;border:1px solid var(--line2);background:#14111d;color:var(--tx);padding:0 12px;font:500 14px "Manrope",sans-serif}
-.out{display:flex;flex-direction:column;gap:10px}.res{font-size:14px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);animation:in .4s both}.res.ok{border-color:rgba(94,234,212,.45)}.res.no{border-color:rgba(248,113,113,.45);color:#fca5a5}.res small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px;color:var(--ok);font-weight:700}.res.no small{color:#f87171}
-.dwave{display:flex;align-items:center;gap:3px;height:56px}.dwave i{flex:1;border-radius:3px;background:var(--grad);height:8%;transition:height .15s}.dwave.on i{animation:wv .9s ease-in-out infinite}
-/* bento */
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:60px}
-.card{position:relative;grid-column:span 2;border:1px solid var(--line);border-radius:26px;padding:30px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));overflow:hidden;transition:border-color .3s,transform .3s}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(139,92,246,.16),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}.card:hover::before{opacity:1}.card:hover{border-color:var(--line2)}
-.card.w3{grid-column:span 3}.card.w4{grid-column:span 4}.card h3{font-size:22px;letter-spacing:-.025em;margin:14px 0 8px}.card p{color:var(--mut);font-size:15px;max-width:460px}
-.pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;padding:3px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--mut)}.pill.pro{color:#0a0910;background:var(--grad);border-color:transparent}
-.viz{margin-top:24px;min-height:150px;position:relative}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{font-size:13px;padding:7px 13px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:#d9d6e6}.chip.h{background:var(--grad);color:#0a0910;border-color:transparent;font-weight:700}
-.lb{position:relative;height:168px}.lb div{position:absolute;left:0;right:0;height:48px;display:flex;align-items:center;gap:12px;padding:0 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);transition:top .8s cubic-bezier(.7,0,.2,1)}.lb div:first-child{border-color:rgba(236,72,153,.6);box-shadow:0 0 30px rgba(236,72,153,.2)}
-.lb i{width:30px;height:30px;border-radius:50%;flex:none}.lb b{flex:1;font-size:14px}.lb span{color:var(--mut);font-size:13px}
-.face{width:104px;height:104px;border-radius:50%;margin:6px auto 0;background:var(--grad);position:relative;box-shadow:0 0 70px rgba(236,72,153,.45);animation:hd 5s ease-in-out infinite}@keyframes hd{25%{transform:rotate(-6deg) translateX(-6px)}75%{transform:rotate(6deg) translateX(6px)}}
-.face::before,.face::after{content:"";position:absolute;top:38px;width:12px;height:18px;border-radius:50%;background:#0a0910;animation:bl 4s infinite}.face::before{left:30px}.face::after{right:30px}@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
-.mouth{position:absolute;left:50%;bottom:24px;width:26px;height:10px;margin-left:-13px;border-radius:0 0 20px 20px;background:#0a0910;animation:mo 1.2s infinite}@keyframes mo{50%{height:3px}}
-.bub{display:block;width:max-content;max-width:100%;margin:14px auto 0;font-size:13px;background:rgba(255,255,255,.07);border:1px solid var(--line2);border-radius:14px;padding:8px 14px}
-.pin{font-size:13px;padding:10px 14px;border-radius:12px;background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.45);margin-bottom:10px}.pin small{display:block;color:var(--a);font-weight:800;font-size:11px;letter-spacing:.06em}
-.don{position:relative;display:grid;place-items:center;height:150px}.dt{padding:16px 26px;border-radius:18px;text-align:center;min-width:220px;transition:all .4s;animation:bob 3s ease-in-out infinite alternate}.dt b{display:block;font-size:30px;letter-spacing:-.03em}.dt small{font-size:13px;opacity:.8}
-.dt.std{background:#17131f;border:1px solid var(--line2)}.dt.std b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.dt.neon{background:#05030a;border:2px solid #22d3ee;box-shadow:0 0 30px #22d3ee88,inset 0 0 20px #22d3ee33;color:#a5f3fc}.dt.neon b{text-shadow:0 0 14px #22d3ee}
-.dt.min{background:#fff;color:#111;border-radius:6px}.dt.min b{font-weight:600}
-.dt.party{background:linear-gradient(135deg,#f472b6,#fb923c,#facc15);color:#2a0a1a;box-shadow:0 20px 60px rgba(236,72,153,.5)}.dt.party::after{content:"🎉";position:absolute;right:calc(50% - 130px);top:6px;font-size:24px}
-.dsw{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.dsw button{font:600 12px "Manrope",sans-serif;color:var(--mut);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}.dsw button.on{background:var(--tx);color:#0a0910;border-color:transparent}
-.snd{display:grid;gap:8px}.snd div{display:flex;justify-content:space-between;font-size:13px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}.snd b{color:var(--ok);font-weight:600}
-/* stats */
-.band{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-block:1px solid var(--line);margin-top:20px}.band div{padding:46px 20px;text-align:center;border-right:1px solid var(--line)}.band div:last-child{border:0}.band b{display:block;font-size:clamp(40px,6vw,72px);letter-spacing:-.05em;font-weight:800;line-height:1}.band span{color:var(--mut);font-size:14px}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}.step{padding:34px;border:1px solid var(--line);border-radius:26px;background:rgba(255,255,255,.02)}.step span{font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.step h3{font-size:22px;letter-spacing:-.02em;margin:18px 0 8px}.step p{color:var(--mut);font-size:15px}
-/* pricing */
-.promo{margin-top:44px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border:1px solid rgba(236,72,153,.45);background:linear-gradient(90deg,rgba(236,72,153,.12),rgba(236,72,153,.06));border-radius:20px;padding:18px 26px}.promo p{font-size:15px}.promo p b{color:var(--b)}
-.cd{display:flex;gap:10px}.cd div{min-width:62px;text-align:center;padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid var(--line)}.cd b{display:block;font-size:22px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.cd small{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px;align-items:stretch}
-.plan{border:1px solid var(--line);border-radius:28px;padding:38px;background:rgba(255,255,255,.02);display:flex;flex-direction:column}
-.plan.pro{border:1px solid transparent;background:linear-gradient(#11111a,#11111a) padding-box,linear-gradient(140deg,#8b5cf6,#f472b6,#fb923c) border-box;box-shadow:0 50px 120px -40px rgba(139,92,246,.6);transform:translateY(-12px)}
-.plan h3{font-size:13px;color:var(--mut);font-weight:800;letter-spacing:.1em}.price{font-size:54px;font-weight:800;letter-spacing:-.045em;margin:12px 0 2px;line-height:1}.price small{font-size:17px;color:var(--mut);font-weight:600;margin-left:6px;letter-spacing:0}.price s{font-size:24px;color:var(--dim);font-weight:600;margin-right:10px}
-.pd{color:var(--dim);font-size:14px;margin-bottom:26px;min-height:44px}.plan ul{list-style:none;padding:0;display:grid;gap:12px;margin-bottom:32px;font-size:14.5px;flex:1}.plan li{display:flex;gap:11px;color:#dcd9e8}
-.plan li::before,.mx td.y::before{content:"";flex:none;width:16px;height:16px;margin-top:4px;border-radius:50%;background:rgba(255,255,255,.14) center/9px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5.2l2 2L8 3' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}.plan.pro li::before,.mx td.y::before{background-color:#8b5cf6}.plan .btn{width:100%}
-.mxw{margin-top:48px;border:1px solid var(--line);border-radius:24px;overflow-x:auto}.mx{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}.mx th,.mx td{padding:15px 22px;text-align:center;border-bottom:1px solid var(--line)}.mx th:first-child,.mx td:first-child{text-align:left;color:#dcd9e8}.mx th{font-size:12px;letter-spacing:.1em;color:var(--mut);background:rgba(255,255,255,.03)}.mx tr:last-child td{border:0}.mx td.y::before{display:inline-block;vertical-align:middle;margin:0}.mx td.n{color:var(--dim)}
-.faq{margin-top:48px;max-width:800px;border-top:1px solid var(--line)}details{border-bottom:1px solid var(--line);padding:24px 0}summary{cursor:pointer;list-style:none;font-size:18px;font-weight:700;display:flex;justify-content:space-between;gap:20px}summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--a);font-size:26px;line-height:1;transition:.3s}details[open] summary::after{transform:rotate(45deg)}details p{color:var(--mut);margin-top:12px;font-size:15px}
-.final{text-align:center;overflow:hidden}.final .mesh{inset:auto 0 -200px;top:auto;height:700px;mask-image:linear-gradient(transparent,#000 50%)}.final h2{margin:0 auto;font-size:clamp(38px,7vw,80px)}.final .cta{margin-top:40px}.author{color:var(--mut);max-width:560px;margin:28px auto 0;font-size:15px}
-footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(--dim)}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}footer a{margin-left:20px}footer a:hover{color:var(--tx)}
-.fade{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.fade.v{opacity:1;transform:none}
-@media(max-width:940px){.links{display:none}section{padding:84px 0}.hero{padding-top:120px}.demo,.steps,.plans{grid-template-columns:1fr}.dl{border-right:0;border-bottom:1px solid var(--line)}.bento{grid-template-columns:1fr}.card,.card.w3,.card.w4{grid-column:auto}.body{grid-template-columns:1fr}.feed{border-right:0;border-bottom:1px solid var(--line);height:280px}.sbar{grid-template-columns:repeat(2,1fr)}.sbar div:nth-child(2){border-right:0}.sbar div:nth-child(-n+2){border-bottom:1px solid var(--line)}.fc{display:none}.app{transform:none}.band{grid-template-columns:repeat(2,1fr)}.band div:nth-child(2){border-right:0}.band div:nth-child(-n+2){border-bottom:1px solid var(--line)}.plan.pro{transform:none}.nav{gap:10px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fade{opacity:1;transform:none}}
-.gt{display:flex;gap:8px;flex-wrap:wrap;margin-top:34px}.gt button{font:600 14px "Manrope",sans-serif;color:var(--mut);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:10px 20px;cursor:pointer;transition:.2s}.gt button:hover{color:var(--tx);border-color:var(--line2)}.gt button.on{background:var(--grad);color:#fff;border-color:transparent}
-.gcap{color:var(--mut);margin:18px 0 22px;font-size:16px;min-height:26px}.gframe{border:1px solid var(--line2);border-radius:22px;overflow:hidden;box-shadow:0 60px 120px -40px rgba(139,92,246,.5);background:#0a0a11}.gframe img{display:block;width:100%;height:auto;transition:opacity .25s}
-.logo{font-size:17px}
-.dt.aurora{background:linear-gradient(135deg,#0f766e,#6d28d9,#be185d);background-size:200% 200%;animation:bob 3s ease-in-out infinite alternate,au 6s linear infinite;border:1px solid rgba(255,255,255,.25);color:#fff;box-shadow:0 20px 60px rgba(109,40,217,.5)}@keyframes au{50%{background-position:100% 100%}}
-.dt.eq{background:#0b0b12;border:1px solid var(--line2);color:#fff;position:relative;overflow:hidden;padding-bottom:30px}.dt.eq::after{content:"";position:absolute;left:14px;right:14px;bottom:8px;height:14px;background:repeating-linear-gradient(90deg,#22d3ee 0 4px,transparent 4px 9px);animation:eqa .8s ease-in-out infinite alternate;transform-origin:bottom;mask-image:linear-gradient(90deg,#000,#000)}@keyframes eqa{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
-.dt.crystal{background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(10px);color:#fff;box-shadow:0 0 40px rgba(34,211,238,.35),inset 0 0 24px rgba(255,255,255,.12)}
-.dt.orbit{background:#0b0b12;border:1px solid var(--line2);color:#fff;position:relative}.dt.orbit::before{content:"";position:absolute;inset:-9px;border-radius:26px;border:2px solid transparent;border-top-color:#8b5cf6;border-right-color:#ec4899;animation:ro 2.4s linear infinite}@keyframes ro{to{transform:rotate(360deg)}}
-.dt.aurora b,.dt.eq b,.dt.crystal b,.dt.orbit b{background:none;-webkit-text-fill-color:#fff}
-
-/* 7.6.7 additions */
-.plat{display:grid;grid-template-columns:1fr 1fr;gap:10px}.plat div{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-weight:700;font-size:15px}.plat i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}.plat small{margin-left:auto;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--dim)}
-.avc{display:grid;place-items:center;min-height:190px;position:relative}.avc img{height:170px;width:auto;margin-top:10px;-webkit-mask-image:radial-gradient(ellipse 64% 76% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 64% 76% at 50% 50%,#000 60%,transparent 100%)}
-.bub2{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:2;width:max-content;max-width:100%;background:#fff;color:#1d1b2b;border-radius:14px;padding:7px 14px;font-size:13px;font-weight:600;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}.bub2::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:2px}
-.avs{margin-top:56px;display:grid;grid-template-columns:1fr 1.05fr;gap:28px;align-items:start}.avl,.avp{min-width:0}
-.avul{list-style:none;padding:0;display:grid;gap:14px}.avul li{padding-left:22px;position:relative;color:var(--mut);font-size:15.5px}.avul li::before{content:"";position:absolute;left:0;top:.7em;width:12px;height:4px;border-radius:2px;background:var(--grad)}.avul b{color:var(--tx);font-weight:700}
-.avc2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.avc2 label{display:grid;gap:6px;font-size:12px;color:var(--dim);font-weight:700;letter-spacing:.06em;text-transform:uppercase}.avc2 input[type=color]{width:100%;height:42px;border:1px solid var(--line2);border-radius:12px;background:rgba(255,255,255,.04);padding:3px;cursor:pointer}.avc2 input[type=range]{width:100%;accent-color:#ec4899;height:42px}
-.avp{border:1px solid var(--line2);border-radius:26px;background:linear-gradient(180deg,#171320,#0b0911);padding:22px;box-shadow:0 60px 120px -50px rgba(139,92,246,.5)}
-.avp-h{display:flex;align-items:center;justify-content:space-between;gap:12px}.avp-h b{font-size:18px;letter-spacing:-.01em}.avp-h b::before{content:"";display:inline-block;width:18px;height:4px;border-radius:2px;background:var(--b);margin-right:10px;vertical-align:middle;position:relative;top:-1px}
-.avp-b{display:inline-flex;gap:8px}.avp-b i,.avp-b em{font-style:normal;background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:10px;padding:5px 12px;font-size:13px;font-weight:700;color:var(--tx);-webkit-text-fill-color:var(--tx);animation:none}.avp-b i{border-color:rgba(139,92,246,.6);background:rgba(139,92,246,.16)}
+.hero{padding:150px 0 70px;overflow:hidden}
+.hero .bg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.hero .bg i{position:absolute;border-radius:50%;filter:blur(100px);opacity:.5}
+.hero .bg i:nth-child(1){width:560px;height:560px;background:#6d3fe0;left:-120px;top:40px}.hero .bg i:nth-child(2){width:480px;height:480px;background:#d4287f;right:-80px;top:160px;opacity:.38}.hero .bg i:nth-child(3){width:340px;height:340px;background:#0aa5c2;left:46%;top:-80px;opacity:.22}
+.hero .bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000,transparent);opacity:.6}
+.hg{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 8px;border:1px solid var(--line2);border-radius:999px;background:rgba(255,255,255,.04);font-size:13.5px;font-weight:600}
+.badge b{display:inline-flex;gap:3px}.badge b svg{width:18px;height:18px}
+h1{font-size:clamp(34px,5.2vw,64px);margin:26px 0 22px;font-weight:900;line-height:1.04}
+.lead{font-size:18.5px;color:var(--mut);max-width:560px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}.note{margin-top:18px;font-size:13px;color:var(--dim)}
+/* console */
+.con{border:1px solid var(--line2);border-radius:24px;background:linear-gradient(180deg,#171325,#0e0b17);box-shadow:0 70px 120px -50px rgba(139,92,246,.6);overflow:hidden}
+.con-h{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.con-h strong{font-size:14px;font-weight:700}.con-h strong small{display:block;font-weight:500;color:var(--dim);font-size:12px}
+.pt{display:flex;gap:8px;flex-wrap:wrap}
+.pt button{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px;border-radius:11px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--mut);font:700 13px "Manrope",sans-serif;cursor:pointer;transition:.2s}
+.pt button svg{width:16px;height:16px;opacity:.45;transition:.2s}
+.pt button[aria-pressed=true]{color:var(--tx);border-color:var(--pc);background:color-mix(in srgb,var(--pc) 16%,transparent);box-shadow:0 0 22px -6px var(--pc)}
+.pt button[aria-pressed=true] svg{opacity:1}
+.cnt{display:flex;align-items:center;gap:8px;padding:10px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.cnt i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pu 1.6s infinite}@keyframes pu{50%{opacity:.35}}
+.cnt b{color:var(--tx)}.cnt em{margin-left:auto;font-style:normal;font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--grad);color:#fff;opacity:0;transition:.3s}.cnt em.on{opacity:1}
+.feed{height:292px;padding:14px 16px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;overflow:hidden}
+.msg{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid var(--line);animation:in .45s both;font-size:14px;line-height:1.35}
+.msg svg{width:17px;height:17px;flex:none;margin-top:2px}.msg b{margin-right:7px}.msg.say{border-color:rgba(236,72,153,.55);background:rgba(236,72,153,.09)}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.speak{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid var(--line);background:rgba(0,0,0,.25)}
+.speak small{font-size:12px;color:var(--dim);display:block;line-height:1.2}.speak span{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:230px}
+.bars{display:flex;align-items:center;gap:3px;height:34px;flex:1}.bars i{flex:1;max-width:5px;border-radius:3px;background:var(--grad);height:14%;animation:wv 1s ease-in-out infinite}@keyframes wv{50%{height:95%}}
+/* strip */
+.strip{padding:0 0 20px}.strip .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);font-weight:700;font-size:14px;color:#d8d5e8}
+.chip svg{width:17px;height:17px}.chip.k{color:#fff}
+/* fish */
+.hg>*,.fish>*,.dn>*,.tg>*,.avs>*{min-width:0}
+.fish{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:center;margin-top:50px}
+.fcard{border:1px solid var(--line2);border-radius:26px;padding:28px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));box-shadow:0 60px 120px -60px rgba(34,211,238,.35)}
+.lab{font-size:13px;color:var(--dim);font-weight:700;margin:0 0 8px}
+.inp{display:flex;gap:10px}.inp input,select{flex:1;min-width:0;height:52px;border-radius:14px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--tx);padding:0 16px;font:500 15px "Manrope",sans-serif;outline:0}
+.inp input:focus,select:focus{border-color:var(--a);box-shadow:0 0 0 4px rgba(139,92,246,.2)}select{width:100%;background:#15111f}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}.ex button,.dsw button{font:600 13px "Manrope",sans-serif;color:#d9d6e6;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;transition:.2s}.ex button:hover,.dsw button:hover{border-color:var(--line2);background:rgba(255,255,255,.09)}
+canvas#osc{width:100%;height:110px;display:block;margin-top:22px;border-radius:16px;background:#09070f;border:1px solid var(--line)}
+.fst{margin-top:12px;font-size:13px;color:var(--mut);min-height:20px}.fst.err{color:#fca5a5}
+.fl{list-style:none;padding:0;display:grid;gap:16px}.fl li{padding-left:24px;position:relative;color:var(--mut)}.fl li::before{content:"";position:absolute;left:0;top:.72em;width:12px;height:4px;border-radius:2px;background:var(--grad)}.fl b{color:var(--tx)}
+/* widgets */
+.wg{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:56px}
+.wt{position:relative;grid-column:span 4;border:1px solid var(--line);border-radius:26px;padding:22px;background:radial-gradient(120% 90% at 50% 0%,#1b1630 0%,#0f0c18 70%);overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,transform .3s}
+.wt:hover{border-color:var(--line2);transform:translateY(-4px)}
+.wt.s6{grid-column:span 6}.wt.s8{grid-column:span 8}.wt.s3{grid-column:span 3}
+.wt .pic{flex:1;display:grid;place-items:center;min-height:200px;padding:6px 0 18px}
+.wt .pic img{max-height:330px;width:auto;max-width:100%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+.wt.s8 .pic img,.wt.s6 .pic img{max-height:300px}
+.wt h3{font-size:17px;letter-spacing:-.02em}.wt p{color:var(--mut);font-size:14px;margin-top:6px}
+.pill{display:inline-block;align-self:flex-start;font:800 11px "Manrope";padding:3px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--mut);margin-bottom:10px}.pill.pro{color:#fff;background:var(--grad);border-color:transparent}
+.also{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+/* tour */
+.gt{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 0}.gt button{font:700 14px "Manrope",sans-serif;color:var(--mut);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px 18px;cursor:pointer;transition:.2s}.gt button:hover{color:var(--tx)}.gt button.on{background:var(--grad);color:#fff;border-color:transparent}
+.gcap{color:var(--mut);margin:16px 0 20px;min-height:26px}.gframe{border:1px solid var(--line2);border-radius:22px;overflow:hidden;box-shadow:0 60px 120px -40px rgba(139,92,246,.5);background:#0a0a11}.gframe img{display:block;width:100%;height:auto;transition:opacity .25s}
+/* avatar */
+.avs{margin-top:50px;display:grid;grid-template-columns:1fr 1.05fr;gap:32px;align-items:start}.avl,.avp{min-width:0}
+.avc2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.avc2 label{display:grid;gap:6px;font-size:13px;color:var(--dim);font-weight:700}.avc2 input[type=color]{width:100%;height:42px;border:1px solid var(--line2);border-radius:12px;background:rgba(255,255,255,.04);padding:3px;cursor:pointer}.avc2 input[type=range]{width:100%;accent-color:#ec4899;height:42px}
+.avp{border:1px solid var(--line2);border-radius:26px;background:linear-gradient(180deg,#171320,#0b0911);padding:22px;box-shadow:0 60px 120px -50px rgba(236,72,153,.4)}
+.avp-h{display:flex;align-items:center;justify-content:space-between;gap:12px}.avp-h b{font-size:18px}.avp-h b::before{content:"";display:inline-block;width:18px;height:4px;border-radius:2px;background:var(--b);margin-right:10px;vertical-align:middle}
+.avp-b{display:inline-flex;gap:8px}.avp-b i,.avp-b span{font-style:normal;background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:10px;padding:5px 12px;font-size:13px;font-weight:700}.avp-b i{border-color:rgba(139,92,246,.6);background:rgba(139,92,246,.16)}
 .avp-s{font-size:12.5px;color:var(--dim);margin:8px 0 14px}
 .avst{position:relative;aspect-ratio:4/3.2;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,#1b2a3d 0%,#2a1f3d 55%,#3a2038 100%)}
 .avst img{position:absolute;left:50%;bottom:0;height:70%;width:auto;transform:translateX(-50%);-webkit-mask-image:radial-gradient(ellipse 62% 74% at 50% 52%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 62% 74% at 50% 52%,#000 62%,transparent 100%)}.avst img.talk{animation:avb .5s ease-in-out infinite alternate}@keyframes avb{to{transform:translateX(-50%) translateY(-6px)}}
-.avb{position:absolute;left:50%;top:6%;z-index:2;transform:translateX(-50%);width:min(var(--w,300px),92%);background:var(--bg,#fff);color:var(--fg,#1d1b2b);border-radius:20px;padding:10px 18px 14px;text-align:center;line-height:1.25;font-size:var(--fs,20px);box-shadow:0 12px 34px -12px rgba(0,0,0,.7);transition:opacity .3s,transform .3s}.avb::after{content:"";position:absolute;left:50%;bottom:-9px;width:18px;height:18px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:3px}.avb.off{opacity:0;transform:translateX(-50%) translateY(10px)}
-.avn{display:block;font-size:.65em;font-weight:800;color:#8b5cf6;margin-bottom:2px}
-.news{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}.news>div{padding:26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01))}.news span{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;padding:3px 10px;border-radius:999px;background:var(--grad);color:#0a0910}.news b{display:block;font-size:19px;letter-spacing:-.02em;margin:14px 0 6px}.news p{color:var(--mut);font-size:14.5px}
-@media(max-width:940px){.avs,.news{grid-template-columns:1fr}.avc2{grid-template-columns:1fr}}
+.avb{position:absolute;left:50%;top:6%;z-index:2;transform:translateX(-50%);width:min(var(--w,300px),92%);background:var(--bg,#fff);color:var(--fg,#1d1b2b);border-radius:20px;padding:10px 18px 14px;text-align:center;line-height:1.25;font-size:var(--fs,20px);box-shadow:0 12px 34px -12px rgba(0,0,0,.7);transition:opacity .3s,transform .3s}.avb::after{content:"";position:absolute;left:50%;bottom:-9px;width:18px;height:18px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:3px}.avb.off{opacity:0;transform:translateX(-50%) translateY(10px)}.avn{display:block;font-size:.65em;font-weight:800;color:#8b5cf6;margin-bottom:2px}
+/* donations */
+.dn{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;margin-top:50px}
+.stage{border:1px solid var(--line2);border-radius:26px;background:radial-gradient(100% 100% at 50% 0%,#1f1836,#0c0913);padding:34px 20px;display:grid;place-items:center;min-height:300px;position:relative;overflow:hidden}
+.dt{padding:18px 30px;border-radius:20px;text-align:center;min-width:250px;transition:all .4s;animation:bob 3s ease-in-out infinite alternate}.dt b{display:block;font-size:34px;letter-spacing:-.03em;font-family:var(--disp)}.dt small{font-size:13px;opacity:.85;display:block}@keyframes bob{to{transform:translateY(-10px)}}
+.dt.aurora{background:linear-gradient(135deg,#0f766e,#6d28d9,#be185d);background-size:200% 200%;animation:bob 3s ease-in-out infinite alternate,au 6s linear infinite;border:1px solid rgba(255,255,255,.25);color:#fff;box-shadow:0 20px 60px rgba(109,40,217,.5)}@keyframes au{50%{background-position:100% 100%}}
+.dt.eq{background:#0b0b12;border:1px solid var(--line2);color:#fff;position:relative;overflow:hidden;padding-bottom:34px}.dt.eq::after{content:"";position:absolute;left:14px;right:14px;bottom:8px;height:14px;background:repeating-linear-gradient(90deg,#22d3ee 0 4px,transparent 4px 9px);animation:eqa .8s ease-in-out infinite alternate;transform-origin:bottom}@keyframes eqa{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.dt.crystal{background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(10px);color:#fff;box-shadow:0 0 40px rgba(34,211,238,.35),inset 0 0 24px rgba(255,255,255,.12)}
+.dt.orbit{background:#0b0b12;border:1px solid var(--line2);color:#fff;position:relative}.dt.orbit::before{content:"";position:absolute;inset:-9px;border-radius:28px;border:2px solid transparent;border-top-color:#8b5cf6;border-right-color:#ec4899;animation:ro 2.4s linear infinite}@keyframes ro{to{transform:rotate(360deg)}}
+.dsw{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}.dsw button.on{background:var(--tx);color:#0a0910;border-color:transparent}
+.how{display:grid;gap:10px;margin-top:24px}.how div{padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);font-size:14.5px;color:var(--mut)}.how b{color:var(--tx)}
+/* telegram */
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.tgc{max-width:400px;margin:0 auto;border-radius:22px;background:#17212b;border:1px solid rgba(255,255,255,.1);padding:16px;box-shadow:0 50px 100px -40px rgba(34,150,230,.4)}
+.tgc .hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}.tgc .hd i{width:38px;height:38px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font:800 15px "Manrope";font-style:normal}.tgc .hd b{display:block;font-size:14px;line-height:1.2}.tgc .hd small{color:#7d8e9f;font-size:12px}
+.tgm{background:#233140;border-radius:6px 16px 16px 16px;padding:14px 16px;font-size:14.5px;line-height:1.5}.tgm img{width:100%;border-radius:10px;margin-bottom:10px;display:block}.tgm p{margin:0 0 4px}.tgb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.tgb span{text-align:center;padding:9px;border-radius:9px;background:rgba(255,255,255,.08);font-size:13px;font-weight:600}.tgb span svg{width:14px;height:14px;vertical-align:-2px;margin-right:5px}
+/* pricing */
+.promo{margin-top:40px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border:1px solid rgba(236,72,153,.45);background:linear-gradient(90deg,rgba(236,72,153,.13),rgba(236,72,153,.05));border-radius:20px;padding:18px 26px}.promo p b{color:var(--b)}
+.cd{display:flex;gap:10px}.cd div{min-width:64px;text-align:center;padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid var(--line)}.cd b{display:block;font:700 22px var(--disp);font-variant-numeric:tabular-nums}.cd small{font-size:11px;color:var(--dim)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px;align-items:stretch}
+.plan{border:1px solid var(--line);border-radius:28px;padding:36px;background:rgba(255,255,255,.02);display:flex;flex-direction:column}
+.plan.pro{border:1px solid transparent;background:linear-gradient(#12101c,#12101c) padding-box,linear-gradient(140deg,#8b5cf6,#f472b6,#fb923c) border-box;box-shadow:0 50px 120px -40px rgba(139,92,246,.6);transform:translateY(-12px)}
+.plan h3{font:800 13px "Manrope";color:var(--mut);letter-spacing:.04em}.price{font:700 44px var(--disp);letter-spacing:-.04em;margin:14px 0 4px;line-height:1.1;white-space:nowrap}.price small{font:600 16px "Manrope";color:var(--mut);margin-left:6px;letter-spacing:0}.price s{font-size:22px;color:var(--dim);margin-right:10px}
+.pd{color:var(--dim);font-size:14px;margin-bottom:24px;min-height:44px}.plan ul{list-style:none;padding:0;display:grid;gap:11px;margin-bottom:30px;font-size:14.5px;flex:1}.plan li{display:flex;gap:11px;color:#dcd9e8}
+.plan li::before{content:"";flex:none;width:16px;height:16px;margin-top:4px;border-radius:50%;background:rgba(255,255,255,.14) center/9px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5.2l2 2L8 3' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}.plan.pro li::before{background-color:#8b5cf6}.plan .btn{width:100%}
+.mxw{margin-top:44px;border:1px solid var(--line);border-radius:24px;overflow-x:auto}.mx{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}.mx th,.mx td{padding:14px 22px;text-align:center;border-bottom:1px solid var(--line)}.mx th:first-child,.mx td:first-child{text-align:left;color:#dcd9e8}.mx th{font-size:13px;color:var(--mut);background:rgba(255,255,255,.03)}.mx tr:last-child td{border:0}.mx td.y{color:var(--ok);font-weight:800}.mx td.n{color:var(--dim)}
+.news{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}.news>div{padding:24px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.025)}.news span{display:inline-block;font:800 12px "Manrope";padding:3px 10px;border-radius:999px;background:var(--grad);color:#fff}.news b{display:block;font-size:18px;margin:12px 0 6px;font-family:var(--disp);font-weight:500;letter-spacing:-.02em}.news p{color:var(--mut);font-size:14.5px}
+.faq{margin-top:44px;max-width:820px;border-top:1px solid var(--line)}details{border-bottom:1px solid var(--line);padding:22px 0}summary{cursor:pointer;list-style:none;font-size:18px;font-weight:700;display:flex;justify-content:space-between;gap:20px}summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--a);font-size:26px;line-height:1;transition:.3s}details[open] summary::after{transform:rotate(45deg)}details p{color:var(--mut);margin-top:12px;font-size:15px}
+.final{text-align:center;overflow:hidden}.final h2{margin:0 auto;font-size:clamp(32px,6vw,68px)}.final .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(--dim)}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}footer a{margin-left:20px}footer a:hover{color:var(--tx)}
+.fade{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.fade.v{opacity:1;transform:none}
+@media(max-width:980px){.links{display:none}section{padding:80px 0}.hero{padding-top:120px}.hg,.fish,.avs,.dn,.tg,.plans,.news{grid-template-columns:1fr}.wg{grid-template-columns:1fr 1fr}.wt,.wt.s6,.wt.s8,.wt.s3{grid-column:span 1}.plan.pro{transform:none}.avc2{grid-template-columns:1fr}}
+@media(max-width:620px){.wg{grid-template-columns:1fr}.hero{padding-top:110px}.price{font-size:36px}.speak span{max-width:140px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fade{opacity:1;transform:none}}
 </style></head><body>
-<nav class="nav"><a class="logo" href="#top"><img src="img/icon.png" alt="" width="30" height="30" style="border-radius:9px;display:block">ЭхоЧат LIVE</a><div class="links"><a href="#demo">Демо</a><a href="#features">Возможности</a><a href="#avatar">Аватар</a><a href="#plans">Тарифы</a><a href="#faq">Вопросы</a></div><a class="btn p" href="https://github.com/vladimirphoto/jonny-chat-tiktok/releases/latest/download/EchoChat-LIVE-Setup.exe">Скачать</a></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-tt" viewBox="0 0 24 24"><path fill="#fff" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9a7.3 7.3 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/></symbol>
+<symbol id="i-yt" viewBox="0 0 24 24"><path fill="#ff4e45" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></symbol>
+<symbol id="i-kk" viewBox="0 0 24 24"><path fill="#53fc18" d="M3 2h6v7h2V7h2V5h2V2h6v7h-2v2h-2v2h2v2h2v7h-6v-3h-2v-2h-2v-2h-2v7H3z"/></symbol>
+<symbol id="i-tw" viewBox="0 0 24 24"><path fill="#a970ff" d="M4 2 2.5 6v14H8v2.5h3L13.5 20H18l3.5-3.5V2H4zm15.5 13-2.5 2.5h-4.5L10 20v-2.5H6V4h13.5v11zM16 7.5h-2v5h2v-5zm-5 0H9v5h2v-5z"/></symbol>
+<symbol id="i-tg" viewBox="0 0 24 24"><path fill="#4cb3f5" d="M21.4 3.6 2.9 10.7c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.5c.2.6.4.8.8.8s.6-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.5.2 1.7-.8l3-14.3c.3-1.2-.4-1.7-1-1.5zM9 13.7l9.5-6c.4-.3.8-.1.5.2l-7.7 7-.3 3.2-2-4.4z"/></symbol>
+</defs></svg>
 
-<header class="hero" id="top"><div class="mesh"><i></i><i></i><i></i></div><div class="w">
-<span class="tag"><b></b>Версия 7.6.7 · Windows и Mac</span>
-<h1>Чат вашего стрима читают <em>живые голоса</em></h1>
-<p class="lead">Озвучка, оверлей, виджеты, аватар с облачком над головой и донаты на экране эфира. TikTok, Twitch, YouTube и Kick. Одна программа вместо пяти.</p>
-<div class="cta"><a class="btn p" href="https://github.com/vladimirphoto/jonny-chat-tiktok/releases/latest/download/EchoChat-LIVE-Setup.exe">Скачать для Windows</a><a class="btn" href="https://github.com/vladimirphoto/jonny-chat-tiktok/releases/latest">Для Mac (M1 и новее)</a></div>
-<p class="note">Без регистрации · первые 3 дня всё открыто · Lite бесплатно навсегда</p>
-<div class="stage" id="stage" aria-hidden="true">
-<div class="fc a"><small>Подарок</small><b>Роза ×5</b>Marina_KZ</div>
-<div class="fc b"><small>Донат на экране</small><b>12 500 ₸</b>Айдос А.</div>
-<div class="fc c"><small>Закреплено</small><b>Розыгрыш в конце</b>до конца эфира</div>
-<div class="app" id="app"><img src="img/app-live.webp" alt="Окно программы ЭхоЧат LIVE: вкладка «Эфир»" width="1600" height="1081" style="display:block;width:100%;height:auto"></div></div>
-<div class="mq"><div><span>TikTok LIVE</span><span>Twitch</span><span>YouTube</span><span>Kick</span><span>OBS Studio</span><span>TikTok LIVE Studio</span><span>Каспи</span><span>DonationAlerts</span><span>Telegram</span><span>Live2D</span><span>VRM</span><span>Fish Audio</span><span>TikTok LIVE</span><span>Twitch</span><span>YouTube</span><span>Kick</span><span>OBS Studio</span><span>TikTok LIVE Studio</span><span>Каспи</span><span>DonationAlerts</span><span>Telegram</span><span>Live2D</span><span>VRM</span><span>Fish Audio</span></div></div>
-</div></header>
+<nav class="nav"><a class="logo" href="#top"><img src="img/icon.png" alt="" width="30" height="30" style="border-radius:9px;display:block">ЭхоЧат LIVE</a><div class="links"><a href="#multi">Платформы</a><a href="#voice">Озвучка</a><a href="#widgets">Виджеты</a><a href="#avatar">Аватар</a><a href="#donations">Донаты</a><a href="#plans">Тарифы</a></div><a class="btn p" href="https://github.com/vladimirphoto/jonny-chat-tiktok/releases/latest/download/EchoChat-LIVE-Setup.exe">Скачать</a></nav>
 
-<section id="demo"><div class="w"><div class="eyebrow fade">Попробуйте сами</div><h2 class="fade">Напишите сообщение — <em>услышьте</em> результат</h2><p class="sub fade">Мини-версия озвучки прямо в браузере. Голос здесь системный, в программе нейро-голоса.</p>
-<div class="demo fade"><div class="dl">
-<p class="lab">Сообщение зрителя</p><div class="inp"><input id="dm" value="Здравствуйте из Алматы! Классный эфир" maxlength="140" aria-label="Сообщение"><button class="btn p" id="dgo">Озвучить</button></div>
-<div class="ex"><button data-m="Привет, Светлана! 🔥">Приветствие</button><button data-m="!команда в чат">Команда</button><button data-m="Заходи на https://spam.link">Ссылка</button><button data-m="@streamer как зовут вашего кота?">Упоминание</button></div>
-<p class="lab">Фильтры озвучки</p><div class="sw"><input type="checkbox" id="f1" checked><label for="f1">Не озвучивать команды</label><input type="checkbox" id="f2" checked><label for="f2">Не озвучивать ссылки</label><input type="checkbox" id="f3" checked><label for="f3">Вырезать @упоминания</label><input type="checkbox" id="f4" checked><label for="f4">Убрать эмодзи</label></div>
-<p class="lab">Голос</p><select id="dv"><option>Загрузка голосов…</option></select></div>
-<div class="dr"><div><p class="lab">Лента чата</p><div class="out" id="dout"><div class="res"><small>Ожидание</small>Нажмите «Озвучить»</div></div></div><div class="dwave" id="dw"></div></div></div></div></section>
+<header class="hero" id="top"><div class="bg"><i></i><i></i><i></i></div><div class="w"><div class="hg">
+<div>
+<span class="badge"><b><svg><use href="#i-tt"/></svg><svg><use href="#i-tw"/></svg><svg><use href="#i-yt"/></svg><svg><use href="#i-kk"/></svg></b>Мультистриминг до 4 платформ одновременно</span>
+<h1>Весь чат стрима <span class="g">в одной ленте и одним голосом</span></h1>
+<p class="lead">ЭхоЧат LIVE собирает TikTok, Twitch, YouTube и Kick в один чат, читает его нейро-голосом и выводит в эфир донаты, топы, таймер и аватар с облачком над головой.</p>
+<div class="cta"><a class="btn p" href="https://github.com/vladimirphoto/jonny-chat-tiktok/releases/latest/download/EchoChat-LIVE-Setup.exe">Скачать для Windows</a><a class="btn" href="#voice">Послушать голос</a></div>
+<p class="note">Версия 7.6.7 · Windows и Mac · первые 3 дня всё открыто · Lite бесплатно навсегда</p>
+</div>
+<div class="con" id="multi" role="group" aria-label="Демо мультистриминга">
+<div class="con-h"><strong>Единая лента<small>Включайте платформы и смотрите, как чаты сливаются</small></strong>
+<div class="pt" id="pt">
+<button type="button" aria-pressed="true" style="--pc:#25f4ee" data-p="tt"><svg><use href="#i-tt"/></svg>TikTok</button>
+<button type="button" aria-pressed="true" style="--pc:#a970ff" data-p="tw"><svg><use href="#i-tw"/></svg>Twitch</button>
+<button type="button" aria-pressed="true" style="--pc:#ff4e45" data-p="yt"><svg><use href="#i-yt"/></svg>YouTube</button>
+<button type="button" aria-pressed="true" style="--pc:#53fc18" data-p="kk"><svg><use href="#i-kk"/></svg>Kick</button></div></div>
+<div class="cnt"><i></i><span>В эфире <b id="pn">4 из 4</b> платформ</span><em id="pmax">до 4 сразу</em></div>
+<div class="feed" id="feed" aria-live="off"></div>
+<div class="speak"><div><small>Озвучивается сейчас</small><span id="sp">Ждём сообщение…</span></div><div class="bars" id="hb"></div></div>
+</div></div></div></header>
 
-<section style="padding-top:20px"><div class="w"><div class="band fade"><div><b data-n="8">0</b><span>нейро-голосов бесплатно</span></div><div><b data-n="4">0</b><span>платформы: TikTok, Twitch, YouTube, Kick</span></div><div><b data-n="8">0</b><span>дизайнов оповещений</span></div><div><b data-n="3">0</b><span>дня полного доступа</span></div></div></div></section>
+<section class="strip"><div class="w"><div class="row">
+<span class="chip"><svg><use href="#i-tt"/></svg>TikTok LIVE</span><span class="chip"><svg><use href="#i-tw"/></svg>Twitch</span><span class="chip"><svg><use href="#i-yt"/></svg>YouTube</span><span class="chip"><svg><use href="#i-kk"/></svg>Kick</span>
+<span class="chip">DonationAlerts</span><span class="chip">Донаты Каспи</span><span class="chip"><svg><use href="#i-tg"/></svg>Анонсы в Telegram</span><span class="chip">OBS Studio</span><span class="chip">TikTok LIVE Studio</span><span class="chip">Fish Audio</span></div></div></section>
 
-<section id="app-tour" style="padding:20px 0 70px"><div class="w"><div class="eyebrow fade">Программа изнутри</div><h2 class="fade">Так выглядит <em>ЭхоЧат LIVE</em></h2>
-<div class="gt fade" id="gt"><button class="on" data-i="live">Эфир</button><button data-i="voice">Озвучка</button><button data-i="widgets">Виджеты</button><button data-i="overlay">Оверлей чата</button><button data-i="kaspi">Донаты Каспи</button></div>
-<p class="gcap fade" id="gcap">Подключись к TikTok LIVE и слушай чат вслух</p>
-<div class="gframe fade"><img id="gimg" src="img/app-live.webp" alt="Окно программы ЭхоЧат LIVE" loading="lazy" width="1600" height="1081"></div></div></section>
-<section id="features" style="padding-top:60px"><div class="w"><div class="eyebrow fade">Возможности</div><h2 class="fade">Всё, что нужно стримеру, <em>в одном окне</em></h2>
-<div class="bento">
-<div class="card w4 fade"><span class="pill">FREE</span><h3>Озвучка живыми голосами</h3><p>Сообщения, подарки, подписки и донаты читаются отдельно. Свой голос для каждой платформы: TikTok, Twitch, YouTube и Kick, личные голоса для зрителей, голос по уровню фан-клуба, фильтры мата, ссылок, команд и повторов.</p><div class="viz"><div class="chips"><span class="chip h">Светлана</span><span class="chip">Дмитрий</span><span class="chip">Ава</span><span class="chip">Эмма</span><span class="chip">Вивьен</span><span class="chip">Эндрю</span><span class="chip">Брайан</span><span class="chip">Реми</span></div><div class="wave" style="margin-top:22px;height:50px" id="wave2"></div></div></div>
-<div class="card fade"><span class="pill pro">PRO</span><h3>Аватар по камере</h3><p>2D Live2D и 3D VRM, а сообщение чата появляется в облачке над головой. Видео остаётся на вашем компьютере.</p><div class="viz avc"><span class="bub2">Здравствуйте из Алматы!</span><img src="img/avatar.webp" alt="Аватар Live2D с облачком сообщения" width="250" height="263" loading="lazy"></div></div>
-<div class="card w3 fade"><span class="pill pro">PRO</span><h3>Топ лайков и подарков</h3><p>Кто обгоняет лидера, тот выходит на первое место с анимацией. Ссылка для OBS и TikTok LIVE Studio.</p><div class="viz"><div class="lb" id="lb"></div></div></div>
-<div class="card w3 fade"><span class="pill pro">PRO</span><h3>Донаты Каспи и DonationAlerts</h3><p>Выберите дизайн плашки: нажмите на кнопку.</p><div class="viz"><div class="don"><div class="dt aurora" id="dt"><small>Донат на экране</small><b>12 500 ₸</b><small>Айдос А.</small></div></div><div class="dsw" id="dsw"><button class="on" data-d="aurora">Аврора</button><button data-d="eq">Эквалайзер</button><button data-d="crystal">Кристалл</button><button data-d="orbit">Орбита</button></div></div></div>
-<div class="card w3 fade"><span class="pill pro">PRO</span><h3>Оверлей чата поверх всех окон</h3><p>Как чат в TikTok LIVE Studio: LIVE-таймер, счётчики, общая лента TikTok и Twitch. Закреп сообщений на время или до конца эфира.</p><div class="viz"><div class="pin"><small>ЗАКРЕПЛЕНО · 14:58</small>Розыгрыш в конце эфира, не уходите!</div><div class="m g" style="animation:none"><u>Aidos</u>Привет, Светлана!</div></div></div>
-<div class="card w3 fade"><span class="pill pro">PRO</span><h3>Звуки стрима</h3><p>Каждый подарок и каждая сумма доната получают свой звук. Своя библиотека, до 5 МБ на файл.</p><div class="viz"><div class="snd"><div>Подарок «Роза»<b>→ звук</b></div><div>Донат от 5 000 ₸<b>→ фанфары</b></div><div>Новая подписка<b>→ «спасибо» голосом</b></div></div></div></div>
-<div class="card w3 fade"><span class="pill pro">PRO</span><h3>Четыре платформы в одном чате</h3><p>TikTok и Twitch открыты в Lite. YouTube подключается по нику канала, Kick через официальный вход. У каждой платформы свой голос озвучки.</p><div class="viz"><div class="plat"><div style="--c:#25f4ee"><i></i>TikTok<small>Lite</small></div><div style="--c:#9146ff"><i></i>Twitch<small>Lite</small></div><div style="--c:#ff3d3d"><i></i>YouTube<small>Pro</small></div><div style="--c:#53fc18"><i></i>Kick<small>Pro</small></div></div></div></div>
-<div class="card w3 fade"><span class="pill pro">PRO</span><h3>Топ донатов</h3><p>Каспи и DonationAlerts в одном рейтинге: сутки, 7 дней, месяц или всё время. Журнал донатов приложение ведёт само.</p><div class="viz"><div class="dsw" id="tdp"><button class="on" data-p="0">Сегодня</button><button data-p="1">7 дней</button><button data-p="2">Месяц</button><button data-p="3">Всё время</button></div><div class="snd" id="tdl" style="margin-top:14px"></div></div></div>
-<div class="card fade"><span class="pill pro">PRO</span><h3>Виджеты для OBS</h3><p>Чат, топ лайков и подарков, топ донатов, цели, таймер с талисманом, лента подарков, оповещения, котик и аквариум. Одна ссылка на каждый.</p></div>
-<div class="card fade"><span class="pill pro">PRO</span><h3>Fish Audio</h3><p>Каталог живых голосов по вашему API-ключу. Если деньги на счёте кончились, озвучка сама переходит на Edge.</p></div>
-<div class="card fade"><span class="pill pro">PRO</span><h3>Анонс в Telegram</h3><p>Один клик, и подписчики канала знают, что вы в эфире.</p></div>
+<section id="voice" style="padding-top:90px"><div class="w"><h2 class="fade">Попробуйте нейро-озвучку <span class="g">Fish Audio</span> прямо здесь</h2><p class="sub fade">Напишите фразу, как будто её отправил зритель, и услышьте голос из программы.</p>
+<div class="fish">
+<div class="fcard fade">
+<p class="lab">Сообщение зрителя</p><div class="inp"><input id="dm" value="Здравствуйте из Алматы! Классный эфир" maxlength="140" aria-label="Сообщение"><button class="btn p" id="dgo" type="button" style="height:52px;padding:0 22px">Озвучить</button></div>
+<div class="ex"><button data-m="Привет, Светлана! Как настроение?">Приветствие</button><button data-m="Отправил розу, прочитай мой ник!">Подарок</button><button data-m="Стример, а кот у тебя настоящий?">Вопрос</button><button data-m="Спасибо за эфир, всем хорошего вечера">Прощание</button></div>
+<p class="lab">Голос</p><select id="dv" aria-label="Голос"></select>
+<canvas id="osc" width="800" height="220"></canvas>
+<p class="fst" id="fst">Нажмите «Озвучить»</p></div>
+<div class="fade"><ul class="fl"><li><b>Живые голоса, не робот.</b> Подключается ваш API-ключ Fish Audio, голоса выбираются из каталога.</li><li><b>Свой голос на каждую платформу.</b> Например, TikTok читает один голос, Kick другой.</li><li><b>Голос по уровню фан-клуба</b> и личные голоса для постоянных зрителей.</li><li><b>Не останавливается.</b> Закончились деньги на счёте Fish, и озвучка сама переходит на Edge.</li><li><b>Фильтры.</b> Мат, ссылки, команды, @упоминания и повторы не озвучиваются.</li></ul></div>
 </div></div></section>
 
-<section id="avatar" style="padding-top:60px"><div class="w"><div class="eyebrow fade">Аватар</div><h2 class="fade">Персонаж, который <em>говорит ваш чат</em></h2><p class="sub fade">Live2D или VRM-модель повторяет ваше лицо с камеры. Сообщение зрителя появляется в облачке над головой, а облачко настраивается под ваш стиль. Попробуйте справа: меняйте цвета и размер.</p>
+<section id="widgets" style="padding-top:60px"><div class="w"><h2 class="fade">Виджеты для эфира, которые <span class="g">зрители замечают</span></h2><p class="sub fade">Снимки ниже сделаны с настоящих виджетов программы. Каждому нужна одна ссылка для OBS или TikTok LIVE Studio.</p>
+<div class="wg">
+<div class="wt s8 fade"><span class="pill pro">PRO</span><div class="pic"><img src="img/w-cat.webp" alt="Виджет «Котик»: подарки зрителей собираются в пузыре над котом" loading="lazy"></div><h3>Котик с подарками</h3><p>Каждый подарок зрителя падает в пузырь над котом. Чем больше подарков, тем веселее.</p></div>
+<div class="wt s3 fade" style="grid-column:span 4"><span class="pill pro">PRO</span><div class="pic"><img src="img/w-timer.webp" alt="Таймер с талисманом-будильником" loading="lazy"></div><h3>Таймер с талисманом</h3><p>Подарки и лайки добавляют время. Талисман реагирует на события.</p></div>
+<div class="wt fade"><span class="pill pro">PRO</span><div class="pic"><img src="img/w-likes.webp" alt="Топ лайков" loading="lazy"></div><h3>Топ лайков</h3><p>Лидер получает корону. Кто обгоняет, тот выходит на первое место с анимацией.</p></div>
+<div class="wt fade"><span class="pill pro">PRO</span><div class="pic"><img src="img/w-gifts.webp" alt="Топ подарков" loading="lazy"></div><h3>Топ подарков</h3><p>Рейтинг дарителей, вертикальный, с монетами и подсветкой лидера.</p></div>
+<div class="wt fade"><span class="pill pro">PRO</span><div class="pic"><img src="img/w-topdon.webp" alt="Топ донатов Каспи" loading="lazy"></div><h3>Топ донатов</h3><p>Каспи и DonationAlerts в одном рейтинге: сутки, неделя, месяц или всё время.</p></div>
+<div class="wt s6 fade"><span class="pill pro">PRO</span><div class="pic"><img src="img/w-aquarium.webp" alt="Виджет «Аквариум»" loading="lazy"></div><h3>Аквариум</h3><p>Подарки превращаются в шары, которые плавают в аквариуме. Внизу три лучших дарителя.</p></div>
+<div class="wt s6 fade"><span class="pill pro">PRO</span><div class="pic"><img src="img/w-chat.webp" alt="Чат TikTok, Twitch, Kick и YouTube с иконками платформ" loading="lazy"></div><h3>Чат четырёх платформ</h3><p>Иконка платформы у каждого сообщения, подарки в ленте, закреп сообщений на время или до конца эфира.</p></div>
+<div class="wt s6 fade"><span class="pill pro">PRO</span><div class="pic"><img src="img/w-goals.webp" alt="Виджет «Цели»" loading="lazy"></div><h3>Цели эфира</h3><p>Подарки, лайки или подписки: до 5 целей каждого вида, название задаёте сами.</p></div>
+<div class="wt s6 fade"><span class="pill pro">PRO</span><div class="pic"><img src="img/w-donate.webp" alt="Плашка доната на экране" loading="lazy"></div><h3>Донат на экране</h3><p>Имя, сумма, сообщение и своя картинка. Четыре дизайна на выбор.</p></div>
+</div>
+<div class="also fade"><span class="chip">Лента подарков</span><span class="chip">Оверлей чата поверх окон</span><span class="chip">Звуки на подарки и суммы</span><span class="chip">Оповещения о подписках</span><span class="chip">Двойной клик сбрасывает любой ползунок</span></div>
+</div></section>
+
+<section id="app-tour" style="padding-top:40px"><div class="w"><h2 class="fade">Вся программа <span class="g">в одном окне</span></h2>
+<div class="gt fade" id="gt"><button class="on" data-i="live">Эфир</button><button data-i="voice">Озвучка</button><button data-i="widgets">Виджеты</button><button data-i="overlay">Оверлей чата</button><button data-i="kaspi">Донаты Каспи</button></div>
+<p class="gcap fade" id="gcap">Подключите платформы по нику и слушайте чат вслух</p>
+<div class="gframe fade"><img id="gimg" src="img/app-live.webp" alt="Окно программы ЭхоЧат LIVE" loading="lazy" width="1600" height="1083"></div></div></section>
+
+<section id="avatar" style="padding-top:60px"><div class="w"><h2 class="fade">Аватар, который <span class="g">повторяет вас</span> и говорит голосом чата</h2><p class="sub fade">Live2D или VRM-модель двигается вслед за вашим лицом. Сообщение зрителя появляется в облачке над головой. Настройте облачко справа.</p>
 <div class="avs fade"><div class="avl">
-<ul class="avul"><li><b>2D и 3D.</b> Live2D Cubism 3 и 4 (архив .zip или папка) и VRM 0.x и 1.0.</li><li><b>Камера остаётся у вас.</b> Видео обрабатывается на компьютере и никуда не отправляется.</li><li><b>Рот двигается под озвучку чата.</b> Аватар говорит вместе с голосом.</li><li><b>Прозрачный фон.</b> Хромакей не нужен, если TikTok LIVE Studio передаёт прозрачность, и есть зелёный фон на всякий случай.</li><li><b>Одна ссылка.</b> Колесо мыши меняет размер, левая кнопка двигает, двойной щелчок сбрасывает. Так же и в OBS.</li></ul>
-<p class="lab" style="margin-top:26px">Сообщение в облачке</p><div class="inp"><input id="avm" value="Привет, это тест облачка над головой!" maxlength="60" aria-label="Текст облачка"><button class="btn p" id="avt" type="button">Тест</button></div>
+<ul class="fl"><li><b>2D и 3D.</b> Live2D Cubism 3 и 4 (.zip или папка), VRM 0.x и 1.0, а также 2.5D.</li><li><b>Камера остаётся у вас.</b> Видео обрабатывается на компьютере и никуда не отправляется.</li><li><b>Рот двигается под озвучку.</b> Аватар говорит вместе с голосом.</li><li><b>Прозрачный фон.</b> Хромакей не нужен, а для захвата окна есть отдельная кнопка.</li><li><b>Одна ссылка.</b> Колесо мыши меняет размер, левая кнопка двигает, двойной щелчок сбрасывает.</li></ul>
+<p class="lab" style="margin-top:26px">Сообщение в облачке</p><div class="inp"><input id="avm" value="Привет, это тест облачка над головой!" maxlength="60" aria-label="Текст облачка"><button class="btn p" id="avt" type="button" style="height:52px;padding:0 22px">Тест</button></div>
 <div class="avc2"><label>Цвет облачка<input type="color" id="avc1" value="#ffffff"></label><label>Цвет текста<input type="color" id="avc2" value="#1d1b2b"></label><label>Размер шрифта<input type="range" id="avc3" min="14" max="28" value="20"></label><label>Ширина облачка<input type="range" id="avc4" min="180" max="360" value="300"></label></div></div>
-<div class="avp"><div class="avp-h"><b>Предпросмотр</b><span class="avp-b"><i aria-hidden="true">&#128274;</i><em>Тест</em></span></div><p class="avp-s">Колесо мыши: размер, левая кнопка: сдвиг, двойной щелчок: сброс. Так же и в OBS</p>
+<div class="avp"><div class="avp-h"><b>Предпросмотр</b><span class="avp-b"><i aria-hidden="true">&#128274;</i><span>Тест</span></span></div><p class="avp-s">Колесо мыши: размер, левая кнопка: сдвиг, двойной щелчок: сброс. Так же и в OBS</p>
 <div class="avst" id="avst"><div class="avb" id="avb"><span class="avn">Зритель</span><span id="avbt">Привет, это тест облачка над головой!</span></div><img id="avimg" src="img/avatar.webp" alt="Аватар Live2D в окне предпросмотра" width="250" height="263"></div></div></div></div></section>
 
-<section id="news" style="padding:20px 0 40px"><div class="w"><div class="eyebrow fade">Обновления</div><h2 class="fade">Что нового в <em>7.x</em></h2>
-<div class="news fade"><div><span>7.6.7</span><b>Fish Audio без пауз</b><p>Деньги на счёте кончились: озвучка сама переключается на Edge и остаётся на нём, пока вы не пополните счёт.</p></div><div><span>7.6.0</span><b>Голос у каждой платформы</b><p>У YouTube и Kick теперь свой голос чата, как у TikTok и Twitch. Работает с Edge и Fish Audio.</p></div><div><span>7.4.0</span><b>Новая платформа Kick</b><p>Вход через официальный аккаунт, чат в оверлее и виджетах, озвучка сообщений и подписок.</p></div><div><span>7.3.0</span><b>Подписанные обновления</b><p>Программа ставит только то, что подписано автором. Адреса виджетов отвечают только вашему компьютеру.</p></div><div><span>7.2.0</span><b>Цели трёх видов</b><p>По подаркам, лайкам и подпискам TikTok: у каждого вида до 5 целей и своя ссылка.</p></div><div><span>7.1.0</span><b>«Бегущая строка» в топе донатов</b><p>Общая лента Каспи и DonationAlerts: донаты одного человека с обеих площадок складываются.</p></div></div></div></section>
+<section id="donations" style="padding-top:60px"><div class="w"><h2 class="fade">Донаты <span class="g">Каспи</span> и DonationAlerts прямо в эфире</h2><p class="sub fade">Деньги пришли, и на экране сразу плашка с именем, суммой и вашей картинкой. Выберите дизайн.</p>
+<div class="dn"><div class="fade"><div class="stage"><div class="dt aurora" id="dt"><small>Донат на экране</small><b>12 500 ₸</b><small>Айдос А.</small></div></div>
+<div class="dsw" id="dsw"><button class="on" data-d="aurora">Аврора</button><button data-d="eq">Эквалайзер</button><button data-d="crystal">Кристалл</button><button data-d="orbit">Орбита</button></div></div>
+<div class="fade"><div class="how"><div><b>Каспи.</b> Донат приходит автоматически через команду на iPhone с iOS 27: вставляете токен, и всё работает.</div><div><b>DonationAlerts.</b> Вход одним кликом, доступен даже в бесплатном Lite.</div><div><b>Топ донатов.</b> Оба источника в одном рейтинге, донаты одного человека складываются.</div><div><b>Звуки.</b> Своя мелодия на каждую сумму.</div></div></div></div></div></section>
 
-<section id="how" style="padding-top:40px"><div class="w"><div class="eyebrow fade">Как начать</div><h2 class="fade">Три шага до первого <em>озвученного</em> сообщения</h2>
-<div class="steps"><div class="step fade"><span>01</span><h3>Скачайте</h3><p>Установщик для Windows или .dmg для Mac. Регистрация не нужна.</p></div><div class="step fade"><span>02</span><h3>Введите ник</h3><p>TikTok, Twitch, YouTube или Kick. Нажмите «Подключить», и лента оживёт.</p></div><div class="step fade"><span>03</span><h3>Выберите голос</h3><p>Один клик на вкладке «Озвучка», и чат читают вслух.</p></div></div></div></section>
+<section id="telegram" style="padding-top:60px"><div class="w"><div class="tg">
+<div class="fade"><h2>Один клик, и подписчики знают, что вы <span class="g">в эфире</span></h2><p class="sub">Программа отправляет анонс в ваш Telegram-канал со ссылками на все платформы, где идёт стрим. Не нужно писать пост вручную.</p></div>
+<div class="tgc fade"><div class="hd"><i>Э</i><div><b>Канал стримера</b><small>анонс эфира</small></div></div><div class="tgm"><p><b>🔴 Я в эфире!</b></p><p>Сегодня играем и читаем чат вместе. Заходите, пока идёт розыгрыш.</p><div class="tgb"><span><svg><use href="#i-tt"/></svg>TikTok</span><span><svg><use href="#i-tw"/></svg>Twitch</span><span><svg><use href="#i-yt"/></svg>YouTube</span><span><svg><use href="#i-kk"/></svg>Kick</span></div></div></div></div></div></section>
 
-<section id="plans" style="padding-top:40px"><div class="w"><div class="eyebrow fade">Тарифы</div><h2 class="fade">Начните бесплатно. <em>Pro</em> открывает всё</h2><p class="sub fade">Первые 3 дня после установки открыты все функции. Потом останется бесплатный Lite.</p>
+<section id="news" style="padding:40px 0"><div class="w"><h2 class="fade">Что нового в <span class="g">7.x</span></h2>
+<div class="news fade"><div><span>7.6.7</span><b>Fish Audio без пауз</b><p>Деньги на счёте кончились: озвучка сама переключается на Edge и остаётся на нём, пока вы не пополните счёт.</p></div><div><span>7.6.0</span><b>Голос у каждой платформы</b><p>У YouTube и Kick свой голос чата, как у TikTok и Twitch.</p></div><div><span>7.4.0</span><b>Платформа Kick</b><p>Вход через официальный аккаунт, чат в оверлее и виджетах, озвучка сообщений и подписок.</p></div><div><span>7.3.0</span><b>Подписанные обновления</b><p>Программа ставит только то, что подписано автором.</p></div><div><span>7.2.0</span><b>Цели трёх видов</b><p>По подаркам, лайкам и подпискам: до 5 целей каждого вида.</p></div><div><span>7.1.0</span><b>Общий топ донатов</b><p>Каспи и DonationAlerts в одной ленте с бегущей строкой.</p></div></div></div></section>
+
+<section id="plans" style="padding-top:60px"><div class="w"><h2 class="fade">Начните бесплатно. <span class="g">Pro</span> открывает всё</h2><p class="sub fade">Первые 3 дня после установки открыты все функции. Потом останется бесплатный Lite.</p>
 <div class="promo fade"><p><b>Акция до 31 декабря 2026.</b> Pro за 5 000 ₸ в месяц вместо 10 000 ₸. Приведите друга, и вам обоим скидка 50%.</p><div class="cd" id="cd"><div><b>--</b><small>дней</small></div><div><b>--</b><small>часов</small></div><div><b>--</b><small>минут</small></div><div><b>--</b><small>секунд</small></div></div></div>
 <div class="plans fade">
-<div class="plan"><h3>LITE</h3><div class="price">0<small>₸ навсегда</small></div><p class="pd">Всё для озвучки чата без ограничений по времени</p><ul><li>Эфир TikTok и Twitch, счётчики</li><li>8 голосов Microsoft Edge</li><li>Личные голоса и фильтры</li><li>DonationAlerts на экране</li><li>Бесплатные обновления</li></ul><a class="btn" href="https://github.com/vladimirphoto/jonny-chat-tiktok/releases/latest/download/EchoChat-LIVE-Setup.exe">Скачать бесплатно</a></div>
-<div class="plan pro"><h3>PRO · РЕКОМЕНДУЕМ</h3><div class="price"><s>10 000</s>5 000<small>₸ / мес</small></div><p class="pd">Подписка на 30 дней, акция до 31.12.2026</p><ul><li>Всё из Lite</li><li>Виджеты, цели, таймер и оповещения</li><li>Оверлей чата с закрепом</li><li>Аватар 2D и 3D по камере</li><li>Донаты Каспи и звуки стрима</li><li>Голоса Fish Audio</li><li>YouTube, Kick и анонс в Telegram</li><li>Перенос на другой компьютер</li></ul><a class="btn p" href="https://t.me/artavenuekz">Купить Pro в Telegram</a></div>
-<div class="plan"><h3>LIFETIME · ПАРТНЁРСКИЙ</h3><div class="price">0<small>₸ навсегда</small></div><p class="pd">Pro навсегда за продвижение программы на ваших площадках</p><ul><li>Все возможности Pro</li><li>Без продлений и подписок</li><li>Для TikTok, Twitch, YouTube и Kick</li><li>Условия обсуждаются лично</li></ul><a class="btn" href="https://t.me/artavenuekz">Обсудить с автором</a></div></div>
-<div class="mxw fade"><table class="mx"><thead><tr><th>ВОЗМОЖНОСТЬ</th><th>LITE</th><th>PRO</th></tr></thead><tbody>
-<tr><td>Чат TikTok и Twitch, счётчики</td><td class="y"></td><td class="y"></td></tr><tr><td>8 голосов Microsoft Edge</td><td class="y"></td><td class="y"></td></tr><tr><td>Личные голоса и фильтры озвучки</td><td class="y"></td><td class="y"></td></tr><tr><td>DonationAlerts на экране</td><td class="y"></td><td class="y"></td></tr><tr><td>Виджеты и оповещения для OBS</td><td class="n">—</td><td class="y"></td></tr><tr><td>Оверлей чата с закрепом</td><td class="n">—</td><td class="y"></td></tr><tr><td>Аватар 2D и 3D</td><td class="n">—</td><td class="y"></td></tr><tr><td>Донаты Каспи и звуки стрима</td><td class="n">—</td><td class="y"></td></tr><tr><td>Голоса Fish Audio</td><td class="n">—</td><td class="y"></td></tr><tr><td>Чат YouTube и Kick</td><td class="n">—</td><td class="y"></td></tr><tr><td>Анонс эфира в Telegram</td><td class="n">—</td><td class="y"></td></tr></tbody></table></div>
-<p class="note fade" style="text-align:left">Как купить: напишите в Telegram, оплатите переводом, пришлите чек и ID установки, получите ключ и введите его во вкладке «Лицензия».</p></div></section>
+<div class="plan"><h3>LITE</h3><div class="price">0<small>₸ навсегда</small></div><p class="pd">Озвучка чата без ограничений по времени</p><ul><li>Эфир TikTok и Twitch, счётчики</li><li>8 голосов Microsoft Edge</li><li>Личные голоса и фильтры</li><li>DonationAlerts на экране</li><li>Бесплатные обновления</li></ul><a class="btn" href="https://github.com/vladimirphoto/jonny-chat-tiktok/releases/latest/download/EchoChat-LIVE-Setup.exe">Скачать бесплатно</a></div>
+<div class="plan pro"><h3>PRO · РЕКОМЕНДУЕМ</h3><div class="price"><s>10 000</s>5 000<small>₸ / мес</small></div><p class="pd">Подписка на 30 дней, акция до 31.12.2026</p><ul><li>Всё из Lite</li><li>YouTube и Kick: мультистриминг до 4 платформ</li><li>Голоса Fish Audio</li><li>Виджеты, цели, таймер, котик, аквариум</li><li>Оверлей чата с закрепом</li><li>Аватар 2D, 3D и 2.5D с облачком</li><li>Донаты Каспи и звуки стрима</li><li>Анонсы в Telegram</li><li>Перенос на другой компьютер</li></ul><a class="btn p" href="https://t.me/artavenuekz">Купить Pro в Telegram</a></div>
+<div class="plan"><h3>LIFETIME · ПАРТНЁРСКИЙ</h3><div class="price">0<small>₸ навсегда</small></div><p class="pd">Pro навсегда за продвижение программы на ваших площадках</p><ul><li>Все возможности Pro</li><li>Без продлений и подписок</li><li>Условия обсуждаются лично</li></ul><a class="btn" href="https://t.me/artavenuekz">Обсудить с автором</a></div></div>
+<div class="mxw fade"><table class="mx"><thead><tr><th>Возможность</th><th>Lite</th><th>Pro</th></tr></thead><tbody>
+<tr><td>Чат TikTok и Twitch, счётчики</td><td class="y">✓</td><td class="y">✓</td></tr><tr><td>8 голосов Microsoft Edge</td><td class="y">✓</td><td class="y">✓</td></tr><tr><td>Личные голоса и фильтры озвучки</td><td class="y">✓</td><td class="y">✓</td></tr><tr><td>DonationAlerts на экране</td><td class="y">✓</td><td class="y">✓</td></tr><tr><td>Чат YouTube и Kick (до 4 платформ)</td><td class="n">—</td><td class="y">✓</td></tr><tr><td>Голоса Fish Audio</td><td class="n">—</td><td class="y">✓</td></tr><tr><td>Виджеты, цели и оповещения для OBS</td><td class="n">—</td><td class="y">✓</td></tr><tr><td>Таймер, котик, аквариум</td><td class="n">—</td><td class="y">✓</td></tr><tr><td>Оверлей чата с закрепом</td><td class="n">—</td><td class="y">✓</td></tr><tr><td>Аватар 2D, 3D и 2.5D</td><td class="n">—</td><td class="y">✓</td></tr><tr><td>Донаты Каспи и звуки стрима</td><td class="n">—</td><td class="y">✓</td></tr><tr><td>Анонс эфира в Telegram</td><td class="n">—</td><td class="y">✓</td></tr></tbody></table></div>
+<p class="note fade">Как купить: напишите в Telegram, оплатите переводом, пришлите чек и ID установки, получите ключ и введите его во вкладке «Лицензия».</p></div></section>
 
-<section id="faq" style="padding-top:40px"><div class="w"><div class="eyebrow fade">Вопросы</div><h2 class="fade">Частые вопросы</h2><div class="faq fade">
-<details><summary>Какие платформы поддерживаются?</summary><p>TikTok LIVE и Twitch работают в бесплатном Lite без ключей. YouTube подключается по нику канала, Kick через официальный вход, оба входят в Pro. Чаты всех платформ собираются в одну ленту, озвучку и оверлей.</p></details>
+<section id="faq" style="padding-top:40px"><div class="w"><h2 class="fade">Частые вопросы</h2><div class="faq fade">
+<details><summary>Сколько платформ работает одновременно?</summary><p>До четырёх: TikTok LIVE, Twitch, YouTube и Kick. Чаты собираются в одну ленту, один оверлей и одну озвучку, а у каждой платформы может быть свой голос. TikTok и Twitch открыты в бесплатном Lite, YouTube и Kick входят в Pro.</p></details>
 <details><summary>Какие модели аватара подойдут?</summary><p>2D: Live2D Cubism 3 и 4, архив .zip или папка. 3D: VRM версий 0.x и 1.0. Модели можно взять на BOOTH и VRoid Hub. У каждой модели свои условия использования, читайте их перед стримом.</p></details>
-<details><summary>Что будет, если подписка закончится?</summary><p>Останется Lite: эфир, озвучка Edge, фильтры и DonationAlerts. Виджеты, оверлей, аватар, Каспи, Fish, YouTube и Telegram закроются до продления. Настройки сохраняются.</p></details>
-<details><summary>Как купить Pro?</summary><p>Напишите автору в Telegram, оплатите переводом на карту, пришлите чек и ID установки из вкладки «Лицензия». Ключ приходит в ответ, Pro откроется сразу, перезапуск не нужен.</p></details>
+<details><summary>Что будет, если подписка закончится?</summary><p>Останется Lite: эфир, озвучка Edge, фильтры и DonationAlerts. Виджеты, оверлей, аватар, Каспи, Fish, YouTube, Kick и Telegram закроются до продления. Настройки сохраняются.</p></details>
+<details><summary>Как купить Pro?</summary><p>Напишите автору в Telegram, оплатите переводом, пришлите чек и ID установки из вкладки «Лицензия». Ключ приходит в ответ, Pro откроется сразу, перезапуск не нужен.</p></details>
 <details><summary>Что такое скидка 50%?</summary><p>Приведите друга: когда он оплатит Pro, вам обоим Pro обходится в 5 000 ₸ в месяц вместо 10 000 ₸. Скидки не суммируются.</p></details>
 <details><summary>Работает ли Pro без интернета?</summary><p>Да, по сохранённой лицензии: 7 дней для Pro и 30 дней для Lifetime. Как только появится связь, лицензия подтвердится сама.</p></details>
 <details><summary>Можно ли перенести лицензию на другой компьютер?</summary><p>Да. Во вкладке «Лицензия» нажмите «Освободить устройство» и введите ключ на новом компьютере.</p></details>
@@ -217,60 +248,69 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(
 <details><summary>Нужен ли интернет для голосов?</summary><p>Да, нейро-голоса работают через интернет. Если синтез не удался, сообщение пропускается, а если на счёте Fish Audio кончились деньги, озвучка сама переключается на Edge.</p></details>
 </div></div></section>
 
-<section class="final"><div class="mesh"><i></i><i></i><i></i></div><div class="w"><h2 class="fade">Пусть ваш чат <em>заговорит</em></h2><div class="cta fade"><a class="btn p" href="https://github.com/vladimirphoto/jonny-chat-tiktok/releases/latest/download/EchoChat-LIVE-Setup.exe">Скачать для Windows</a><a class="btn" href="https://github.com/vladimirphoto/jonny-chat-tiktok/releases/latest">Для Mac (M1 и новее)</a></div><img class="fade" src="img/author.webp" alt="Владимир, автор ЭхоЧат LIVE" loading="lazy" style="width:84px;height:84px;border-radius:50%;object-fit:cover;margin:34px auto 0;display:block;border:2px solid var(--line2)"><p class="author fade" style="margin-top:16px">Сделано стримером для стримеров. Я Владимир, стример и фотограф из Казахстана, и проверяю каждую функцию на своих эфирах.</p></div></section>
+<section class="final"><div class="w"><h2 class="fade">Пусть ваш чат <span class="g">заговорит</span></h2><div class="cta fade"><a class="btn p" href="https://github.com/vladimirphoto/jonny-chat-tiktok/releases/latest/download/EchoChat-LIVE-Setup.exe">Скачать для Windows</a><a class="btn" href="https://github.com/vladimirphoto/jonny-chat-tiktok/releases/latest">Для Mac (M1 и новее)</a></div><img class="fade" src="img/author.webp" alt="Владимир, автор ЭхоЧат LIVE" loading="lazy" style="width:84px;height:84px;border-radius:50%;object-fit:cover;margin:34px auto 0;display:block;border:2px solid var(--line2)"><p class="fade" style="color:var(--mut);max-width:560px;margin:16px auto 0;font-size:15px">Сделано стримером для стримеров. Я Владимир, стример и фотограф из Казахстана, и проверяю каждую функцию на своих эфирах.</p></div></section>
 <footer><div class="w"><span>© ЭхоЧат LIVE · Разработано стримером для стримеров</span><span><a href="https://vladimirphoto.github.io/jonny-chat-tiktok/open/privacy/">Конфиденциальность</a><a href="https://vladimirphoto.github.io/jonny-chat-tiktok/open/terms/">Условия</a><a href="https://t.me/artavenuekz">Telegram</a><a href="https://www.tiktok.com/@yanejonny">TikTok</a></span></div></footer>
 
+<script>
+/* ===== Настройки демо-озвучки Fish Audio =====
+   endpoint: адрес прокси (папка tts-worker), ключ хранится в Worker и в страницу не попадает.
+   voices: id голосов Fish (reference_id). Пока пусто, демо говорит системным голосом браузера. */
+var TTS={endpoint:'',voices:[{id:'',name:'Голос по умолчанию'}],cooldownMs:4000};
+</script>
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)};
 function bars(el,n){for(var i=0;i<n;i++){var s=document.createElement('i');s.style.animationDelay=(i*.07)+'s';s.style.animationDuration=(.8+Math.random()*.7)+'s';el.appendChild(s)}}
-bars($('#wave2'),48);bars($('#dw'),40);
-/* hero tilt */
-var st=$('#stage'),ap=$('#app');st.addEventListener('mousemove',function(e){var r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ap.style.transform='rotateX('+(6-y*8)+'deg) rotateY('+(x*10)+'deg)'});st.addEventListener('mouseleave',function(){ap.style.transform=''});
-/* spotlight cards */
-document.querySelectorAll('.card').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
-/* demo */
-var syn=window.speechSynthesis,sel=$('#dv'),voices=[];
-function lv(){if(!syn){sel.innerHTML='<option>Озвучка в этом браузере недоступна</option>';return}voices=syn.getVoices();var ru=voices.filter(function(v){return /^ru/i.test(v.lang)});var list=ru.length?ru:voices;sel.innerHTML='';list.forEach(function(v){var o=document.createElement('option');o.textContent=v.name+' ('+v.lang+')';o.value=voices.indexOf(v);sel.appendChild(o)});if(!list.length)sel.innerHTML='<option>Системные голоса не найдены</option>'}
-lv();if(syn)syn.onvoiceschanged=lv;
-document.querySelectorAll('.ex button').forEach(function(b){b.onclick=function(){$('#dm').value=b.dataset.m;go()}});
-function res(t,k,s){var d=document.createElement('div');d.className='res '+k;d.innerHTML='<small></small><span></span>';d.firstChild.textContent=s;d.lastChild.textContent=t;var o=$('#dout');o.appendChild(d);while(o.children.length>3)o.removeChild(o.firstChild)}
-function go(){var t=$('#dm').value.trim();if(!t)return;var o=$('#dout');if(o.firstChild&&o.firstChild.firstChild.textContent==='Ожидание')o.innerHTML='';
-if($('#f1').checked&&/^[!\/]/.test(t)){res(t,'no','Пропущено · команда');return}
-if($('#f2').checked&&/https?:\/\/|www\./i.test(t)){res(t,'no','Пропущено · ссылка');return}
-var s=t;if($('#f3').checked)s=s.replace(/@\S+\s*/g,'');if($('#f4').checked)s=s.replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0F]/gu,'');s=s.trim();
-if(!s){res(t,'no','Пропущено · пусто после фильтров');return}
-res(s,'ok','Озвучено');
-if(!syn)return;syn.cancel();var u=new SpeechSynthesisUtterance(s);u.lang='ru-RU';var v=voices[sel.value];if(v){u.voice=v;u.lang=v.lang}
-u.onstart=function(){$('#dw').classList.add('on')};u.onend=u.onerror=function(){$('#dw').classList.remove('on')};syn.speak(u)}
+bars($('#hb'),28);
+/* ---- multistream console ---- */
+var P={tt:{n:'TikTok',c:'#25f4ee'},tw:{n:'Twitch',c:'#a970ff'},yt:{n:'YouTube',c:'#ff4e45'},kk:{n:'Kick',c:'#53fc18'}};
+var POOL={tt:[['Marina_KZ','Привет из Астаны! Роза уже летит'],['Dana','А кот в стриме есть?'],['Руслан','Светлана, прочитай мой ник']],tw:[['aidos_92','Классный эфир, подписался'],['nurlan_live','Когда будет розыгрыш?'],['Ерлан','Привет всем в чате']],yt:[['Алия','Смотрю с телефона, звук отличный'],['Тимур','Поставьте лайк, ребята'],['Камила','Привет из Алматы!']],kk:[['kick_fan','Kick тоже в общей ленте'],['Данияр','Голос как живой'],['Сабина','Расскажи про аватар']]};
+var on={tt:1,tw:1,yt:1,kk:1},feed=$('#feed'),idx={tt:0,tw:0,yt:0,kk:0},rr=0,spT;
+function active(){return Object.keys(on).filter(function(k){return on[k]})}
+function upd(){var n=active().length;$('#pn').textContent=n+' из 4';$('#pmax').classList.toggle('on',n===4);document.querySelectorAll('#pt button').forEach(function(b){b.setAttribute('aria-pressed',on[b.dataset.p]?'true':'false')})}
+function add(){var a=active();if(!a.length){return}var k=a[rr++%a.length],m=POOL[k][idx[k]++%POOL[k].length];
+var d=document.createElement('div');d.className='msg';d.innerHTML='<svg><use href="#i-'+k+'"/></svg><div><b style="color:'+P[k].c+'"></b><span></span></div>';d.querySelector('b').textContent=m[0];d.querySelector('span').textContent=m[1];
+feed.appendChild(d);while(feed.children.length>6)feed.removeChild(feed.firstChild);
+if(rr%2===0){Array.prototype.forEach.call(feed.querySelectorAll('.say'),function(x){x.classList.remove('say')});d.classList.add('say');$('#sp').textContent=m[0]+': '+m[1];$('#hb').style.opacity=1;clearTimeout(spT);spT=setTimeout(function(){$('#hb').style.opacity=.25},2200)}}
+document.querySelectorAll('#pt button').forEach(function(b){b.onclick=function(){on[b.dataset.p]=on[b.dataset.p]?0:1;upd()}});
+upd();for(var i=0;i<4;i++)add();setInterval(add,1700);
+/* ---- Fish demo ---- */
+var sel=$('#dv'),fst=$('#fst'),osc=$('#osc'),ctx2=osc.getContext('2d'),AC,an,last=0,raf;
+TTS.voices.forEach(function(v,i){var o=document.createElement('option');o.value=v.id;o.textContent=v.name;sel.appendChild(o)});
+function status(t,e){fst.textContent=t;fst.className='fst'+(e?' err':'')}
+function draw(){var W=osc.width,H=osc.height;ctx2.clearRect(0,0,W,H);
+if(an){var d=new Uint8Array(an.frequencyBinCount);an.getByteFrequencyData(d);var n=56,bw=W/n;for(var i=0;i<n;i++){var v=d[Math.floor(i*d.length*.6/n)]/255,h=Math.max(6,v*H*.9),g=ctx2.createLinearGradient(0,H,0,0);g.addColorStop(0,'#8b5cf6');g.addColorStop(1,'#ec4899');ctx2.fillStyle=g;ctx2.beginPath();ctx2.roundRect(i*bw+3,(H-h)/2,bw-6,h,4);ctx2.fill()}}
+raf=requestAnimationFrame(draw)}
+function fish(text){
+status('Синтез голоса…');
+return fetch(TTS.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text,voice:sel.value})}).then(function(r){if(r.status===429)throw new Error('limit');if(!r.ok)throw new Error('http');return r.blob()}).then(function(b){
+var a=new Audio(URL.createObjectURL(b));AC=AC||new (window.AudioContext||window.webkitAudioContext)();var src=AC.createMediaElementSource(a);an=AC.createAnalyser();an.fftSize=256;src.connect(an);an.connect(AC.destination);
+a.onended=function(){status('Готово. Попробуйте другую фразу')};cancelAnimationFrame(raf);draw();AC.resume();status('Играет голос Fish Audio');return a.play()})}
+function sys(text){var s=window.speechSynthesis;if(!s){status('Озвучка в этом браузере недоступна',1);return}
+s.cancel();var u=new SpeechSynthesisUtterance(text);u.lang='ru-RU';var v=s.getVoices().filter(function(v){return /^ru/i.test(v.lang)})[0];if(v)u.voice=v;
+var t0=0;cancelAnimationFrame(raf);an=null;(function fake(){var W=osc.width,H=osc.height;ctx2.clearRect(0,0,W,H);for(var i=0;i<56;i++){var h=10+Math.abs(Math.sin(performance.now()/160+i*.5))*H*.5;ctx2.fillStyle='#8b5cf6';ctx2.beginPath();ctx2.roundRect(i*(W/56)+3,(H-h)/2,W/56-6,h,4);ctx2.fill()}raf=requestAnimationFrame(fake)})();
+u.onend=u.onerror=function(){cancelAnimationFrame(raf);ctx2.clearRect(0,0,osc.width,osc.height);status('Демо-режим: системный голос браузера. В программе голоса Fish Audio')};status('Играет системный голос (демо-режим)');s.speak(u)}
+function go(){var t=$('#dm').value.trim();if(!t)return;var now=Date.now();if(now-last<TTS.cooldownMs){status('Подождите пару секунд перед следующей фразой');return}last=now;
+if(!TTS.endpoint){sys(t);return}
+fish(t).catch(function(e){if(e.message==='limit'){status('Лимит демо исчерпан. В программе озвучка без лимита',1)}else{status('Fish недоступен, включён системный голос',1);sys(t)}})}
 $('#dgo').onclick=go;$('#dm').addEventListener('keydown',function(e){if(e.key==='Enter')go()});
-/* leaderboard */
-var lb=$('#lb'),pl=[['Aidos','2 840','#8b5cf6'],['Marina_KZ','2 610','#f472b6'],['Dana','2 305','#38bdf8']],rows=[];
-pl.forEach(function(p){var d=document.createElement('div');d.innerHTML='<i style="background:'+p[2]+'"></i><b>'+p[0]+'</b><span>'+p[1]+' ♥</span>';lb.appendChild(d);rows.push(d)});
-var ord=[0,1,2];function lay(){ord.forEach(function(ix,pos){rows[ix].style.top=(pos*60)+'px'});rows.forEach(function(r,ix){r.style.borderColor=ord[0]===ix?'rgba(236,72,153,.6)':'';r.style.boxShadow=ord[0]===ix?'0 0 30px rgba(236,72,153,.2)':''})}
-lay();setInterval(function(){ord=[ord[2],ord[0],ord[1]];lay()},2800);
-/* donation designs */
-document.querySelectorAll('#dsw button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#dsw button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');$('#dt').className='dt '+b.dataset.d}});
-
-var GT={live:['img/app-live.webp','Подключись к TikTok LIVE и слушай чат вслух'],voice:['img/app-voice.webp','Живые голоса, свои пресеты и события для озвучки'],widgets:['img/app-widgets.webp','Чат, топ лайков и оповещения для OBS и TikTok LIVE Studio'],overlay:['img/app-overlay.webp','Окно чата TikTok и Twitch поверх всех окон на время стрима'],kaspi:['img/app-kaspi.webp','Донаты на экран стрима: имя, сумма и картинка']};
+document.querySelectorAll('.ex button').forEach(function(b){b.onclick=function(){$('#dm').value=b.dataset.m;go()}});
+/* ---- tour ---- */
+var GT={live:['img/app-live.webp','Подключите платформы по нику и слушайте чат вслух'],voice:['img/app-voice.webp','Живые голоса, свои пресеты и события для озвучки'],widgets:['img/app-widgets.webp','Чат, топы и оповещения для OBS и TikTok LIVE Studio'],overlay:['img/app-overlay.webp','Окно чата всех платформ поверх всех окон на время стрима'],kaspi:['img/app-kaspi.webp','Донаты на экран стрима: имя, сумма и картинка']};
 document.querySelectorAll('#gt button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#gt button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');var g=GT[b.dataset.i],im=$('#gimg');im.style.opacity=0;setTimeout(function(){im.src=g[0];im.onload=function(){im.style.opacity=1};$('#gcap').textContent=g[1]},180)}});
-/* countdown */
+/* ---- donation designs ---- */
+document.querySelectorAll('#dsw button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#dsw button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');$('#dt').className='dt '+b.dataset.d}});
+/* ---- countdown ---- */
 var end=new Date('2026-12-31T23:59:59+05:00').getTime();function cd(){var d=Math.max(0,end-Date.now()),v=[Math.floor(d/864e5),Math.floor(d%864e5/36e5),Math.floor(d%36e5/6e4),Math.floor(d%6e4/1e3)],bs=document.querySelectorAll('#cd b');v.forEach(function(x,i){bs[i].textContent=String(x).padStart(2,'0')})}cd();setInterval(cd,1000);
-/* avatar bubble */
+/* ---- avatar bubble ---- */
 (function(){var st=$('#avst'),b=$('#avb'),bt=$('#avbt'),im=$('#avimg'),inp=$('#avm'),tm;
 function up(){st.style.setProperty('--bg',$('#avc1').value);st.style.setProperty('--fg',$('#avc2').value);st.style.setProperty('--fs',$('#avc3').value+'px');st.style.setProperty('--w',$('#avc4').value+'px')}
 ['#avc1','#avc2','#avc3','#avc4'].forEach(function(s){$(s).addEventListener('input',up)});
 inp.addEventListener('input',function(){bt.textContent=inp.value||' '});
 var smp=['Привет, это тест облачка над головой!','Заходи в игру, мы ждём','Отправила розу, прочитай мой ник','Классный аватар, он двигается как ты'];var si=0;
 function pop(){b.classList.add('off');im.classList.remove('talk');clearTimeout(tm);setTimeout(function(){b.classList.remove('off');im.classList.add('talk');tm=setTimeout(function(){im.classList.remove('talk')},2600)},320)}
-$('#avt').addEventListener('click',function(){if(inp.value===smp[si%smp.length]||!inp.value){si++;inp.value=smp[si%smp.length];bt.textContent=inp.value}pop()});
-up();})();
-/* top donations */
-(function(){var D=[[['Дамир','12 500 ₸'],['Ерлан','8 000 ₸'],['Дана','3 500 ₸']],[['Ерлан','41 000 ₸'],['Дамир','27 500 ₸'],['Руслан','15 000 ₸']],[['Руслан','96 000 ₸'],['Ерлан','74 500 ₸'],['Дамир','52 000 ₸']],[['Руслан','310 000 ₸'],['Ерлан','240 500 ₸'],['Дана','188 000 ₸']]],bs=document.querySelectorAll('#tdp button'),l=$('#tdl');
-function draw(i){l.innerHTML='';D[i].forEach(function(r,k){var d=document.createElement('div');d.innerHTML='<span></span><b></b>';d.firstChild.textContent=(k+1)+'. '+r[0];d.lastChild.textContent=r[1];l.appendChild(d)})}
-bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.classList.remove('on')});b.classList.add('on');draw(+b.dataset.p)}});draw(0)})();
-/* counters + reveal */
-function count(el){var t=+el.dataset.n,s=performance.now();(function tick(now){var p=Math.min(1,(now-s)/1200);el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)})(s)}
-try{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('v');if(x.target.classList.contains('band'))x.target.querySelectorAll('b').forEach(count);io.unobserve(x.target)}})},{threshold:.15});document.querySelectorAll('.fade').forEach(function(el){io.observe(el)})}catch(e){document.querySelectorAll('.fade').forEach(function(el){el.classList.add('v')});document.querySelectorAll('.band b').forEach(function(b){b.textContent=b.dataset.n})}
+$('#avt').addEventListener('click',function(){if(inp.value===smp[si%smp.length]||!inp.value){si++;inp.value=smp[si%smp.length];bt.textContent=inp.value}pop()});up();})();
+/* ---- reveal ---- */
+try{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('v');io.unobserve(x.target)}})},{threshold:.12});document.querySelectorAll('.fade').forEach(function(el){io.observe(el)})}catch(e){document.querySelectorAll('.fade').forEach(function(el){el.classList.add('v')})}
 })();
 </script></body></html>
