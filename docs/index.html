@@ -86,6 +86,7 @@ canvas#osc{width:100%;height:110px;display:block;margin-top:22px;border-radius:1
 .uv-t h3{font-size:24px;margin:14px 0 10px}.uv-t p{color:var(--mut)}.uv-t .pill{margin-right:6px}
 .uv-l{list-style:none;padding:0;display:grid;gap:10px}.uv-l li{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}
 .uv-l i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 14px "Manrope",sans-serif;font-style:normal;color:#fff;flex:none}.uv-l span{margin-left:auto;font-size:13px;color:var(--mut);text-align:right}
+.lv{position:relative;width:100%;overflow:hidden}.lv iframe{position:absolute;top:0;left:0;border:0;background:transparent;transform-origin:0 0;color-scheme:normal;opacity:0;transition:opacity .5s}.lv iframe.on{opacity:1}.lv .fb{position:absolute;inset:0;margin:auto;max-height:100%!important;max-width:100%;transition:opacity .5s}.lv.go .fb{opacity:0}.stage .lv{min-height:380px}
 /* widgets */
 .wg{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:56px}
 .wt{position:relative;grid-column:span 4;border:1px solid var(--line);border-radius:26px;padding:22px;background:radial-gradient(120% 90% at 50% 0%,#1b1630 0%,#0f0c18 70%);overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,transform .3s}
@@ -99,7 +100,7 @@ canvas#osc{width:100%;height:110px;display:block;margin-top:22px;border-radius:1
 .also{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
 /* tour */
 .gt{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 0}.gt button{font:700 14px "Manrope",sans-serif;color:var(--mut);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px 18px;cursor:pointer;transition:.2s}.gt button:hover{color:var(--tx)}.gt button.on{background:var(--grad);color:#fff;border-color:transparent}
-.gcap{color:var(--mut);margin:16px 0 20px;min-height:26px}.gframe{border:1px solid var(--line2);border-radius:22px;overflow:hidden;box-shadow:0 60px 120px -40px rgba(139,92,246,.5);background:#0a0a11}.gframe img{display:block;width:100%;height:auto;transition:opacity .25s}
+.gcap{color:var(--mut);margin:16px 0 20px;min-height:26px}.gframe{border:1px solid var(--line2);border-radius:22px;overflow:hidden;box-shadow:0 60px 120px -40px rgba(139,92,246,.5);background:#0a0a11}.gvid{position:absolute;left:61.33%;top:28.96%;width:35.1%;height:26.6%;border-radius:10px;overflow:hidden;z-index:2;background:linear-gradient(135deg,#2a1650,#0b0912 70%)}.gvid[hidden]{display:none}.gvid img{width:100%;height:100%;object-fit:cover;display:block}.gvid i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:var(--grad);box-shadow:0 8px 30px rgba(0,0,0,.5)}.gvid i::after{content:"";position:absolute;left:21px;top:16px;border:11px solid transparent;border-left:17px solid #fff}.gframe img{display:block;width:100%;height:auto;transition:opacity .25s}
 /* avatar */
 .avs{margin-top:50px;display:grid;grid-template-columns:1fr 1.05fr;gap:32px;align-items:start}.avl,.avp{min-width:0}
 .avc2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.avc2 label{display:grid;gap:6px;font-size:13px;color:var(--dim);font-weight:700}.avc2 input[type=color]{width:100%;height:42px;border:1px solid var(--line2);border-radius:12px;background:rgba(255,255,255,.04);padding:3px;cursor:pointer}.avc2 input[type=range]{width:100%;accent-color:#ec4899;height:42px}
@@ -107,8 +108,9 @@ canvas#osc{width:100%;height:110px;display:block;margin-top:22px;border-radius:1
 .avp-h{display:flex;align-items:center;justify-content:space-between;gap:12px}.avp-h b{font-size:18px}.avp-h b::before{content:"";display:inline-block;width:18px;height:4px;border-radius:2px;background:var(--b);margin-right:10px;vertical-align:middle}
 .avp-b{display:inline-flex;gap:8px}.avp-b i,.avp-b span{font-style:normal;background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:10px;padding:5px 12px;font-size:13px;font-weight:700}.avp-b i{border-color:rgba(139,92,246,.6);background:rgba(139,92,246,.16)}
 .avp-s{font-size:12.5px;color:var(--dim);margin:8px 0 14px}
-.avst{position:relative;aspect-ratio:4/3.2;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,#1b2a3d 0%,#2a1f3d 55%,#3a2038 100%)}
-.avst img{position:absolute;left:50%;bottom:0;height:70%;width:auto;transform:translateX(-50%);-webkit-mask-image:radial-gradient(ellipse 62% 74% at 50% 52%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 62% 74% at 50% 52%,#000 62%,transparent 100%)}.avst img.talk{animation:avb .5s ease-in-out infinite alternate}@keyframes avb{to{transform:translateX(-50%) translateY(-6px)}}
+
+.avst{position:relative;aspect-ratio:466/376;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,#1b2a3d 0%,#2a1f3d 55%,#3a2038 100%)}
+.avst img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;transform-origin:50% 100%}.avst img.talk{animation:avb .45s ease-in-out infinite alternate}@keyframes avb{to{transform:scale(1.035)}}
 .avb{position:absolute;left:50%;top:6%;z-index:2;transform:translateX(-50%);width:min(var(--w,300px),92%);background:var(--bb,#fff);color:var(--bf,#1d1b2b);border-radius:20px;padding:10px 18px 14px;text-align:center;line-height:1.25;font-size:var(--fs,20px);box-shadow:0 12px 34px -12px rgba(0,0,0,.7);transition:opacity .3s,transform .3s}.avb::after{content:"";position:absolute;left:50%;bottom:-9px;width:18px;height:18px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:3px}.avb.off{opacity:0;transform:translateX(-50%) translateY(10px)}.avn{display:block;font-size:.65em;font-weight:800;color:#8b5cf6;margin-bottom:2px}
 /* donations */
 .dn{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;margin-top:50px}
@@ -193,17 +195,17 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(
 <ul class="uv-l"><li><i style="background:#f472b6">M</i><b>Marina_KZ</b><span>Ава · женский, живой</span></li><li><i style="background:#38bdf8">D</i><b>Дана</b><span>Эмма · дружелюбный</span></li><li><i style="background:#f59e0b">Е</i><b>Ерлан</b><span>Артём · глубокий</span></li><li><i style="background:#8b5cf6">Р</i><b>Руслан</b><span>Дмитрий · уверенный</span></li></ul></div>
 </div></div></section>
 
-<section id="widgets" style="padding-top:60px"><div class="w"><h2 class="fade">Виджеты для эфира, которые <span class="g">зрители замечают</span></h2><p class="sub fade">Снимки ниже сделаны с настоящих виджетов программы. Каждому нужна одна ссылка для OBS или TikTok LIVE Studio.</p>
+<section id="widgets" style="padding-top:60px"><div class="w"><h2 class="fade">Виджеты для эфира, которые <span class="g">зрители замечают</span></h2><p class="sub fade">Это настоящие виджеты программы. Они работают прямо на странице: подарки падают, лайки меняют лидера, чат идёт. В эфире каждому нужна одна ссылка для OBS или TikTok LIVE Studio.</p>
 <div class="wg">
-<div class="wt s8 fade"><span class="pill pro">PRO</span><div class="pic"><img src="img/w-cat.webp" alt="Виджет «Котик»: подарки зрителей собираются в пузыре над котом" loading="lazy"></div><h3>Котик с подарками</h3><p>Каждый подарок зрителя падает в пузырь над котом. Чем больше подарков, тем веселее.</p></div>
-<div class="wt s3 fade" style="grid-column:span 4"><span class="pill pro">PRO</span><div class="pic"><img src="img/w-timer.webp" alt="Таймер с талисманом-будильником" loading="lazy"></div><h3>Таймер с талисманом</h3><p>Подарки и лайки добавляют время. Талисман реагирует на события.</p></div>
-<div class="wt fade"><span class="pill pro">PRO</span><div class="pic"><img src="img/w-likes.webp" alt="Топ лайков" loading="lazy"></div><h3>Топ лайков</h3><p>Лидер получает корону. Кто обгоняет, тот выходит на первое место с анимацией.</p></div>
-<div class="wt fade"><span class="pill pro">PRO</span><div class="pic"><img src="img/w-gifts.webp" alt="Топ подарков" loading="lazy"></div><h3>Топ подарков</h3><p>Рейтинг дарителей, вертикальный, с монетами и подсветкой лидера.</p></div>
-<div class="wt fade"><span class="pill pro">PRO</span><div class="pic"><img src="img/w-topdon.webp" alt="Топ донатов Каспи" loading="lazy"></div><h3>Топ донатов</h3><p>Каспи и DonationAlerts в одном рейтинге: сутки, неделя, месяц или всё время.</p></div>
-<div class="wt s6 fade"><span class="pill pro">PRO</span><div class="pic"><img src="img/w-aquarium.webp" alt="Виджет «Аквариум»" loading="lazy"></div><h3>Аквариум</h3><p>Подарки превращаются в шары, которые плавают в аквариуме. Внизу три лучших дарителя.</p></div>
-<div class="wt s6 fade"><span class="pill pro">PRO</span><div class="pic"><img src="img/w-chat.webp" alt="Чат TikTok, Twitch, Kick и YouTube с иконками платформ" loading="lazy"></div><h3>Чат четырёх платформ</h3><p>Иконка платформы у каждого сообщения, подарки в ленте, закреп сообщений на время или до конца эфира.</p></div>
-<div class="wt s6 fade"><span class="pill pro">PRO</span><div class="pic"><img src="img/w-goals.webp" alt="Виджет «Цели»" loading="lazy"></div><h3>Цели эфира</h3><p>Подарки, лайки или подписки: до 5 целей каждого вида, название задаёте сами.</p></div>
-<div class="wt s6 fade"><span class="pill pro">PRO</span><div class="pic"><img src="img/w-donate.webp" alt="Плашка доната на экране" loading="lazy"></div><h3>Донат на экране</h3><p>Имя, сумма, сообщение и своя картинка. Четыре дизайна на выбор.</p></div>
+<div class="wt s8 fade"><span class="pill pro">PRO</span><div class="pic"><div class="lv" data-w="cat"><img class="fb" src="img/w-cat.webp" alt="Виджет «Котик»: подарки зрителей собираются в пузыре над котом" loading="lazy"></div></div><h3>Котик с подарками</h3><p>Каждый подарок зрителя падает в пузырь над котом. Чем больше подарков, тем веселее.</p></div>
+<div class="wt s3 fade" style="grid-column:span 4"><span class="pill pro">PRO</span><div class="pic"><div class="lv" data-w="timer"><img class="fb" src="img/w-timer.webp" alt="Таймер с талисманом-будильником" loading="lazy"></div></div><h3>Таймер с талисманом</h3><p>Подарки и лайки добавляют время. Талисман реагирует на события.</p></div>
+<div class="wt fade"><span class="pill pro">PRO</span><div class="pic"><div class="lv" data-w="likes2"><img class="fb" src="img/w-likes.webp" alt="Топ лайков" loading="lazy"></div></div><h3>Топ лайков</h3><p>Лидер получает корону. Кто обгоняет, тот выходит на первое место с анимацией.</p></div>
+<div class="wt fade"><span class="pill pro">PRO</span><div class="pic"><div class="lv" data-w="gifts2"><img class="fb" src="img/w-gifts.webp" alt="Топ подарков" loading="lazy"></div></div><h3>Топ подарков</h3><p>Рейтинг дарителей, вертикальный, с монетами и подсветкой лидера.</p></div>
+<div class="wt fade"><span class="pill pro">PRO</span><div class="pic"><div class="lv" data-w="topdon"><img class="fb" src="img/w-topdon.webp" alt="Топ донатов Каспи" loading="lazy"></div></div><h3>Топ донатов</h3><p>Каспи и DonationAlerts в одном рейтинге: сутки, неделя, месяц или всё время.</p></div>
+<div class="wt s6 fade"><span class="pill pro">PRO</span><div class="pic"><div class="lv" data-w="aquarium"><img class="fb" src="img/w-aquarium.webp" alt="Виджет «Аквариум»" loading="lazy"></div></div><h3>Аквариум</h3><p>Подарки превращаются в шары, которые плавают в аквариуме. Внизу три лучших дарителя.</p></div>
+<div class="wt s6 fade"><span class="pill pro">PRO</span><div class="pic"><div class="lv" data-w="chat"><img class="fb" src="img/w-chat.webp" alt="Чат TikTok, Twitch, Kick и YouTube с иконками платформ" loading="lazy"></div></div><h3>Чат четырёх платформ</h3><p>Иконка платформы у каждого сообщения, подарки в ленте, закреп сообщений на время или до конца эфира.</p></div>
+<div class="wt s6 fade"><span class="pill pro">PRO</span><div class="pic"><div class="lv" data-w="goals"><img class="fb" src="img/w-goals.webp" alt="Виджет «Цели»" loading="lazy"></div></div><h3>Цели эфира</h3><p>Подарки, лайки или подписки: до 5 целей каждого вида, название задаёте сами.</p></div>
+<div class="wt s6 fade"><span class="pill pro">PRO</span><div class="pic"><div class="lv" data-w="donate"><img class="fb" src="img/w-donate.webp" alt="Плашка доната на экране" loading="lazy"></div></div><h3>Донат на экране</h3><p>Имя, сумма, сообщение и своя картинка. Четыре дизайна на выбор.</p></div>
 </div>
 <div class="also fade"><span class="chip">Лента подарков</span><span class="chip">Оверлей чата поверх окон</span><span class="chip">Звуки на подарки и суммы</span><span class="chip">Оповещения о подписках</span><span class="chip">Двойной клик сбрасывает любой ползунок</span></div>
 </div></section>
@@ -211,7 +213,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(
 <section id="app-tour" style="padding-top:40px"><div class="w"><h2 class="fade">Вся программа <span class="g">в одном окне</span></h2>
 <div class="gt fade" id="gt"><button class="on" data-i="live">Эфир</button><button data-i="voice">Озвучка</button><button data-i="widgets">Виджеты</button><button data-i="overlay">Оверлей чата</button><button data-i="kaspi">Донаты Каспи</button></div>
 <p class="gcap fade" id="gcap">Подключите платформы по нику и слушайте чат вслух</p>
-<div class="gframe fade"><img id="gimg" src="img/app-live.webp" alt="Окно программы ЭхоЧат LIVE" loading="lazy" width="1342" height="991"></div></div></section>
+<div class="gframe fade" style="position:relative"><a id="gvid" class="gvid" href="https://youtu.be/AymZuNeWcDM" target="_blank" rel="noopener" aria-label="Видеоинструкция: как подключить донаты Каспи" hidden><img src="https://i.ytimg.com/vi/AymZuNeWcDM/hqdefault.jpg" alt="Видеоинструкция" loading="lazy"><i></i></a><img id="gimg" src="img/app-live.webp" alt="Окно программы ЭхоЧат LIVE" loading="lazy" width="1342" height="991"></div></div></section>
 
 <section id="avatar" style="padding-top:60px"><div class="w"><h2 class="fade">Аватар, который <span class="g">повторяет вас</span> и говорит голосом чата</h2><p class="sub fade">Live2D или VRM-модель двигается вслед за вашим лицом. Сообщение зрителя появляется в облачке над головой. Нажмите «Тест» и посмотрите.</p>
 <div class="avs fade"><div class="avl">
@@ -219,10 +221,10 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(
 <p class="lab" style="margin-top:26px">Сообщение в облачке</p><div class="inp"><input id="avm" value="Привет, это тест облачка над головой!" maxlength="60" aria-label="Текст облачка"><button class="btn p" id="avt" type="button" style="height:52px;padding:0 22px">Тест</button></div>
 </div>
 <div class="avp"><div class="avp-h"><b>Предпросмотр</b><span class="avp-b"><i aria-hidden="true">&#128274;</i><span>Тест</span></span></div><p class="avp-s">Колесо мыши: размер, левая кнопка: сдвиг, двойной щелчок: сброс. Так же и в OBS</p>
-<div class="avst" id="avst"><div class="avb" id="avb"><span class="avn">Зритель</span><span id="avbt">Привет, это тест облачка над головой!</span></div><img id="avimg" src="img/avatar.webp" alt="Аватар Live2D в окне предпросмотра" width="250" height="263"></div></div></div></div></section>
+<div class="avst" id="avst"><div class="avb" id="avb"><span class="avn">Зритель</span><span id="avbt">Привет, это тест облачка над головой!</span></div><img id="avimg" src="img/avatar-stage.webp" alt="Аватар Live2D в окне предпросмотра" width="932" height="752"></div></div></div></div></section>
 
 <section id="donations" style="padding-top:60px"><div class="w"><h2 class="fade">Донаты <span class="g">Каспи</span> и DonationAlerts прямо в эфире</h2><p class="sub fade">Деньги пришли, и на экране сразу плашка с именем, суммой и вашей картинкой. Выберите дизайн.</p>
-<div class="dn"><div class="fade"><div class="stage"><img id="dimg" src="img/don-aurora.webp" alt="Плашка доната в дизайне Аврора" width="786" height="600"></div>
+<div class="dn"><div class="fade"><div class="stage"><div class="lv" id="dlv" data-w="donate" data-design="aurora"><img class="fb" src="img/don-aurora.webp" alt="Плашка доната в дизайне Аврора"></div></div>
 <div class="dsw" id="dsw"><button class="on" data-d="aurora">Аврора</button><button data-d="eq">Эквалайзер</button><button data-d="crystal">Кристалл</button><button data-d="orbit">Орбита</button></div></div>
 <div class="fade"><div class="how"><div><b>Каспи.</b> Донат приходит автоматически через команду на iPhone с iOS 27: вставляете токен, и всё работает.</div><div><b>DonationAlerts.</b> Вход одним кликом, доступен даже в бесплатном Lite.</div><div><b>Топ донатов.</b> Оба источника в одном рейтинге, донаты одного человека складываются.</div><div><b>Звуки.</b> Своя мелодия на каждую сумму.</div></div></div></div></div></section>
 
@@ -307,9 +309,9 @@ $('#dgo').onclick=go;$('#dm').addEventListener('keydown',function(e){if(e.key===
 document.querySelectorAll('.ex button').forEach(function(b){b.onclick=function(){$('#dm').value=b.dataset.m;go()}});
 /* ---- tour ---- */
 var GT={live:['img/app-live.webp','Подключите платформы по нику и слушайте чат вслух'],voice:['img/app-voice.webp','Живые голоса, свои пресеты и события для озвучки'],widgets:['img/app-widgets.webp','Чат, топы и оповещения для OBS и TikTok LIVE Studio'],overlay:['img/app-overlay.webp','Окно с чатом TikTok, Twitch, YouTube и Kick поверх всех окон на время стрима'],kaspi:['img/app-kaspi.webp','Донаты на экран стрима: имя, сумма и картинка']};
-document.querySelectorAll('#gt button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#gt button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');var g=GT[b.dataset.i],im=$('#gimg');im.style.opacity=0;setTimeout(function(){im.src=g[0];im.onload=function(){im.style.opacity=1};$('#gcap').textContent=g[1]},180)}});
+document.querySelectorAll('#gt button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#gt button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');var g=GT[b.dataset.i],im=$('#gimg');$('#gvid').hidden=b.dataset.i!=='kaspi';im.style.opacity=0;setTimeout(function(){im.src=g[0];im.onload=function(){im.style.opacity=1};$('#gcap').textContent=g[1]},180)}});
 /* ---- donation designs ---- */
-document.querySelectorAll('#dsw button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#dsw button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');var im=$('#dimg');im.src='img/don-'+b.dataset.d+'.webp';im.alt='Плашка доната в дизайне '+b.textContent}});
+document.querySelectorAll('#dsw button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#dsw button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');var l=$('#dlv');l.dataset.design=b.dataset.d;l.querySelector('.fb').src='img/don-'+b.dataset.d+'.webp';window.__lvRestart&&window.__lvRestart(l)}});
 /* ---- countdown ---- */
 var end=new Date('2026-12-31T23:59:59+05:00').getTime();function cd(){var d=Math.max(0,end-Date.now()),v=[Math.floor(d/864e5),Math.floor(d%864e5/36e5),Math.floor(d%36e5/6e4),Math.floor(d%6e4/1e3)],bs=document.querySelectorAll('#cd b');v.forEach(function(x,i){bs[i].textContent=String(x).padStart(2,'0')})}cd();setInterval(cd,1000);
 /* ---- avatar bubble ---- */
@@ -318,6 +320,54 @@ inp.addEventListener('input',function(){bt.textContent=inp.value||' '});
 var smp=['Привет, это тест облачка над головой!','Заходи в игру, мы ждём','Отправила розу, прочитай мой ник','Классный аватар, он двигается как ты'];var si=0;
 function pop(){b.classList.add('off');im.classList.remove('talk');clearTimeout(tm);setTimeout(function(){b.classList.remove('off');im.classList.add('talk');tm=setTimeout(function(){im.classList.remove('talk')},2600)},320)}
 $('#avt').addEventListener('click',function(){if(inp.value===smp[si%smp.length]||!inp.value){si++;inp.value=smp[si%smp.length];bt.textContent=inp.value}pop()});})();
+
+/* ---- живые виджеты: настоящие страницы виджетов с тестовыми событиями ---- */
+(function(){
+var BASE=new URL('./',location.href).href,GI=BASE+'gift-icons/';
+function g(id){return GI+id+'.webp'}
+var NM=['Aidos','Marina_KZ','Dana','Ерлан','Руслан'];
+function top(v){return NM.map(function(n,i){return{name:n,likes:v[i]}})}
+var GIFTS=[1529436,11838,547121,17100,10595,59313,972138,14084,638002];
+function seq(ev,from,step){return GIFTS.map(function(id,i){return[from+i*step,ev,{image:g(id),count:1,name:'Подарок'}]})}
+function tdA(){return[{name:'Дамир',money:'12 500 ₸',src:'kaspi'},{name:'Ерлан',money:'8 000 ₸',src:'kaspi'},{name:'Дана',money:'3 500 ₸',src:'da'},{name:'Руслан',money:'2 000 ₸',src:'kaspi'},{name:'Айдос',money:'1 000 ₸',src:'da'}]}
+function tdB(){return[{name:'Ерлан',money:'18 000 ₸',src:'kaspi'},{name:'Дамир',money:'12 500 ₸',src:'kaspi'},{name:'Дана',money:'3 500 ₸',src:'da'},{name:'Руслан',money:'2 000 ₸',src:'kaspi'},{name:'Айдос',money:'1 000 ₸',src:'da'}]}
+function ch(p,n,t,c){return{platform:p,name:n,text:t,color:c}}
+var W={
+likes2:{w:420,h:340,loop:8000,tl:[[0,'l2settings',{design:'default',count:5,title:true,bg:true}],[60,'likes',top([2840,2610,2305,1980,1410])],[4000,'likes',[{name:'Marina_KZ',likes:3120},{name:'Aidos',likes:2860},{name:'Dana',likes:2305},{name:'Ерлан',likes:1980},{name:'Руслан',likes:1410}]]]},
+gifts2:{w:420,h:340,loop:8000,tl:[[0,'g2settings',{design:'default',count:5,title:true,bg:true}],[60,'gifts',[{name:'Dana',likes:540},{name:'Aidos',likes:410},{name:'Marina_KZ',likes:380},{name:'Ерлан',likes:220},{name:'Руслан',likes:95}]],[4000,'gifts',[{name:'Aidos',likes:690},{name:'Dana',likes:540},{name:'Marina_KZ',likes:380},{name:'Ерлан',likes:220},{name:'Руслан',likes:95}]]]},
+topdon:{w:520,h:300,loop:9000,tl:[[0,'tdsettings',{design:'classic',count:5,title:true,bg:true,period:'all'}],[60,'topdon',{kaspi:tdA(),da:tdA(),all:tdA()}],[4500,'topdon',{kaspi:tdB(),da:tdB(),all:tdB()}]]},
+chat:{w:460,h:520,loop:16000,tl:[[300,'msg',ch('tiktok','Marina_KZ','Привет всем! Классный эфир','#f472b6')],[1700,'msg',ch('twitch','Aidos','Светлана читает чат 🔥','#a78bfa')],[3200,'msg',ch('kick','Dana','Kick тоже в общей ленте!','#53fc18')],[4700,'msg',ch('youtube','Ерлан','Привет из Алматы','#ff6b6b')],[6200,'msg',{platform:'tiktok',name:'Руслан',color:'#22d3ee',gift:{name:'Роза',count:5,image:g(5655)}}],[8000,'msg',ch('tiktok','Дана','А кот в стриме есть?','#fbbf24')],[10000,'msg',ch('twitch','nurlan_live','Подписался, давно жду','#a78bfa')],[12000,'msg',ch('kick','Данияр','Голос как живой','#53fc18')],[14000,'msg',ch('youtube','Алия','Смотрю с телефона','#ff6b6b')]]},
+goals:{w:300,h:170,max:1.4,loop:10000,tl:[[0,'goalsettings',{goals:[{id:'g1',title:'Моя цель: Роза',target:100,kind:'gift',type:'gift'},{id:'g2',title:'Лайки до 5 000',target:5000,kind:'like',type:'like'}],design:'card',size:1,showBar:true,showPercent:true}],[100,'goalcounts',{g1:37,g2:3120}],[3000,'goalcounts',{g1:58,g2:3990}],[6000,'goalcounts',{g1:81,g2:4620}]]},
+aquarium:{w:520,h:420,loop:9000,tl:[[0,'catsettings',{}],[300,'gifts',[{name:'Dana',likes:540},{name:'Aidos',likes:410},{name:'Marina_KZ',likes:380}]]].concat(seq('aqgift',700,520))},
+cat:{w:520,h:420,loop:9000,tl:[[0,'catsettings',{}]].concat(seq('catgift',700,520))},
+timer:{w:340,h:200,loop:11000,tl:[[0,'tmsettings',{}],[400,'timerlab',{kind:'plus'}],[5500,'timerlab',{kind:'rush'}]]},
+donate:{w:360,h:340,max:1.5,loop:9000,tl:[[600,'donate',{name:'Айдос А.',amount:12500,message:'Спасибо за эфир!'}]]}
+};
+var cache={};
+function html(k){return cache[k]||(cache[k]=fetch(BASE+k+'/index.html').then(function(r){if(!r.ok)throw 0;return r.text()}))}
+function shim(tl,loop){return '(function(){var T='+JSON.stringify(tl)+',L='+loop+';function ES(){var l={},s=this,tm=[];s.readyState=1;s.addEventListener=function(n,f){(l[n]=l[n]||[]).push(f)};s.removeEventListener=function(){};s.close=function(){tm.forEach(clearTimeout);s.dead=1};function em(n,d){var e={data:JSON.stringify(d),type:n};(l[n]||[]).forEach(function(f){try{f(e)}catch(x){}});if(n==="message"&&s.onmessage)s.onmessage(e)}function run(){T.forEach(function(e){tm.push(setTimeout(function(){if(!s.dead)em(e[1],e[2])},e[0]))})}tm.push(setTimeout(function(){if(s.onopen)s.onopen({});em("settings",{});em("open",{});run();var iv=setInterval(function(){if(s.dead)clearInterval(iv);else run()},L)},30))}ES.CONNECTING=0;ES.OPEN=1;ES.CLOSED=2;window.EventSource=ES;})();'}
+function start(box){
+  var k=box.dataset.w,c=W[k];if(!c||box.__on)return;box.__on=1;
+  var tl=c.tl;if(k==='donate'){tl=[[0,'dsettings',{design:box.dataset.design||'aurora',duration:6,vpos:'middle',showMessage:true}]].concat(c.tl)}
+  html(k).then(function(h){
+    if(!box.__on)return;
+    var inj='<base href="'+BASE+k+'/"><script>'+shim(tl,c.loop)+'<\/script>';
+    var doc=/<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,function(m){return m+inj}):inj+h;
+    var f=document.createElement('iframe');f.setAttribute('scrolling','no');f.setAttribute('title','Живой виджет');f.width=c.w;f.height=c.h;f.style.width=c.w+'px';f.style.height=c.h+'px';
+    f.onload=function(){setTimeout(function(){f.classList.add('on');box.classList.add('go')},500)};
+    f.srcdoc=doc;box.appendChild(f);box.__f=f;fit(box);
+  }).catch(function(){box.__on=0});
+}
+function stop(box){box.__on=0;if(box.__f){box.__f.remove();box.__f=null}box.classList.remove('go')}
+function fit(box){var c=W[box.dataset.w];if(!c)return;var cw=box.clientWidth||c.w,s=Math.min(c.max||1,cw/c.w);box.style.height=Math.round(c.h*s)+'px';if(box.__f){box.__f.style.transform='scale('+s+')';box.__f.style.left=Math.max(0,(cw-c.w*s)/2)+'px'}}
+var boxes=[].slice.call(document.querySelectorAll('.lv'));
+boxes.forEach(function(b){var c=W[b.dataset.w];if(c)b.style.height=c.h+'px';fit(b)});
+window.addEventListener('resize',function(){boxes.forEach(fit)});
+window.__lvRestart=function(b){stop(b);setTimeout(function(){start(b);fit(b)},50)};
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){start(e.target);fit(e.target)}else stop(e.target)})},{rootMargin:'150px'});boxes.forEach(function(b){io2.observe(b)});
+}
+})();
 /* ---- reveal ---- */
 try{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('v');io.unobserve(x.target)}})},{threshold:.12});document.querySelectorAll('.fade').forEach(function(el){io.observe(el)})}catch(e){document.querySelectorAll('.fade').forEach(function(el){el.classList.add('v')})}
 })();
