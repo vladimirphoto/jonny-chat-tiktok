@@ -85,7 +85,7 @@
 var cb={},st={ttViewers:64,twLive:1,twViewers:86,ytLive:1,ytViewers:57,kkLive:1,kkViewers:41,views:1240,coins:3480,kaspi:12500,da:4000,follows:2,likes:18940,since:Date.now()-754000};
 window.overlay={onMsg:function(f){cb.m=f},onLike:function(f){cb.l=f},onJoin:function(f){cb.j=f},onLiker:function(f){cb.k=f},onStats:function(f){cb.s=f},onSettings:function(f){cb.t=f},onClear:function(f){cb.c=f},onPin:function(f){cb.p=f},onUsers:function(f){cb.u=f},
 state:function(){return {settings:{opacity:100,fontSize:100,onTop:true,locked:false,events:true,donations:true,joins:true,stats:true,hearts:true},stats:st,pin:null,users:{},feed:[]}},
-hit:function(){},set:function(){},grip:function(){},close:function(){},clear:function(){}};
+hit:function(){},set:function(){},grip:function(){},close:function(){try{parent.postMessage('ovclose','*')}catch(e){}},clear:function(){}};
 var G={name:'Роза',count:3,coins:1};
 var T=[
 [300,'m',{kind:'chat',platform:'tiktok',name:'Marina_KZ',text:'Привет из Астаны! Всем хорошего эфира',color:'#f472b6',sub:true}],
