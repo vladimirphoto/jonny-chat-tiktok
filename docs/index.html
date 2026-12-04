@@ -125,6 +125,13 @@ canvas#osc{width:100%;height:110px;display:block;margin-top:22px;border-radius:1
 @media(max-width:1100px){.links{gap:18px;font-size:13.5px}}
 .up{position:fixed;right:22px;bottom:22px;z-index:70;width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);background:var(--grad);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 34px -8px rgba(236,72,153,.7);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .3s,transform .3s}.up.on{opacity:1;transform:none;pointer-events:auto}.up:hover{transform:translateY(-3px)}.up svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:620px){.up{right:14px;bottom:14px}}
+.pl{z-index:2;position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:var(--grad);box-shadow:0 10px 36px rgba(0,0,0,.55),0 0 0 8px rgba(255,255,255,.12);transition:transform .25s}.pl::after{content:"";position:absolute;left:27px;top:20px;border:14px solid transparent;border-left:21px solid #fff}.vid:hover .pl{transform:scale(1.1)}
+.vid{position:relative;display:block;width:100%;padding:0;border:0;background:linear-gradient(135deg,#2a1650,#0b0912 70%);cursor:pointer;aspect-ratio:16/9;overflow:hidden}.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vid::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.35));pointer-events:none}.vid.go::after{display:none}.vid.v9{aspect-ratio:9/16}
+.vh{margin-top:70px;display:grid;grid-template-columns:.8fr 1.4fr;gap:40px;align-items:center}.vh>*{min-width:0}.vh .vid{border-radius:22px;border:1px solid var(--line2);box-shadow:0 50px 100px -40px rgba(139,92,246,.55)}.vh h3{font-size:clamp(22px,2.6vw,32px);margin:6px 0 12px}.vh p{color:var(--mut)}
+.pm{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}.pm>*{min-width:0}
+.ph{display:flex;justify-content:center;position:relative}.ph::before{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(236,72,153,.3),rgba(139,92,246,.18) 50%,transparent 70%);filter:blur(30px);top:50%;left:50%;transform:translate(-50%,-50%);z-index:-1;pointer-events:none}
+.ph-f{position:relative;width:min(300px,100%);padding:10px;border-radius:42px;background:linear-gradient(160deg,#2a2638,#0d0b14);border:1px solid var(--line2);box-shadow:0 50px 90px -30px rgba(139,92,246,.6),inset 0 0 0 2px rgba(255,255,255,.05)}.ph-f .vid{border-radius:32px}.ph-n{position:absolute;left:50%;top:18px;width:76px;height:20px;margin-left:-38px;border-radius:12px;background:#07060c;z-index:3;pointer-events:none}
+@media(max-width:980px){.vh,.pm{grid-template-columns:1fr;gap:30px}.vh{margin-top:50px}}
 /* оверлей без подложки */
 .ovg{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.ovg>*{min-width:0}
 .ovst{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:600px;position:relative}
@@ -222,6 +229,12 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(
 <span class="chip"><svg><use href="#i-tt"/></svg>TikTok LIVE</span><span class="chip"><svg><use href="#i-tw"/></svg>Twitch</span><span class="chip"><svg><use href="#i-yt"/></svg>YouTube</span><span class="chip"><svg><use href="#i-kk"/></svg>Kick</span>
 <span class="chip"><svg><use href="#i-da"/></svg>DonationAlerts</span><span class="chip"><svg><use href="#i-kp"/></svg>Донаты Каспи</span><span class="chip"><svg><use href="#i-tg"/></svg>Анонсы в Telegram</span><span class="chip"><svg><use href="#i-obs"/></svg>OBS Studio</span><span class="chip"><svg><use href="#i-ttl"/></svg>TikTok LIVE Studio</span><span class="chip"><svg><use href="#i-fa"/></svg>Fish Audio</span></div></div></section>
 
+<section id="promo" style="padding:70px 0 40px"><div class="w"><div class="pm">
+<div class="fade"><span class="pill">РОЛИК О ПРОГРАММЕ</span><h2 style="margin-top:14px">ЭхоЧат LIVE <span class="g">в действии</span></h2><p class="sub">Короткий ролик: как чат всех платформ превращается в голоса прямо в эфире. Нажмите на экран телефона.</p>
+<div class="cta"><a class="btn p" href="https://github.com/vladimirphoto/jonny-chat-tiktok/releases/latest/download/EchoChat-LIVE-Setup.exe">Скачать для Windows</a><a class="btn" href="https://youtube.com/shorts/4TDbRI258dI" target="_blank" rel="noopener">Открыть на YouTube</a></div></div>
+<div class="ph fade"><div class="ph-f"><i class="ph-n"></i><button type="button" class="vid v9" data-id="4TDbRI258dI" aria-label="Смотреть ролик о программе"><img src="https://i.ytimg.com/vi/4TDbRI258dI/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><i class="pl" aria-hidden="true"></i></button></div></div>
+</div></div></section>
+
 <section id="voice" style="padding-top:90px"><div class="w"><h2 class="fade">Попробуйте нейро-озвучку <span class="g">Fish Audio</span> прямо здесь</h2><p class="sub fade">Напишите фразу, как будто её отправил зритель, и услышьте голос из программы.</p><p class="fnote fade"><b>Fish Audio подключается отдельно.</b> Заведите свой API-ключ на fish.audio и вставьте его в программу: озвучка идёт с вашего аккаунта Fish, а оплата за синтез идёт напрямую им и в тариф Pro не входит. Без ключа работают 8 бесплатных голосов Microsoft Edge.</p>
 <div class="fish">
 <div class="fcard fade">
@@ -273,7 +286,9 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(
 <section id="donations" style="padding-top:60px"><div class="w"><h2 class="fade">Донаты <span class="g">Каспи</span> и DonationAlerts прямо в эфире</h2><p class="sub fade">Деньги пришли, и на экране сразу плашка с именем, суммой и вашей картинкой. Выберите дизайн.</p>
 <div class="dn"><div class="fade"><div class="stage"><div class="lv" id="dlv" data-w="donate" data-design="aurora"><img class="fb" src="img/don-aurora.webp" alt="Плашка доната в дизайне Аврора"></div></div>
 <div class="dsw" id="dsw"><button class="on" data-d="aurora">Аврора</button><button data-d="eq">Эквалайзер</button><button data-d="crystal">Кристалл</button><button data-d="orbit">Орбита</button></div></div>
-<div class="fade"><div class="how"><div><b>Каспи.</b> Донат приходит автоматически через команду на iPhone с iOS 27: вставляете токен, и всё работает.</div><div><b>DonationAlerts.</b> Вход одним кликом, доступен даже в бесплатном Lite.</div><div><b>Топ донатов.</b> Оба источника в одном рейтинге, донаты одного человека складываются.</div><div><b>Звуки.</b> Своя мелодия на каждую сумму.</div></div></div></div></div></section>
+<div class="fade"><div class="how"><div><b>Каспи.</b> Донат приходит автоматически через команду на iPhone с iOS 27: вставляете токен, и всё работает.</div><div><b>DonationAlerts.</b> Вход одним кликом, доступен даже в бесплатном Lite.</div><div><b>Топ донатов.</b> Оба источника в одном рейтинге, донаты одного человека складываются.</div><div><b>Звуки.</b> Своя мелодия на каждую сумму.</div></div></div></div>
+<div class="vh fade"><div class="vh-t"><span class="pill pro">ВИДЕОИНСТРУКЦИЯ</span><h3>Как подключить донаты Kaspi на iOS</h3><p>Пошаговый показ на iPhone: от команды до первого доната на экране стрима.</p></div>
+<button type="button" class="vid" data-id="llzcL0y9lGA" aria-label="Смотреть видео: как подключить донаты Kaspi на iOS"><img src="https://i.ytimg.com/vi/llzcL0y9lGA/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><i class="pl" aria-hidden="true"></i></button></div></div></section>
 
 <section id="telegram" style="padding-top:60px"><div class="w"><div class="tg">
 <div class="fade"><h2>Один клик, и подписчики знают, что вы <span class="g">в эфире</span></h2><p class="sub">Программа отправляет анонс в ваш Telegram-канал со ссылками на все платформы, где идёт стрим. Не нужно писать пост вручную.</p></div>
@@ -365,6 +380,8 @@ function go(){var t=$('#dm').textContent.trim();if(!t)return;var now=Date.now();
 if(window.speechSynthesis)speechSynthesis.cancel();sample(t).catch(function(){sys(t)})}
 document.querySelectorAll('.ex button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.ex button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');$('#dm').textContent=b.dataset.m;last=0;go()}});
 
+/* ---- видео: плеер подгружается по клику ---- */
+document.querySelectorAll('.vid').forEach(function(b){b.onclick=function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0&playsinline=1';f.title='Видео';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.classList.add('go');b.innerHTML='';b.appendChild(f);b.onclick=null}});
 /* ---- кнопка наверх ---- */
 (function(){var u=$('#up');function t(){u.classList.toggle('on',window.scrollY>700)}window.addEventListener('scroll',t,{passive:true});t();
 u.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})}})();
