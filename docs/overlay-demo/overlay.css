@@ -1,0 +1,212 @@
+/* Оверлей чата: тёмная панель в духе окна чата TikTok LIVE Studio */
+:root{--bg:#121214;--line:#2b2b30;--text:#f3f3f6;--muted:#8e8e98;--tt:#25d5ec;--tw:#a970ff;--yt:#ff4e45;--kk:#53fc18;--live:#fe2c55;--hov:rgba(255,255,255,.08)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:transparent;color:var(--text);font:14px/1.35 "Segoe UI",system-ui,Arial,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer}
+/* прозрачность относится только к фону (--a): рамка, текст и значки всегда видны полностью; лёгкая тень делает текст читаемым и на прозрачном фоне */
+.panel{position:relative;display:flex;flex-direction:column;height:100%;border:1px solid #4a4a56;border-radius:14px;overflow:hidden;background:rgba(18,18,20,var(--a,1));text-shadow:0 1px 3px rgba(0,0,0,.85)}
+
+/* шапка: её можно перетаскивать, кнопки — нет */
+.top{display:flex;align-items:center;gap:10px;padding:12px 12px 8px 14px;-webkit-app-region:drag;flex:none}
+.badge{padding:2px 8px;border-radius:5px;background:var(--live);color:#fff;font-weight:800;font-size:11px;letter-spacing:.04em;line-height:16px}
+.badge.off{background:#3a3a42;color:#b9b9c2}
+.time{font-weight:600;font-size:16px;font-variant-numeric:tabular-nums}
+.time[hidden]{display:none}
+.grow{flex:1}
+.ib{-webkit-app-region:no-drag;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:8px;background:transparent;color:#f1f1f5}
+.ib:hover{background:var(--hov);color:#fff}
+.ib svg{width:18px;height:18px}
+.ib.on{color:var(--tt)}
+body.locked .top{-webkit-app-region:no-drag}
+.ib.close:hover{background:var(--live);color:#fff}
+
+/* счётчики */
+.stats{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;padding:2px 14px 12px;flex:none;border-bottom:1px solid #3a3a44}
+.stats[hidden]{display:none}
+.st{display:inline-flex;align-items:center;gap:6px;color:#fff;font-size:14px}
+.st[hidden]{display:none} /* без этого display:inline-flex выше перебивает атрибут hidden, и значок Twitch виден всегда */
+.st svg{width:17px;height:17px;flex:none;color:#e6e6ec}
+.st b{font-weight:600;font-variant-numeric:tabular-nums;color:#fff} /* цифры всегда белые, цвет несут только значки */
+/* значки цветные: цвет платформы или смысла счётчика */
+#stTt svg{color:#25f4ee} /* зрители TikTok — фирменный бирюзовый */
+.st svg.tw-ic{color:#9146ff} /* Twitch — фиолетовый */
+.st svg.yt-ic{color:#ff2d2d} /* YouTube — красный */
+.st svg.kk-ic{color:#53fc18} /* Kick — зелёный */
+#stViews svg{color:#4da3ff} /* просмотры — синий */
+#stCoins svg{color:#ff5fa2} /* подарки — розовый */
+.st svg.kp-ic{color:#f14635} /* Каспи — фирменный красный */
+.st svg.da-ic{color:#f57d00} /* DonationAlerts — оранжевый */
+#stFollows svg{color:#3ddc84} /* новые подписки — зелёный */
+#stLikes svg{color:#ff3b5c} /* лайки — алое сердце */
+
+/* лента */
+.wrap{position:relative;flex:1;min-height:0}
+.feed{zoom:var(--fs,1);position:absolute;inset:0;overflow-y:auto;padding:12px 14px 14px;display:flex;flex-direction:column;gap:14px;user-select:text;-webkit-user-select:text}
+.feed::-webkit-scrollbar{width:8px}.feed::-webkit-scrollbar-thumb{background:#34343b;border-radius:8px}.feed::-webkit-scrollbar-track{background:transparent}
+.row{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.row.in{animation:in .22s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.av{flex:none;width:34px;height:34px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;background:#6b7280}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.body{min-width:0;flex:1}
+.nm{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13.5px;color:var(--tt);word-break:break-word}
+.row.twitch .nm{color:var(--tw)}
+.row.youtube .nm{color:var(--yt)}
+.row.kick .nm{color:var(--kk)}
+.row.fol .nm>span:first-of-type,.pin-nm.fol>span:first-of-type{background:linear-gradient(90deg,#a78bfa,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none} /* ник подписавшегося в этом эфире — розово-фиолетовый; у остальных прежний цвет */
+.nm svg{width:13px;height:13px;flex:none;opacity:.95}
+.tx{margin-top:1px;font-weight:600;font-size:14.5px;color:var(--text);word-break:break-word;overflow-wrap:anywhere}
+
+/* подарки и подписки: серый круг и одна строка, как «теперь подписчик» в TikTok LIVE Studio */
+.row.ev{align-items:center}
+.row.ev .av{background:#2a2a30;color:#c4c4cd}
+.row.ev .av svg{width:18px;height:18px}
+.row.ev .tx{margin:0;font-weight:600;color:#dcdce3}
+.row.ev .tx b{font-weight:700;color:#fff}
+.row.ev.gift .tx{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px}
+.row.ev.gift img.gi{width:26px;height:26px;object-fit:contain}
+.row.ev .cnt{font-weight:800;color:#ffd166;font-variant-numeric:tabular-nums} /* сколько подарков: «×5» */
+.row.ev .cost{font-weight:700;color:#ffd166;opacity:.85;font-size:.92em;font-variant-numeric:tabular-nums} /* цена подарка в монетах */
+.row.ev.gift.big{background:linear-gradient(90deg,rgba(255,209,102,.18),transparent);box-shadow:inset 3px 0 0 #ffd166} /* дорогой подарок: от 100 монет */
+.row.ev.gift.huge{background:linear-gradient(90deg,rgba(255,120,60,.28),rgba(255,209,102,.08) 70%,transparent);box-shadow:inset 4px 0 0 #ff7a3d} /* очень дорогой: от 10 000 монет */
+.row.ev.gift.big img.gi,.row.ev.gift.huge img.gi{width:34px;height:34px}
+.jb .cost{font-weight:700;color:#ffd166;opacity:.85;font-size:.92em}
+.feed.no-ev .row.ev:not(.tsub){display:none} /* подписки и фолловеры Twitch видны всегда */
+/* донаты Каспи и DonationAlerts: золотая плашка, всегда видна */
+.row.don{align-items:flex-start;background:linear-gradient(90deg,rgba(245,185,66,.22),rgba(245,185,66,.06));border:1px solid rgba(245,185,66,.45);border-radius:12px;padding:8px 10px}
+.row.don .av{background:#f5b942;color:#2b1d00}
+.row.don .av svg{width:18px;height:18px}
+.row.don .tx{margin:0;font-weight:600;color:#fff}
+.row.don .tx b{font-weight:700}
+.row.don .sum{font-weight:800;color:#ffd166;font-variant-numeric:tabular-nums}
+.row.don .src{margin-left:8px;padding:1px 7px;border-radius:99px;font-size:10px;font-weight:700;letter-spacing:.02em;background:rgba(255,255,255,.12);color:#e8e8ee}
+.row.don.kaspi .src{background:#f14635;color:#fff}
+.row.don.da .src{background:#f57d07;color:#fff}
+.row.don.youtube{background:linear-gradient(90deg,rgba(255,0,51,.2),rgba(255,0,51,.05));border-color:rgba(255,78,69,.5)} /* Super Chat YouTube */
+.row.don.youtube .av{background:#ff0033;color:#fff}.row.don.youtube .src{background:#ff0033;color:#fff}.row.don.youtube .sum{color:#fff}
+.row.don .dmsg{margin-top:3px;color:#f1f1f5;font-weight:500;overflow-wrap:anywhere}
+
+/* точки «⋯» напротив ника: меню закрепления сообщения. Видны только при открытом замке, чтобы не попадать в эфир (при замке их нет) */
+.nm .dots{-webkit-app-region:no-drag;display:grid;place-items:center;flex:none;width:24px;height:20px;margin:-2px -4px -2px auto;padding:0;border:0;border-radius:6px;background:transparent;color:#c9c9d2;opacity:.45;text-shadow:none;transition:opacity .15s,background .15s}
+.nm .dots svg{width:16px;height:16px;fill:currentColor}
+.row:hover .dots,.nm .dots:focus-visible,.nm .dots.on{opacity:1}
+.nm .dots:hover,.nm .dots.on{background:var(--hov);color:#fff}
+body.locked .nm .dots{display:none}
+
+/* закреплённое сообщение: плашка между счётчиками и лентой */
+.pinbar{flex:none;display:flex;align-items:flex-start;gap:10px;margin:8px 10px 0;padding:9px 8px 9px 11px;border-radius:12px;background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(236,72,153,.18));border:1px solid rgba(167,139,250,.45);animation:in .22s ease-out}
+.pinbar[hidden]{display:none}
+.pin-ic{flex:none;display:grid;place-items:center;width:26px;height:26px;margin-top:1px;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff}
+.pin-ic svg{width:14px;height:14px}
+.pin-body{flex:1;min-width:0}
+.pin-nm{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px;color:var(--tt);word-break:break-word}
+.pin-nm.twitch{color:var(--tw)}
+.pin-nm.youtube{color:var(--yt)}
+.pin-nm.kick{color:var(--kk)}
+.pin-tx{margin-top:1px;font-weight:600;font-size:14px;color:#fff;word-break:break-word;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;user-select:text;-webkit-user-select:text}
+.pin-meta{margin-top:3px;font-size:11.5px;font-weight:600;color:#c4b5fd;font-variant-numeric:tabular-nums;text-shadow:none}
+.pin-meta:empty{display:none}
+.pin-x{-webkit-app-region:no-drag;flex:none;display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:7px;background:transparent;color:#e4e4ea;text-shadow:none}
+.pin-x svg{width:14px;height:14px}
+.pin-x:hover{background:var(--live);color:#fff}
+body.locked .pin-x,body.locked .pin-meta{display:none} /* при замке виден только сам закреп: ни кнопки, ни обратного отсчёта */
+
+/* меню сроков закрепления */
+.pinmenu{position:absolute;z-index:7;width:190px;padding:6px;border-radius:12px;background:#1b1b20;border:1px solid #3a3a44;box-shadow:0 12px 32px rgba(0,0,0,.55);text-shadow:none}
+.pinmenu[hidden]{display:none}
+.pinmenu-h{padding:6px 10px 8px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.pinmenu button{display:block;width:100%;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:#e9e9ef;font-weight:600;font-size:13.5px;text-align:left}
+.pinmenu button:hover{background:var(--hov);color:#fff}
+.pinmenu button[hidden]{display:none}
+.pinmenu .pm-who{margin-top:6px;padding-top:10px;border-top:1px solid #34343c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pinmenu button.danger{color:#ff8a8a}
+.pinmenu button.danger:hover{background:var(--live);color:#fff}
+.row.umut .nm>span:first-of-type::after{content:" 🔇";font-size:11px;opacity:.85} /* зритель под мьютом: рядом с ником значок */
+.pinmenu button.end{margin-top:4px;border-top:1px solid #34343c;border-radius:0 0 8px 8px;padding-top:10px;color:#c4b5fd}
+
+/* значок Sub: подписчик канала, стоит сразу после ника (в ленте, в строках подарков и в строке внизу); у остальных его нет */
+.sub{display:inline-flex;align-items:center;gap:3px;flex:none;height:17px;margin-left:6px;padding:0 7px 0 5px;vertical-align:middle;border-radius:9px;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;font-size:10.5px;font-weight:800;line-height:1;letter-spacing:.03em;text-shadow:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.fan{display:inline-flex;align-items:center;flex:none;height:17px;margin-left:6px;padding:0 7px;border-radius:9px;background:linear-gradient(135deg,#f43f5e,#fb923c);color:#fff;font-size:10.5px;font-weight:800;line-height:1;letter-spacing:.02em;text-shadow:none;vertical-align:middle} /* уровень фан-клуба */
+.nm .fan{margin-left:0}
+.nm .sub svg,.sub svg{width:10px;height:10px;fill:currentColor;opacity:1}
+.nm .sub,.row.ev.gift .tx .sub{margin-left:0} /* там между элементами уже есть отступ (gap) */
+
+.empty{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);text-align:center;color:var(--muted);font-size:13.5px;line-height:1.5;pointer-events:none}
+.empty[hidden]{display:none}
+
+.down{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:6px 14px;border:0;border-radius:999px;background:#2f2f37;color:#fff;font-weight:600;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.down:hover{background:#3a3a44}
+.down[hidden]{display:none}
+
+/* лайки: сердечки стартуют у правого нижнего угла и плавно летят вверх, исчезая (движение задаёт страница через Web Animations) */
+.hearts{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.ht{position:absolute;bottom:14px;display:block;color:#ff4d5e;opacity:0;will-change:transform,opacity;text-shadow:none}
+.ht svg{display:block;width:100%;height:100%;fill:currentColor}
+
+/* настройки (шестерёнка) */
+.pop{position:absolute;right:10px;top:46px;width:250px;max-height:calc(100% - 56px);overflow-y:auto;padding:12px 14px 14px;border-radius:12px;background:#1b1b20;border:1px solid #3a3a44;box-shadow:0 12px 32px rgba(0,0,0,.55);z-index:6;text-shadow:none}
+.pop[hidden]{display:none}
+.pop-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#cfcfd8}
+.pop-row b{font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+.pop input[type=range]{width:100%;margin:8px 0 4px;accent-color:#8b5cf6}
+.sw{display:flex;align-items:center;gap:10px;padding:7px 0;cursor:pointer;font-size:13px;color:#e4e4ea}
+.sw input{display:none}
+.sw i{width:36px;height:20px;border-radius:20px;background:rgba(255,255,255,.14);position:relative;flex:none;transition:.2s}
+.sw i:after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+i{background:linear-gradient(135deg,#8b5cf6,#ec4899)}
+.sw input:checked+i:after{left:19px}
+.clear{width:100%;margin-top:8px;padding:8px;border:1px solid #3a3a43;border-radius:9px;background:transparent;color:#d9d9e1;font-weight:600;font-size:13px}
+.clear:hover{background:var(--hov)}
+
+/* действия зрителей (подарок, репост, «ник — теперь с нами», лайк): одна строка под лентой на 5 секунд, в ленте записей нет.
+   Пока действий нет, места под строку нет вовсе — нижняя строка принадлежит чату. Появилось действие — строка плавно выезжает,
+   чат поднимается на вторую строку; действие ушло — строка уезжает, и чат снова внизу */
+.joinbar{flex:none;height:0;padding:0 14px;display:flex;align-items:center;overflow:hidden;transition:height .22s ease}
+.joinbar.on{height:50px}
+body.no-jn .joinbar{display:none}
+.jb{display:flex;align-items:center;gap:10px;min-width:0;width:100%;margin-bottom:6px;animation:jbin .2s ease-out}
+.jb.out{animation:jbout .35s ease-in forwards}
+.jb .av{background:#2a2a30;color:#c4c4cd;width:34px;height:34px}
+.jb .av svg{width:18px;height:18px}
+.jb.lk .av{color:#ff4d5e}
+.jb.lk .av svg{width:17px;height:17px;fill:currentColor}
+.jb .tx{margin:0;min-width:0;font-weight:600;color:#dcdce3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jb .tx b{font-weight:700;color:#fff}
+.jb .cnt{font-weight:800;color:#ffd166;font-variant-numeric:tabular-nums} /* сколько подарков: «×5» */
+.jb img.gi{width:24px;height:24px;object-fit:contain;vertical-align:middle;margin-left:6px}
+@keyframes jbin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes jbout{from{opacity:1}to{opacity:0}}
+
+/* ручки растягивания по краям (сверху окно двигают за шапку); при замке их нет */
+.grip{position:absolute;z-index:4;display:block;-webkit-app-region:no-drag}
+.grip.e{right:0;top:52px;bottom:12px;width:7px;cursor:ew-resize}
+.grip.w{left:0;top:52px;bottom:12px;width:7px;cursor:ew-resize}
+.grip.s{left:12px;right:12px;bottom:0;height:7px;cursor:ns-resize}
+.grip.se{right:0;bottom:0;width:14px;height:14px;cursor:nwse-resize}
+.grip.sw{left:0;bottom:0;width:14px;height:14px;cursor:nesw-resize}
+body.locked .grip{display:none}
+
+/* подписка Twitch в ленте: платная — фиолетовая, бесплатная (Prime) — зелёная */
+.ev.tsub .av{color:#c9a5ff}
+.ev.tsub.free .av{color:#86efac}
+.ev.tsub .tx{color:#e9d5ff}
+.ev.tsub.free .tx{color:#bbf7d0}
+.pinmenu{max-height:calc(100% - 16px);overflow-y:auto}
+.pinmenu{scrollbar-width:thin;scrollbar-color:#34343b transparent}
+.pinmenu::-webkit-scrollbar{width:8px}.pinmenu::-webkit-scrollbar-thumb{background:#34343b;border-radius:8px}.pinmenu::-webkit-scrollbar-thumb:hover{background:#45454f}.pinmenu::-webkit-scrollbar-track{background:transparent;margin:8px 0}.pinmenu::-webkit-scrollbar-button{display:none}
+/* тег фан-клуба: название клуба + плашка с уровнем; суперфанат — отдельная золотая плашка */
+.fan{padding:0;overflow:hidden}
+.fan .fn{font-style:normal;padding:0 7px;height:100%;display:inline-flex;align-items:center;background:rgba(0,0,0,.28);max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fan .fl{font-weight:800;padding:0 7px;display:inline-flex;align-items:center;height:100%}
+.sfan{display:inline-flex;align-items:center;gap:3px;flex:none;height:17px;margin-left:6px;padding:0 8px 0 6px;border-radius:9px;background:linear-gradient(135deg,#f59e0b,#fde047);color:#422006;font-size:10.5px;font-weight:800;line-height:1;text-shadow:none;vertical-align:middle;box-shadow:0 0 8px rgba(250,204,21,.45)}
+.nm .sfan{margin-left:0}
+.sfan svg{width:10px;height:10px;fill:currentColor}
+/* фан-клуб как в TikTok: сердечко + название + уровень; серое сердце — клуб «спит»; синий ромб — уровень зрителя */
+.fan{height:17px;padding:0 7px 0 5px;gap:4px;background:rgba(251,146,60,.18);border:1px solid rgba(251,146,60,.55);color:#fed7aa;overflow:hidden}
+.fan svg{width:11px;height:11px;fill:#fb923c;flex:none}
+.fan .fn{background:none;padding:0;max-width:80px}
+.fan .fl{padding:0;font-weight:800}
+.fan.sleep{background:rgba(156,163,175,.16);border-color:rgba(156,163,175,.45);color:#d1d5db}
+.fan.sleep svg{fill:#9ca3af}
+.grd{display:inline-flex;align-items:center;flex:none;height:17px;margin-right:4px;padding:0 7px 0 18px;border-radius:9px;background:#2563eb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23bfdbfe' d='M12 2l9 8-9 12L3 10z'/%3E%3C/svg%3E") 4px 50%/11px no-repeat;color:#fff;font-size:10.5px;font-weight:800;line-height:1;vertical-align:middle}
+.nm .fan,.nm .grd,.nm .sfan{margin-left:0}
