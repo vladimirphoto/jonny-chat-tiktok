@@ -123,6 +123,8 @@ canvas#osc{width:100%;height:110px;display:block;margin-top:22px;border-radius:1
 .rs{list-style:none;padding:0;display:grid;gap:14px}.rs li{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03)}.rs i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font:800 15px "Manrope",sans-serif;font-style:normal;color:#fff}.rs b{display:block}.rs p{color:var(--mut);font-size:14.5px;margin-top:2px}
 @media(max-width:980px){.ref{grid-template-columns:1fr;padding:26px}}
 @media(max-width:1100px){.links{gap:18px;font-size:13.5px}}
+.up{position:fixed;right:22px;bottom:22px;z-index:70;width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);background:var(--grad);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 34px -8px rgba(236,72,153,.7);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .3s,transform .3s}.up.on{opacity:1;transform:none;pointer-events:auto}.up:hover{transform:translateY(-3px)}.up svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:620px){.up{right:14px;bottom:14px}}
 /* оверлей без подложки */
 .ovg{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.ovg>*{min-width:0}
 .ovst{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:600px;position:relative}
@@ -315,6 +317,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(
 <section class="final"><div class="w"><h2 class="fade">Пусть ваш чат <span class="g">заговорит</span></h2><div class="cta fade"><a class="btn p" href="https://github.com/vladimirphoto/jonny-chat-tiktok/releases/latest/download/EchoChat-LIVE-Setup.exe">Скачать для Windows</a><a class="btn" href="https://github.com/vladimirphoto/jonny-chat-tiktok/releases/latest">Для Mac (M1 и новее)</a></div><img class="fade" src="img/author.webp" alt="Владимир, автор ЭхоЧат LIVE" loading="lazy" style="width:84px;height:84px;border-radius:50%;object-fit:cover;margin:34px auto 0;display:block;border:2px solid var(--line2)"><p class="fade" style="color:var(--mut);max-width:560px;margin:16px auto 0;font-size:15px">Сделано стримером для стримеров. Я Владимир, стример и фотограф из Казахстана, и проверяю каждую функцию на своих эфирах.</p></div></section>
 <footer><div class="w"><span>© ЭхоЧат LIVE · Разработано стримером для стримеров</span><span><a href="https://vladimirphoto.github.io/jonny-chat-tiktok/open/privacy/">Конфиденциальность</a><a href="https://vladimirphoto.github.io/jonny-chat-tiktok/open/terms/">Условия</a><a href="https://t.me/artavenuekz">Telegram</a><a href="https://www.tiktok.com/@yanejonny">TikTok</a></span></div></footer>
 
+<button class="up" id="up" type="button" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script>
 /* Демо озвучки: записи голосов Fish Audio лежат в docs/voices/v<голос>-<фраза>.mp3 (голос и фраза по порядку, с 1). */
 var TTS={voices:[{id:'1',name:'Девушка · Fish Audio'},{id:'2',name:'Парень · Fish Audio'}],cooldownMs:1500};
@@ -362,6 +365,9 @@ function go(){var t=$('#dm').textContent.trim();if(!t)return;var now=Date.now();
 if(window.speechSynthesis)speechSynthesis.cancel();sample(t).catch(function(){sys(t)})}
 document.querySelectorAll('.ex button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.ex button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');$('#dm').textContent=b.dataset.m;last=0;go()}});
 
+/* ---- кнопка наверх ---- */
+(function(){var u=$('#up');function t(){u.classList.toggle('on',window.scrollY>700)}window.addEventListener('scroll',t,{passive:true});t();
+u.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})}})();
 /* ---- оверлей чата ---- */
 var ovOn=false;
 function ovOpen(){var f=$('#ovf');f.hidden=false;f.src='overlay-demo/index.html?'+Date.now();$('#ovre').hidden=true;ovOn=true}
