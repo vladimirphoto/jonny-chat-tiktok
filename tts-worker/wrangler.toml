@@ -1,8 +1,0 @@
-name = "echochat-site-tts"
-main = "worker.js"
-compatibility_date = "2026-11-01"
-
-[vars]
-MODEL = "s2.1-pro"
-# id голосов Fish Audio, которые разрешены в демо
-VOICES = "[\"aea35143103e4d91b403460d4790b814\",\"6d257b418a6d43b69f874ab16b8dcf98\"]"

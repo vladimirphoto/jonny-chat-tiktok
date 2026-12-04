@@ -117,10 +117,11 @@ canvas#osc{width:100%;height:110px;display:block;margin-top:22px;border-radius:1
 /* tour */
 
 
+.phr{margin:0 0 22px;padding:14px 16px;border:1px solid var(--line2);border-radius:14px;background:rgba(255,255,255,.04);font-weight:600}.ex button.on{border-color:transparent;background:var(--grad);color:#fff}
 /* оверлей без подложки */
 .ovg{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.ovg>*{min-width:0}
 .ovst{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:600px;position:relative}
-.ovst iframe{color-scheme:normal;width:min(460px,100%);height:580px;border:0;background:transparent;filter:drop-shadow(0 40px 60px rgba(139,92,246,.35)) drop-shadow(0 10px 24px rgba(0,0,0,.5));transform:rotate(-1.5deg)}.ovst iframe[hidden]{display:none}
+.ovst iframe{color-scheme:normal;width:min(460px,100%);height:580px;border:0;background:transparent;filter:drop-shadow(0 40px 60px rgba(139,92,246,.35)) drop-shadow(0 10px 24px rgba(0,0,0,.5));}.ovst iframe[hidden]{display:none}
 .ovst::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(168,85,247,.28),transparent 68%);filter:blur(30px);z-index:-1;pointer-events:none}
 @media(max-width:980px){.ovg{grid-template-columns:1fr;gap:30px}}
 /* лого */
@@ -217,11 +218,12 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(
 <section id="voice" style="padding-top:90px"><div class="w"><h2 class="fade">Попробуйте нейро-озвучку <span class="g">Fish Audio</span> прямо здесь</h2><p class="sub fade">Напишите фразу, как будто её отправил зритель, и услышьте голос из программы.</p>
 <div class="fish">
 <div class="fcard fade">
-<p class="lab">Сообщение зрителя</p><div class="inp"><input id="dm" value="Здравствуйте из Алматы! Классный эфир" maxlength="120" aria-label="Сообщение"><button class="btn p" id="dgo" type="button" style="height:52px;padding:0 22px">Озвучить</button></div>
-<div class="ex"><button data-m="Привет, Светлана! Как настроение?">Приветствие</button><button data-m="Отправил розу, прочитай мой ник!">Подарок</button><button data-m="Стример, а кот у тебя настоящий?">Вопрос</button><button data-m="Спасибо за эфир, всем хорошего вечера">Прощание</button></div>
+<p class="lab">Выберите сообщение зрителя, и оно прозвучит</p>
+<div class="ex" style="margin-bottom:22px"><button class="on" data-m="Привет, Светлана! Как настроение?">Приветствие</button><button data-m="Отправил розу, прочитай мой ник!">Подарок</button><button data-m="Стример, а кот у тебя настоящий?">Вопрос</button><button data-m="Спасибо за эфир, всем хорошего вечера">Прощание</button></div>
+<p class="phr" id="dm">Привет, Светлана! Как настроение?</p>
 <p class="lab">Голос</p><div class="sel" id="sel"><button class="sel-b" id="selb" type="button" aria-haspopup="listbox" aria-expanded="false"></button><ul class="sel-l" id="sell" role="listbox" aria-label="Голос"></ul><select id="dv" aria-hidden="true" tabindex="-1"></select></div>
 <canvas id="osc" width="800" height="220"></canvas>
-<p class="fst" id="fst">Нажмите «Озвучить»</p></div>
+<p class="fst" id="fst">Нажмите на сообщение выше</p></div>
 <div class="fade"><ul class="fl"><li><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><div><b>Живые голоса, не робот.</b> Подключается ваш API-ключ Fish Audio, голоса выбираются из каталога.</div></li><li><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><div><b>Свой голос на каждую платформу.</b> Например, TikTok читает один голос, Kick другой.</div></li><li><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9L12 3.5z"/></svg></span><div><b>Голос по уровню фан-клуба</b> и личные голоса для постоянных зрителей.</div></li><li><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><b>Не останавливается.</b> Закончились деньги на счёте Fish, и озвучка сама переходит на Edge.</div></li><li><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4L3 5z"/></svg></span><div><b>Фильтры.</b> Мат, ссылки, команды, @упоминания и повторы не озвучиваются.</div></li></ul></div>
 
 <div class="uv fade"><div class="uv-t"><span class="pill pro">PRO</span><span class="pill">только TikTok</span><h3>Личный голос каждому зрителю</h3><p>Зритель TikTok узнаёт себя по голосу. Закрепите за любым ником свой голос Fish Audio, и его сообщения всегда звучат по-своему. Для постоянных зрителей, модераторов и друзей канала.</p></div>
@@ -300,10 +302,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(
 <footer><div class="w"><span>© ЭхоЧат LIVE · Разработано стримером для стримеров</span><span><a href="https://vladimirphoto.github.io/jonny-chat-tiktok/open/privacy/">Конфиденциальность</a><a href="https://vladimirphoto.github.io/jonny-chat-tiktok/open/terms/">Условия</a><a href="https://t.me/artavenuekz">Telegram</a><a href="https://www.tiktok.com/@yanejonny">TikTok</a></span></div></footer>
 
 <script>
-/* ===== Настройки демо-озвучки Fish Audio =====
-   endpoint: адрес прокси (папка tts-worker), ключ хранится в Worker и в страницу не попадает.
-   voices: id голосов Fish (reference_id). Пока пусто, демо говорит системным голосом браузера. */
-var TTS={endpoint:'',key:'',model:'s2.1-pro',voices:[{id:'aea35143103e4d91b403460d4790b814',name:'Голос 1 · из каталога Fish'},{id:'6d257b418a6d43b69f874ab16b8dcf98',name:'Голос 2 · из каталога Fish'}],cooldownMs:5000};
+/* Демо озвучки: записи голосов Fish Audio лежат в docs/voices/v<голос>-<фраза>.mp3 (голос и фраза по порядку, с 1). */
+var TTS={voices:[{id:'1',name:'Голос 1 · Fish Audio'},{id:'2',name:'Голос 2 · Fish Audio'}],cooldownMs:1500};
 </script>
 <script>
 (function(){
@@ -327,7 +327,7 @@ var sel=$('#dv'),fst=$('#fst'),osc=$('#osc'),ctx2=osc.getContext('2d'),AC,an,las
 TTS.voices.forEach(function(v,i){var o=document.createElement('option');o.value=v.id;o.textContent=v.name;sel.appendChild(o)});
 var MIC='<svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/></svg>',selB=$('#selb'),selL=$('#sell'),selW=$('#sel');
 function vrow(v){return '<span class="ico">'+MIC+'</span><span class="tx"><span>'+v.name.split(' · ')[0]+'</span><small>Нейроголос Fish Audio</small></span>'}
-function selDraw(){var v=TTS.voices.filter(function(x){return x.id===sel.value})[0]||TTS.voices[0];selB.innerHTML=vrow(v)+'<svg class="ch" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';selL.innerHTML='';TTS.voices.forEach(function(x){var li=document.createElement('li');li.className='sel-o';li.setAttribute('role','option');li.setAttribute('aria-selected',x.id===v.id?'true':'false');li.innerHTML=vrow(x)+'<svg class="ok" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';li.onclick=function(){sel.value=x.id;selW.classList.remove('open');selB.setAttribute('aria-expanded','false');selDraw()};selL.appendChild(li)})}
+function selDraw(){var v=TTS.voices.filter(function(x){return x.id===sel.value})[0]||TTS.voices[0];selB.innerHTML=vrow(v)+'<svg class="ch" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';selL.innerHTML='';TTS.voices.forEach(function(x){var li=document.createElement('li');li.className='sel-o';li.setAttribute('role','option');li.setAttribute('aria-selected',x.id===v.id?'true':'false');li.innerHTML=vrow(x)+'<svg class="ok" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';li.onclick=function(){sel.value=x.id;last=0;selW.classList.remove('open');selB.setAttribute('aria-expanded','false');selDraw();go()};selL.appendChild(li)})}
 selB.onclick=function(){var o=selW.classList.toggle('open');selB.setAttribute('aria-expanded',o?'true':'false')};
 document.addEventListener('click',function(e){if(!selW.contains(e.target)){selW.classList.remove('open');selB.setAttribute('aria-expanded','false')}});document.addEventListener('keydown',function(e){if(e.key==='Escape'){selW.classList.remove('open');selB.setAttribute('aria-expanded','false')}});
 selDraw();
@@ -336,25 +336,18 @@ function status(t,e){fst.textContent=t;fst.className='fst'+(e?' err':'')}
 function draw(){var W=osc.width,H=osc.height;ctx2.clearRect(0,0,W,H);
 if(an){var d=new Uint8Array(an.frequencyBinCount);an.getByteFrequencyData(d);var n=56,bw=W/n;for(var i=0;i<n;i++){var v=d[Math.floor(i*d.length*.6/n)]/255,h=Math.max(6,v*H*.9),g=ctx2.createLinearGradient(0,H,0,0);g.addColorStop(0,'#8b5cf6');g.addColorStop(1,'#ec4899');ctx2.fillStyle=g;ctx2.beginPath();ctx2.roundRect(i*bw+3,(H-h)/2,bw-6,h,4);ctx2.fill()}}
 raf=requestAnimationFrame(draw)}
-function call(text,model){return fetch('https://api.fish.audio/v1/tts',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+TTS.key,'model':model},body:JSON.stringify({text:text,reference_id:sel.value||undefined,format:'mp3',mp3_bitrate:128,normalize:true,language:'ru',latency:'balanced'})})}
 function play(b){var a=new Audio(URL.createObjectURL(b));AC=AC||new (window.AudioContext||window.webkitAudioContext)();var src=AC.createMediaElementSource(a);an=AC.createAnalyser();an.fftSize=256;src.connect(an);an.connect(AC.destination);
 a.onended=function(){status('Готово. Попробуйте другую фразу')};cancelAnimationFrame(raf);draw();AC.resume();status('Играет голос Fish Audio');return a.play()}
-function fish(text){
-status('Синтез голоса…');
-if(!TTS.key){return fetch(TTS.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text,voice:sel.value})}).then(function(r){if(r.status===429)throw new Error('limit');if(!r.ok)throw new Error('http');return r.blob()}).then(play)}
-return call(text,'s2.1-pro').then(function(r){if(r.status===402)return call(text,'s2.1-pro-free');return r}).then(function(r){if(r.status===429)throw new Error('limit');if(!r.ok){var e=new Error('http');e.code=r.status;throw e}return r.blob()}).then(function(b){if(b.size<200)throw new Error('empty');return play(b)})}
 function sys(text){var s=window.speechSynthesis;if(!s){status('Озвучка в этом браузере недоступна',1);return}
 s.cancel();var u=new SpeechSynthesisUtterance(text);u.lang='ru-RU';var v=s.getVoices().filter(function(v){return /^ru/i.test(v.lang)})[0];if(v)u.voice=v;
 var t0=0;cancelAnimationFrame(raf);an=null;(function fake(){var W=osc.width,H=osc.height;ctx2.clearRect(0,0,W,H);for(var i=0;i<56;i++){var h=10+Math.abs(Math.sin(performance.now()/160+i*.5))*H*.5;ctx2.fillStyle='#8b5cf6';ctx2.beginPath();ctx2.roundRect(i*(W/56)+3,(H-h)/2,W/56-6,h,4);ctx2.fill()}raf=requestAnimationFrame(fake)})();
 u.onend=u.onerror=function(){cancelAnimationFrame(raf);ctx2.clearRect(0,0,osc.width,osc.height);status(failMsg||'Это запасной голос браузера. В программе звучит Fish Audio',!!failMsg)};status('Играет системный голос (демо-режим)');s.speak(u)}
-/* записи голосов Fish Audio: voices/v<номер голоса>-<номер фразы>.mp3, фразы это кнопки-примеры под полем ввода */
 function sample(t){var bs=[].slice.call(document.querySelectorAll('.ex button')),ei=bs.findIndex(function(b){return b.dataset.m===t}),vi=Math.max(0,TTS.voices.findIndex(function(v){return v.id===sel.value}));
-if(ei<0)return Promise.reject();status('Загрузка голоса…');return fetch('voices/v'+(vi+1)+'-'+(ei+1)+'.mp3').then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){if(b.size<200)throw 0;return play(b)})}
-function go(){var t=$('#dm').value.trim();if(!t)return;var now=Date.now();if(now-last<TTS.cooldownMs){status('Подождите пару секунд перед следующей фразой');return}last=now;failMsg='';
-if(!TTS.endpoint&&!TTS.key){sample(t).catch(function(){sys(t)});return}
-fish(t).catch(function(e){console.warn('Fish',e);if(e.message==='limit'){status('Лимит демо исчерпан. В программе озвучка без лимита',1)}else{failMsg='Fish Audio не ответил'+(e.code?' (код '+e.code+')':' (браузер заблокировал запрос)')+', прозвучал системный голос';status(failMsg,1);sys(t)}})}
-$('#dgo').onclick=go;$('#dm').addEventListener('keydown',function(e){if(e.key==='Enter')go()});
-document.querySelectorAll('.ex button').forEach(function(b){b.onclick=function(){$('#dm').value=b.dataset.m;go()}});
+status('Загрузка голоса…');return fetch('voices/v'+(vi+1)+'-'+(ei+1)+'.mp3').then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){if(b.size<200)throw 0;return play(b)})}
+function go(){var t=$('#dm').textContent.trim();if(!t)return;var now=Date.now();if(now-last<TTS.cooldownMs)return;last=now;failMsg='';
+if(window.speechSynthesis)speechSynthesis.cancel();sample(t).catch(function(){sys(t)})}
+document.querySelectorAll('.ex button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.ex button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');$('#dm').textContent=b.dataset.m;last=0;go()}});
+
 /* ---- оверлей чата ---- */
 var ovOn=false;
 function ovOpen(){var f=$('#ovf');f.hidden=false;f.src='overlay-demo/index.html?'+Date.now();$('#ovre').hidden=true;ovOn=true}
