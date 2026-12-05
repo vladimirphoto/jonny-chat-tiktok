@@ -103,6 +103,7 @@ function punch(w){ // w: 0 — бьёт 1 место по 2-му, 1 — бьёт
   // рука растёт из центра аватарки 1 (её закрывает сама плитка, поэтому видно только то, что вылезло наружу) и целится в левую верхнюю часть аватарки 2
   // координаты считаем по getBoundingClientRect, а не по offsetLeft: пока у плитки идёт анимация появления, offsetLeft отсчитывается от самой плитки
   var rr=root.getBoundingClientRect(),k=rr.width/root.offsetWidth||1,r1=a1.getBoundingClientRect(),r2=a2.getBoundingClientRect();
+  if(!root.offsetWidth||!rr.width||!r1.width||!r2.width)return; // страница ещё не разложена (скрыта или нулевого размера): координаты были бы нулями, и рука бьёт в левом верхнем углу
   var px=(r1.left-rr.left+r1.width/2)/k,py=(r1.top-rr.top+r1.height/2)/k;
   var dx=(r2.left-rr.left+r2.width*.34)/k-px,dy=(r2.top-rr.top+r2.height*.42)/k-py;
   var ha=Math.atan2(dy,dx)*180/Math.PI,hr=Math.sqrt(dx*dx+dy*dy),hrad=ha*Math.PI/180;
