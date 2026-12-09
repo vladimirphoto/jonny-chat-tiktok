@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Приглашение в ЭхоЧат LIVE</title>
+<style>
+  :root{color-scheme:dark}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f1419;color:#e6edf3;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+  .box{max-width:440px}
+  h1{font-size:22px;margin:0 0 8px}
+  p{margin:0 0 16px;color:#9aa7b4}
+  .code{display:inline-block;margin:4px 0 18px;padding:12px 22px;border-radius:12px;border:1px dashed #8b5cf6;background:rgba(139,92,246,.12);font:700 22px/1 ui-monospace,Consolas,monospace;letter-spacing:.06em;color:#e6edf3}
+  .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  a.btn,button.btn{display:inline-block;padding:12px 22px;border-radius:12px;border:0;background:linear-gradient(90deg,#8b5cf6,#ec4899);color:#fff;text-decoration:none;font:600 16px system-ui,sans-serif;cursor:pointer}
+  .btn.ghost{background:#1c2430;border:1px solid #2d3948}
+  small{display:block;margin-top:18px;color:#9aa7b4;font-size:14px}
+</style>
+</head>
+<body>
+<div class="box" id="ok" hidden>
+  <h1>Вас пригласил друг в ЭхоЧат LIVE</h1>
+  <p>Код приглашения. Вам с другом Pro по 5 000 ₸ в месяц вместо 10 000 ₸.</p>
+  <div class="code" id="code"></div>
+  <div class="row">
+    <a class="btn" id="open" href="#">Открыть в ЭхоЧат LIVE</a>
+    <button class="btn ghost" id="copy" type="button">Скопировать код</button>
+  </div>
+  <small>Программа спросит, применить ли код. Приложение должно быть установлено на этом компьютере. Не открылось? Скопируйте код и вставьте его на вкладке «Лицензия» в поле «Вас пригласил друг».</small>
+  <small><a href="https://github.com/vladimirphoto/jonny-chat-tiktok/releases" style="color:#a78bfa">Скачать приложение</a></small>
+</div>
+<div class="box" id="bad" hidden>
+  <h1>Ссылка не подошла</h1>
+  <p>В ссылке нет правильного кода приглашения. Попросите друга прислать её ещё раз.</p>
+  <a class="btn" href="https://github.com/vladimirphoto/jonny-chat-tiktok/releases">Скачать приложение</a>
+</div>
+<script>
+(function () {
+  var m = /^REF-[A-Z2-9]{6}$/.exec(String(new URLSearchParams(location.search).get('code') || '').toUpperCase().trim());
+  if (!m) { document.getElementById('bad').hidden = false; return; }
+  var code = m[0], url = 'echochat://invite?code=' + encodeURIComponent(code);
+  document.getElementById('code').textContent = code;
+  document.getElementById('open').href = url;
+  document.getElementById('ok').hidden = false;
+  document.getElementById('copy').onclick = function () {
+    var b = this;
+    (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).catch(function () {}).then(function () { b.textContent = 'Скопировано'; });
+  };
+  setTimeout(function () { location.href = url; }, 400);
+})();
+</script>
+</body>
+</html>
