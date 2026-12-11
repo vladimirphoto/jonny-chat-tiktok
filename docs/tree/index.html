@@ -88,7 +88,9 @@ var REMOTE=!(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)&&!FIXED);
 var PORTS=[];if(FIXED)PORTS=[FIXED];else for(var pp=7878;pp<=7898;pp++)PORTS.push(pp);
 var NS='http://www.w3.org/2000/svg',$=function(i){return document.getElementById(i)};
 var sc=$('sc'),giftL=$('giftL'),floorL=$('floorL');
-function fit(){var k=Math.min(window.innerWidth/540,window.innerHeight/600);sc.style.transform='translateX(-50%) scale('+k+')';}
+// TOP: запас над звездой, чтобы сияние (во время вспышки оно вдвое шире) не обрезалось краем окна
+var TOP=90;
+function fit(){var k=Math.min(window.innerWidth/540,window.innerHeight/(600+TOP));sc.style.transform='translateX(-50%) scale('+k+')';}
 fit();window.addEventListener('resize',fit);
 function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
 function div(c,p){var e=document.createElement('div');if(c)e.className=c;if(p)p.appendChild(e);return e;}
@@ -109,34 +111,6 @@ function tierPath(t,dy){
 function edgeHW(y){var m=0;for(var i=0;i<TIERS.length;i++){var t=TIERS[i];if(y>=t.ay&&y<=t.by+12)m=Math.max(m,half(t,y));}return m;}
 function ex(y,s){return CX+s*edgeHW(y)*.9;} // x на краю ёлки на высоте y
 function inTree(x,y,m){for(var i=0;i<TIERS.length;i++){var t=TIERS[i];if(y>=t.ay+26&&y<=t.by-8&&Math.abs(x-CX)<=half(t,y)*.9-m)return true;}return false;}
-// пушистая снежная гирлянда: белая лента из облачков, как на картинке
-function fluff(g,x1,y1,x2,y2,sag){
-  var cx=(x1+x2)/2,cy=(y1+y2)/2+sag*2,d='M'+x1+' '+y1+'Q'+cx+' '+cy+' '+x2+' '+y2;
-  var n=Math.max(4,Math.round(Math.hypot(x2-x1,y2-y1)/9)),pts=[];
-  for(var k=0;k<=n;k++){var u=k/n,x=(1-u)*(1-u)*x1+2*u*(1-u)*cx+u*u*x2,y=(1-u)*(1-u)*y1+2*u*(1-u)*cy+u*u*y2;pts.push([x,y,5.5+rnd()*3.5*Math.sin(Math.PI*Math.min(1,.25+u*(1-u)*4))]);}
-  el('path',{d:d,fill:'none',stroke:'#d9e4ef','stroke-width':14,'stroke-linecap':'round',transform:'translate(0,3.5)'},g);
-  for(var k=0;k<pts.length;k++)el('circle',{cx:pts[k][0].toFixed(1),cy:(pts[k][1]+(k%2?4.5:-1)+3).toFixed(1),r:(pts[k][2]+.6).toFixed(1),fill:'#d9e4ef'},g);
-  el('path',{d:d,fill:'none',stroke:'#fff','stroke-width':12,'stroke-linecap':'round'},g);
-  for(var k=0;k<pts.length;k++)el('circle',{cx:pts[k][0].toFixed(1),cy:(pts[k][1]+(k%2?3.5:-3.5)).toFixed(1),r:pts[k][2].toFixed(1),fill:'#fff'},g);
-}
-function drop(g,x,y,s,c){ // капелька-украшение с золотым колпачком
-  var q=el('g',{transform:'translate('+x+' '+y+') scale('+s+')'},g);
-  el('path',{d:'M0 -14V-9',stroke:'#e0a526','stroke-width':1.4,fill:'none'},q);
-  el('path',{d:'M0 -9C8 -3 8 7 0 13C-8 7-8 -3 0 -9Z',fill:c},q);
-  el('rect',{x:-2.6,y:-11,width:5.2,height:3.4,rx:1,fill:'#e0a526'},q);
-  el('path',{d:'M-3 -2C-3 -5 -1 -6 0 -6',stroke:'#fff',opacity:.55,'stroke-width':1.6,fill:'none','stroke-linecap':'round'},q);
-}
-function rhomb(g,x,y,s,c){
-  var q=el('g',{transform:'translate('+x+' '+y+') scale('+s+')'},g);
-  el('path',{d:'M0 -15V-10',stroke:'#e0a526','stroke-width':1.4,fill:'none'},q);
-  el('path',{d:'M0 -10L7.5 1L0 14L-7.5 1Z',fill:c},q);
-  el('path',{d:'M0 -10L7.5 1L0 1Z',fill:'#fff',opacity:.28},q);
-}
-function ball(g,x,y,r,c){
-  el('rect',{x:x-3,y:y-r-4,width:6,height:5,rx:1.2,fill:'#e0a526'},g);
-  el('circle',{cx:x,cy:y,r:r,fill:c},g);
-  el('ellipse',{cx:x-r*.35,cy:y-r*.38,rx:r*.3,ry:r*.2,fill:'#fff',opacity:.55,transform:'rotate(-35 '+(x-r*.35)+' '+(y-r*.38)+')'},g);
-}
 (function drawTree(){
   var L=$('treeL'),defs=el('defs',{},L);
   // короткий ствол: виден между подарками
@@ -161,14 +135,7 @@ function ball(g,x,y,r,c){
     var ed='';for(var k=0;k<t.n;k++){var x1=CX+t.hw-2*t.hw*k/t.n,x2=CX+t.hw-2*t.hw*(k+1)/t.n;ed+='M'+x1.toFixed(1)+' '+(t.by-2)+'Q'+((x1+x2)/2).toFixed(1)+' '+(t.by+26)+' '+x2.toFixed(1)+' '+(t.by-2);}
     el('path',{d:ed,fill:'none',stroke:'#1f7d1d','stroke-width':3,opacity:.55,'stroke-linecap':'round'},L);
   }
-  // снег: белые пушистые гирлянды
-  var sn=el('g',{'clip-path':'url(#ctAll)'},L);
-  [[152,130,10],[184,206,10],[298,326,16],[432,366,28]].forEach(function(g){fluff(sn,ex(g[0],-1),g[0],ex(g[1],1),g[1],g[2]);});
-  // украшения: красные шары, капельки, ромбики (по картинке)
-  var O=el('g',{},L);
-  [[280,164,13],[208,254,13],[271,337,13],[360,332,13],[330,423,13],[209,488,10]].forEach(function(b){ball(O,b[0],b[1],b[2],'#e3262c');});
-  [[270,222],[300,293],[205,411],[380,392],[207,211]].forEach(function(b){rhomb(O,b[0],b[1],1.05,'#ffc83a');});
-  // тонкие провода с огоньками между снежными лентами
+  // тонкие провода с огоньками
   var LL=$('lightL'),COL=['#ff3b4e','#ffd23f','#2fb4ff','#ff5fd2','#43e87a'],ci=0;
   var LG=el('g',{'clip-path':'url(#ctAll)'},LL);
   [[200,244,16],[322,352,22],[452,404,26]].forEach(function(w){
