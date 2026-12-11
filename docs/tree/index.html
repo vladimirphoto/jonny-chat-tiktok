@@ -115,9 +115,9 @@ function inTree(x,y,m){return y>=120&&y<=490&&Math.abs(x-CX)<=hwAt(HW,y)*.8-m;}
   // тонкие провода с огоньками
   var LL=$('lightL'),COL=['#ff3b4e','#ffd23f','#2fb4ff','#ff5fd2','#43e87a'],ci=0;
   var LG=el('g',{'clip-path':'url(#ctAll)'},LL);
-  // 5 проводов сверху донизу, с просветом между ними: левый конец выше правого, провод провисает; огоньки к низу чуть крупнее
-  [[116,156,10,.84],[190,232,14,.84],[264,308,18,.8],[338,382,22,.72],[404,440,22,.62]].forEach(function(w){
-    var y1=w[0],y2=w[1],x1=ex(y1,-1,w[3]),x2=ex(y2,1,w[3]),cx=(x1+x2)/2,cy=(y1+y2)/2+w[2]*2,z=.74+.28*(y1-116)/320;
+  // 5 проводов сверху донизу: оба конца на краях ёлки на одной высоте, провод провисает посередине; огоньки к низу чуть крупнее
+  [[112,14],[182,20],[254,25],[328,30],[400,34]].forEach(function(w){
+    var y1=w[0],y2=y1,x1=ex(y1,-1,.9),x2=ex(y2,1,.9),cx=(x1+x2)/2,cy=y1+w[1]*2,z=.74+.28*(y1-116)/320;
     el('path',{d:'M'+x1.toFixed(1)+' '+y1+'Q'+cx.toFixed(1)+' '+cy+' '+x2.toFixed(1)+' '+y2,fill:'none',stroke:'#e2c94e','stroke-width':1.8,'stroke-linecap':'round',opacity:.95},LG);
     var nl=Math.max(3,Math.round(Math.hypot(x2-x1,y2-y1)/(32*z)));
     for(var k=0;k<nl;k++){var u=(k+.5)/nl,x=(1-u)*(1-u)*x1+2*u*(1-u)*cx+u*u*x2,y=(1-u)*(1-u)*y1+2*u*(1-u)*cy+u*u*y2,b0=ci++;
