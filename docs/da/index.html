@@ -70,7 +70,7 @@ function build(d){
   var ds=designOf(),tp=TPL[ds];
   var c=document.createElement('div');c.className='card t-'+ds+(S.textPos==='above'?' at-top':'');
   var a=document.createElement('div');a.className='art';
-  var im=document.createElement('img');im.alt='';im.src=imgUrl||(BASE+'/da-tpl/'+tp.n);a.appendChild(im);
+  var im=document.createElement('img');im.alt='';im.src=imgUrl||(BASE+'/da-tpl/'+tp.n+'?v=3');a.appendChild(im);
   var x=document.createElement('div');x.className='tx';
   var nm=document.createElement('div');nm.className='nm';nm.textContent=d.name||'Аноним';
   var am=document.createElement('div');am.className='am';am.textContent=d.money||'';
