@@ -1,0 +1,304 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Ёлка</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:transparent}
+/* Слои, как у кота и аквариума: ёлка и украшения рисуются один раз, а двигается только то, что можно отдать видеокарте (transform и opacity): звезда, огоньки, подарки-шары, подарки под ёлкой. Без фильтров, размытия и смешивания слоёв. */
+#sc{position:fixed;left:50%;bottom:0;width:540px;height:600px;transform-origin:50% 100%;transform:translateX(-50%)}
+.ly{position:absolute;left:0;top:0;width:540px;height:600px;display:block;overflow:visible;pointer-events:none}
+.bx{position:absolute;left:0;top:0;width:540px;height:600px;pointer-events:none}
+#nc{position:fixed;left:10px;top:10px;display:none;padding:5px 10px;border-radius:8px;background:rgba(0,0,0,.65);color:#fbbf24;font:13px "Segoe UI",Arial,sans-serif}
+.paused *{animation-play-state:paused!important}
+/* звезда на макушке: сияние, вращающиеся лучи, блик на самой звезде и искорки (только transform и opacity) */
+#halo{transform-origin:270px 52px;animation:halo 2.4s ease-in-out infinite;will-change:transform,opacity}
+#starw{transform-origin:270px 52px;animation:wob 4s ease-in-out infinite}
+#rayp{animation:rayp 2.4s ease-in-out infinite}
+#rays{transform-origin:270px 52px;animation:rays 9s linear infinite;will-change:transform}
+#stars{animation:shine 2.4s ease-in-out infinite}
+.spk{transform-box:fill-box;transform-origin:center;opacity:0;animation:spk 2.6s ease-in-out infinite}
+.flash #halo{animation:halof .9s ease-out 1}
+@keyframes halo{0%,100%{transform:scale(.85);opacity:.35}50%{transform:scale(1.25);opacity:.85}}
+@keyframes halof{0%{transform:scale(.9);opacity:.5}35%{transform:scale(2);opacity:1}100%{transform:scale(1.05);opacity:.5}}
+@keyframes wob{0%,100%{transform:rotate(-2deg) scale(1)}50%{transform:rotate(2deg) scale(1.06)}}
+@keyframes rayp{0%,100%{opacity:.25}50%{opacity:.8}}
+@keyframes rays{to{transform:rotate(45deg)}}
+@keyframes shine{0%,100%{opacity:0}50%{opacity:.6}}
+@keyframes spk{0%,100%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+/* огоньки гирлянды мигают с бегущей задержкой */
+.lt{animation:tw 1.6s ease-in-out infinite}
+@keyframes cc{0%,30%{opacity:1}36%,94%{opacity:0}100%{opacity:1}}
+.cc{animation:cc 3.6s linear infinite}
+@keyframes tw{0%,100%{opacity:.4}40%,60%{opacity:1}}
+/* подарки до 100 монет: стеклянные шары на ёлке */
+#giftL{position:absolute;left:0;top:0;width:540px;height:600px;pointer-events:none}
+.gf{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px}
+.gf.in{animation:pin .85s cubic-bezier(.2,1.5,.4,1) both}
+.gf.out{animation:pout .6s ease-in forwards}
+@keyframes pin{0%{opacity:0;transform:translateY(-34px) scale(.2) rotate(-40deg)}55%{opacity:1;transform:translateY(4px) scale(1.25) rotate(8deg)}100%{opacity:1;transform:none}}
+@keyframes pout{to{opacity:0;transform:scale(.2) rotate(30deg)}}
+.sw{position:absolute;left:0;top:0;width:44px;height:44px;transform-origin:22px -16px;animation:sw 4.2s ease-in-out infinite;will-change:transform}
+@keyframes sw{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.hk{position:absolute;left:21px;top:-16px;width:2px;height:17px;border-radius:1px;background:#f6d365}
+.cap{position:absolute;left:15px;top:-3px;width:14px;height:7px;border-radius:3px 3px 1px 1px;background:linear-gradient(#ffe9a0,#e0a526);border:1px solid #fff3c4;box-sizing:border-box}
+.bl{position:absolute;left:0;top:0;width:44px;height:44px;box-sizing:border-box;border-radius:50%;border:1.5px solid rgba(255,255,255,.62);background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.62),rgba(196,226,255,.22) 48%,rgba(130,160,255,.34));box-shadow:0 3px 7px rgba(0,0,0,.35),inset 0 -5px 8px rgba(120,150,255,.18)}
+.bl img{position:absolute;left:7px;top:7px;width:30px;height:30px;object-fit:contain}
+.bl .em{position:absolute;left:0;top:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:25px;line-height:1}
+.bl .sh{position:absolute;left:8px;top:5px;width:15px;height:8px;border-radius:50%;background:#fff;opacity:.6;transform:rotate(-30deg)}
+.cn{position:absolute;left:25px;top:27px;min-width:22px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:linear-gradient(#ff9ccf,#e0489f);border:1.5px solid #fff;color:#fff;font:700 12px/15px "Segoe UI",Arial,sans-serif;text-align:center;box-shadow:0 2px 4px rgba(0,0,0,.35)}
+.cn.bump{animation:bump .5s cubic-bezier(.2,1.8,.4,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}
+.ring{position:absolute;left:0;top:0;width:44px;height:44px;box-sizing:border-box;border-radius:50%;border:3px solid #fff8c9;opacity:0}
+.ring.go{animation:rg .9s ease-out forwards}
+@keyframes rg{0%{opacity:.95;transform:scale(.4)}100%{opacity:0;transform:scale(2.8)}}
+/* подарки от 100 монет: коробки под ёлкой, 4 размера */
+#floorL{position:absolute;left:0;top:0;width:540px;height:600px;pointer-events:none}
+.fb{position:absolute}
+.fb svg{position:absolute;left:0;top:0;display:block;overflow:visible}
+.fb.in{animation:fdrop 1s cubic-bezier(.3,1.3,.5,1) both}
+.fb.hop{animation:fhop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes fdrop{0%{opacity:0;transform:translateY(-300px) rotate(-8deg)}55%{opacity:1;transform:translateY(0) rotate(2deg) scale(1.06,.9)}75%{transform:translateY(-14px) scale(.98,1.03)}100%{opacity:1;transform:none}}
+@keyframes fhop{0%{transform:none}35%{transform:translateY(-16px) scale(.96,1.05)}70%{transform:translateY(0) scale(1.05,.94)}100%{transform:none}}
+.fi{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.fi img{width:76%;height:76%;object-fit:contain}
+.fi .em{display:flex;align-items:center;justify-content:center;line-height:1}
+.fb .cn{left:auto;top:auto}
+.fn{position:absolute;left:50%;transform:translateX(-50%);max-width:88px;padding:0 8px;border-radius:9px;background:rgba(0,0,0,.6);color:#fff;font:700 12px/17px "Segoe UI",Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+</style></head><body>
+<div id="nc">Нет связи с приложением ЭхоЧат LIVE</div>
+<div id="sc">
+<svg class="ly" viewBox="0 0 540 600" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="gTier" gradientUnits="userSpaceOnUse" x1="90" y1="0" x2="450" y2="0"><stop offset="0" stop-color="#4cbb2a"/><stop offset=".55" stop-color="#3aa622"/><stop offset="1" stop-color="#2c8d1d"/></linearGradient>
+  <linearGradient id="gTrunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a1672f"/><stop offset=".55" stop-color="#8a5526"/><stop offset="1" stop-color="#6b3f1a"/></linearGradient>
+  <radialGradient id="gHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".9"/><stop offset=".5" stop-color="#ffd86b" stop-opacity=".3"/><stop offset="1" stop-color="#ffd86b" stop-opacity="0"/></radialGradient>
+</defs>
+</svg>
+<svg class="ly" id="treeL" viewBox="0 0 540 600" xmlns="http://www.w3.org/2000/svg"></svg>
+<svg class="ly" id="lightL" viewBox="0 0 540 600" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="bx"><svg class="ly" viewBox="0 0 540 600" xmlns="http://www.w3.org/2000/svg"><circle id="halo" cx="270" cy="52" r="62" fill="url(#gHalo)"/></svg></div>
+<div class="bx"><svg class="ly" viewBox="0 0 540 600" xmlns="http://www.w3.org/2000/svg">
+  <g id="rayp"><g id="rays" fill="#fff3b0" opacity=".7"></g></g>
+  <g id="starw"><path id="starb"/><g id="starf"></g><path id="stars" fill="#fff" opacity="0"/></g>
+  <g id="spkg"></g>
+</svg></div>
+<div id="floorL"></div>
+<div id="giftL"></div>
+</div>
+<script>
+var Q=new URLSearchParams(location.search),FIXED=+Q.get('port')||0;
+var REMOTE=!(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)&&!FIXED);
+var PORTS=[];if(FIXED)PORTS=[FIXED];else for(var pp=7878;pp<=7898;pp++)PORTS.push(pp);
+var NS='http://www.w3.org/2000/svg',$=function(i){return document.getElementById(i)};
+var sc=$('sc'),giftL=$('giftL'),floorL=$('floorL');
+function fit(){var k=Math.min(window.innerWidth/540,window.innerHeight/600);sc.style.transform='translateX(-50%) scale('+k+')';}
+fit();window.addEventListener('resize',fit);
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function div(c,p){var e=document.createElement('div');if(c)e.className=c;if(p)p.appendChild(e);return e;}
+var EMOJI=['🌹','🍩','❤️','🎁','⭐','🍭','🧸','💎','🌸','🍓','🫶','🍰'];
+// ---- параметры ----
+// LIFE: через сколько миллисекунд подарок пропадает с ёлки после последнего такого же. 0 = висит, пока не нажмут «Сбросить» (или пока ёлка не заполнится: тогда самый старый уступает место).
+// FLOOR: цена одного подарка в монетах, с которой он ложится коробкой под ёлку (4 размера коробок). Всё, что дешевле FLOOR[0], вешается на ёлку шарами.
+var LIFE=0,MAXG=36,CX=270,GY=552,FLOOR=[100,500,2000,10000];
+// ---- ёлка рисуется один раз ----
+var TIERS=[{ay:66,by:178,hw:74,n:3},{ay:138,by:268,hw:112,n:4},{ay:214,by:368,hw:150,n:5},{ay:296,by:468,hw:178,n:6}];
+var seed=11;function rnd(){seed=(seed+0x6D2B79F5)|0;var t=Math.imul(seed^(seed>>>15),1|seed);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;}
+function half(t,y){return t.hw*Math.max(0,Math.min(1,(y-t.ay)/(t.by-t.ay)));}
+function tierPath(t,dy){
+  var a=t.ay+(dy||0),b=t.by+(dy||0),d='M'+CX+' '+a+' Q'+(CX+t.hw*.28)+' '+(a+(b-a)*.55)+' '+(CX+t.hw)+' '+b;
+  for(var i=0;i<t.n;i++){var x1=CX+t.hw-2*t.hw*i/t.n,x2=CX+t.hw-2*t.hw*(i+1)/t.n;d+=' Q'+((x1+x2)/2)+' '+(b+28)+' '+x2+' '+b;}
+  return d+' Q'+(CX-t.hw*.28)+' '+(a+(b-a)*.55)+' '+CX+' '+a+'Z';
+}
+function edgeHW(y){var m=0;for(var i=0;i<TIERS.length;i++){var t=TIERS[i];if(y>=t.ay&&y<=t.by+12)m=Math.max(m,half(t,y));}return m;}
+function ex(y,s){return CX+s*edgeHW(y)*.9;} // x на краю ёлки на высоте y
+function inTree(x,y,m){for(var i=0;i<TIERS.length;i++){var t=TIERS[i];if(y>=t.ay+26&&y<=t.by-8&&Math.abs(x-CX)<=half(t,y)*.9-m)return true;}return false;}
+// пушистая снежная гирлянда: белая лента из облачков, как на картинке
+function fluff(g,x1,y1,x2,y2,sag){
+  var cx=(x1+x2)/2,cy=(y1+y2)/2+sag*2,d='M'+x1+' '+y1+'Q'+cx+' '+cy+' '+x2+' '+y2;
+  var n=Math.max(4,Math.round(Math.hypot(x2-x1,y2-y1)/9)),pts=[];
+  for(var k=0;k<=n;k++){var u=k/n,x=(1-u)*(1-u)*x1+2*u*(1-u)*cx+u*u*x2,y=(1-u)*(1-u)*y1+2*u*(1-u)*cy+u*u*y2;pts.push([x,y,5.5+rnd()*3.5*Math.sin(Math.PI*Math.min(1,.25+u*(1-u)*4))]);}
+  el('path',{d:d,fill:'none',stroke:'#d9e4ef','stroke-width':14,'stroke-linecap':'round',transform:'translate(0,3.5)'},g);
+  for(var k=0;k<pts.length;k++)el('circle',{cx:pts[k][0].toFixed(1),cy:(pts[k][1]+(k%2?4.5:-1)+3).toFixed(1),r:(pts[k][2]+.6).toFixed(1),fill:'#d9e4ef'},g);
+  el('path',{d:d,fill:'none',stroke:'#fff','stroke-width':12,'stroke-linecap':'round'},g);
+  for(var k=0;k<pts.length;k++)el('circle',{cx:pts[k][0].toFixed(1),cy:(pts[k][1]+(k%2?3.5:-3.5)).toFixed(1),r:pts[k][2].toFixed(1),fill:'#fff'},g);
+}
+function drop(g,x,y,s,c){ // капелька-украшение с золотым колпачком
+  var q=el('g',{transform:'translate('+x+' '+y+') scale('+s+')'},g);
+  el('path',{d:'M0 -14V-9',stroke:'#e0a526','stroke-width':1.4,fill:'none'},q);
+  el('path',{d:'M0 -9C8 -3 8 7 0 13C-8 7-8 -3 0 -9Z',fill:c},q);
+  el('rect',{x:-2.6,y:-11,width:5.2,height:3.4,rx:1,fill:'#e0a526'},q);
+  el('path',{d:'M-3 -2C-3 -5 -1 -6 0 -6',stroke:'#fff',opacity:.55,'stroke-width':1.6,fill:'none','stroke-linecap':'round'},q);
+}
+function rhomb(g,x,y,s,c){
+  var q=el('g',{transform:'translate('+x+' '+y+') scale('+s+')'},g);
+  el('path',{d:'M0 -15V-10',stroke:'#e0a526','stroke-width':1.4,fill:'none'},q);
+  el('path',{d:'M0 -10L7.5 1L0 14L-7.5 1Z',fill:c},q);
+  el('path',{d:'M0 -10L7.5 1L0 1Z',fill:'#fff',opacity:.28},q);
+}
+function ball(g,x,y,r,c){
+  el('rect',{x:x-3,y:y-r-4,width:6,height:5,rx:1.2,fill:'#e0a526'},g);
+  el('circle',{cx:x,cy:y,r:r,fill:c},g);
+  el('ellipse',{cx:x-r*.35,cy:y-r*.38,rx:r*.3,ry:r*.2,fill:'#fff',opacity:.55,transform:'rotate(-35 '+(x-r*.35)+' '+(y-r*.38)+')'},g);
+}
+(function drawTree(){
+  var L=$('treeL'),defs=el('defs',{},L);
+  // короткий ствол: виден между подарками
+  el('path',{d:'M'+(CX-17)+' 440H'+(CX+17)+'L'+(CX+21)+' 548H'+(CX-21)+'Z',fill:'url(#gTrunk)'},L);
+  el('path',{d:'M'+(CX-17)+' 440H'+(CX-6)+'L'+(CX-8)+' 548H'+(CX-21)+'Z',fill:'#b57a3c',opacity:.45},L);
+  var ca=el('clipPath',{id:'ctAll'},defs);for(var i=0;i<TIERS.length;i++)el('path',{d:tierPath(TIERS[i])},ca);
+  // ярусы снизу вверх, чтобы верхние перекрывали нижние
+  for(var i=TIERS.length-1;i>=0;i--){var t=TIERS[i];
+    var cp=el('clipPath',{id:'ct'+i},defs);el('path',{d:tierPath(t)},cp);
+    el('path',{d:tierPath(t),fill:'url(#gTier)'},L);
+    var g=el('g',{'clip-path':'url(#ct'+i+')','stroke-linecap':'round',fill:'none'},L);
+    var S={l:'',m:'',k:''},N=Math.round(t.hw*1.0);
+    for(var j=0;j<N;j++){
+      var y=t.ay+rnd()*(t.by-t.ay+26),h=half(t,y)+10,x=CX+(rnd()*2-1)*h,s=x<CX?-1:1,len=14+rnd()*14,dx=s*len*.85,dy=len*.55,r=rnd();
+      var seg='M'+x.toFixed(1)+' '+y.toFixed(1)+'q'+(dx*.45).toFixed(1)+' '+(-dy*.35).toFixed(1)+' '+dx.toFixed(1)+' '+dy.toFixed(1);
+      if(r<.3)S.l+=seg;else if(r<.68)S.m+=seg;else S.k+=seg;
+    }
+    el('path',{d:S.k,stroke:'#1c7a1c','stroke-width':4,opacity:.4},g);
+    el('path',{d:S.m,stroke:'#2d9b26','stroke-width':3.4,opacity:.4},g);
+    el('path',{d:S.l,stroke:'#7bd33f','stroke-width':2.8,opacity:.5},g);
+    // тёмный край-складка под каждой «лапой»
+    var ed='';for(var k=0;k<t.n;k++){var x1=CX+t.hw-2*t.hw*k/t.n,x2=CX+t.hw-2*t.hw*(k+1)/t.n;ed+='M'+x1.toFixed(1)+' '+(t.by-2)+'Q'+((x1+x2)/2).toFixed(1)+' '+(t.by+26)+' '+x2.toFixed(1)+' '+(t.by-2);}
+    el('path',{d:ed,fill:'none',stroke:'#1f7d1d','stroke-width':3,opacity:.55,'stroke-linecap':'round'},L);
+  }
+  // снег: белые пушистые гирлянды
+  var sn=el('g',{'clip-path':'url(#ctAll)'},L);
+  [[152,130,10],[184,206,10],[298,326,16],[432,366,28]].forEach(function(g){fluff(sn,ex(g[0],-1),g[0],ex(g[1],1),g[1],g[2]);});
+  // украшения: красные шары, капельки, ромбики (по картинке)
+  var O=el('g',{},L);
+  [[280,164,13],[208,254,13],[271,337,13],[360,332,13],[330,423,13],[209,488,10]].forEach(function(b){ball(O,b[0],b[1],b[2],'#e3262c');});
+  [[270,222],[300,293],[205,411],[380,392],[207,211]].forEach(function(b){rhomb(O,b[0],b[1],1.05,'#ffc83a');});
+  // тонкие провода с огоньками между снежными лентами
+  var LL=$('lightL'),COL=['#ff3b4e','#ffd23f','#2fb4ff','#ff5fd2','#43e87a'],ci=0;
+  var LG=el('g',{'clip-path':'url(#ctAll)'},LL);
+  [[200,244,16],[322,352,22],[452,404,26]].forEach(function(w){
+    var y1=w[0],y2=w[1],x1=ex(y1,-1),x2=ex(y2,1),cx=(x1+x2)/2,cy=(y1+y2)/2+w[2]*2;
+    el('path',{d:'M'+x1.toFixed(1)+' '+y1+'Q'+cx.toFixed(1)+' '+cy+' '+x2.toFixed(1)+' '+y2,fill:'none',stroke:'#b9a53a','stroke-width':1.6,'stroke-linecap':'round',opacity:.9},LG);
+    var nl=Math.round(Math.hypot(x2-x1,y2-y1)/30);
+    for(var k=0;k<nl;k++){var u=(k+.5)/nl,x=(1-u)*(1-u)*x1+2*u*(1-u)*cx+u*u*x2,y=(1-u)*(1-u)*y1+2*u*(1-u)*cy+u*u*y2,b0=ci++;
+      var lt=el('g',{'class':'lt',style:'animation-delay:-'+((b0%4)*.4).toFixed(2)+'s'},LG);
+      // три цветных копии лампочки плавно сменяют друг друга: огонёк переливается (только opacity)
+      for(var m=0;m<3;m++){var c=COL[(b0*2+m*2)%COL.length],cc=el('g',{'class':'cc',style:'animation-delay:-'+(m*1.2+(b0%3)*.4).toFixed(2)+'s'},lt);
+        el('circle',{cx:x.toFixed(1),cy:(y+7).toFixed(1),r:9,fill:c,opacity:.4},cc);
+        el('path',{d:'M'+x.toFixed(1)+' '+(y+1).toFixed(1)+'q4.5 4 0 12q-4.5 -8 0 -12Z',fill:c},cc);}
+      el('circle',{cx:x.toFixed(1),cy:(y+1).toFixed(1),r:1.8,fill:'#8a6d1a'},lt);}
+  });
+  // звезда: оранжево-жёлтая, грани светлее и темнее, как на картинке
+  var P=[];for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,r=i%2?13.5:30;P.push([CX+Math.cos(a)*r,52+Math.sin(a)*r]);}
+  var sd='';P.forEach(function(p,i){sd+=(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);});
+  var sb=$('starb');sb.setAttribute('d',sd+'Z');sb.setAttribute('fill','#f3a623');sb.setAttribute('stroke','#f3a623');sb.setAttribute('stroke-width','5');sb.setAttribute('stroke-linejoin','round');
+  $('stars').setAttribute('d',sd+'Z');
+  var RY=$('rays');for(var k=0;k<8;k++)el('path',{d:'M270 52L266.5 4L273.5 4Z',transform:'rotate('+(k*45)+' 270 52)'},RY);
+  var SP=$('spkg');[[236,28,1],[306,34,.8],[304,84,1.1],[234,80,.8],[270,6,.7]].forEach(function(q,k){var g=el('g',{transform:'translate('+q[0]+' '+q[1]+') scale('+q[2]+')'},SP);el('path',{'class':'spk',d:'M0 -10Q1.6 -1.6 10 0Q1.6 1.6 0 10Q-1.6 1.6 -10 0Q-1.6 -1.6 0 -10Z',fill:'#fffbe0',style:'animation-delay:-'+(k*.52).toFixed(2)+'s'},g);});
+  var sf=$('starf');
+  for(var i=0;i<10;i++){var q=P[i],w=P[(i+1)%10];el('path',{d:'M'+CX+' 52L'+q[0].toFixed(1)+' '+q[1].toFixed(1)+'L'+w[0].toFixed(1)+' '+w[1].toFixed(1)+'Z',fill:i%2?'#ffcd48':'#f7ae2c',stroke:i%2?'#ffcd48':'#f7ae2c','stroke-width':.8,'stroke-linejoin':'round'},sf);}
+})();
+// ---- подарки до FLOOR[0] монет: шары на ёлке ----
+var items=[],byKey={};
+function slotPos(){
+  var best=null,bd=-1;
+  for(var c=0;c<40;c++){var x=CX+(Math.random()*2-1)*190,y=130+Math.random()*340;if(!inTree(x,y,26))continue;
+    var m=1e9;for(var j=0;j<items.length;j++){var dx=x-items[j].x,dy=y-items[j].y,dd=dx*dx+dy*dy;if(dd<m)m=dd;}
+    if(m>bd){bd=m;best=[x,y];}}
+  return best||[CX+(Math.random()-.5)*60,300+Math.random()*120];
+}
+function burst(it){var r=div('ring',it.box);r.getBoundingClientRect();r.className='ring go';setTimeout(function(){r.remove();},950);}
+function badge(it){
+  if(it.count<2){if(it.cn){it.cn.remove();it.cn=null;}return;}
+  if(!it.cn)it.cn=div('cn',it.sw);
+  it.cn.textContent='x'+it.count;it.cn.classList.remove('bump');void it.cn.offsetWidth;it.cn.classList.add('bump');
+}
+function remove(it){
+  if(!it||it.dead)return;it.dead=true;clearTimeout(it.t);
+  var q=items.indexOf(it);if(q>=0)items.splice(q,1);if(byKey[it.key]===it)delete byKey[it.key];
+  it.box.classList.remove('in');it.box.classList.add('out');setTimeout(function(){it.box.remove();},650);
+}
+function arm(it){if(!LIFE)return;clearTimeout(it.t);it.t=setTimeout(function(){remove(it);},LIFE);}
+function icon(bl,d){
+  var done=false;
+  function emo(){var t=div('em',bl);t.textContent=d.emoji||EMOJI[Math.floor(Math.random()*EMOJI.length)];}
+  if(d.image&&/^(https?:|data:|\/)/.test(d.image)){var im=document.createElement('img');im.alt='';im.src=d.image;im.addEventListener('error',function(){im.remove();if(!done){done=true;emo();}});bl.appendChild(im);}
+  else emo();
+}
+function addGift(d,n){
+  n=Math.max(1,Math.min(99,Math.floor(+n)||1));
+  if((+d.diamonds||0)>=FLOOR[0]){addFloor(d,n,+d.diamonds);return;} // дорогой подарок: коробка под ёлкой
+  var key=String(d.gift||d.image||d.emoji||'?').toLowerCase(),it=byKey[key];
+  if(it&&!it.dead){it.count+=n;badge(it);burst(it);arm(it);wake();return;} // такой подарок уже висит: прибавляем счётчик «x3»
+  if(items.length>=MAXG)remove(items[0]);
+  var p=slotPos(),box=div('gf in',giftL);box.style.left=p[0].toFixed(1)+'px';box.style.top=p[1].toFixed(1)+'px';
+  var sw=div('sw',box);sw.style.animationDelay='-'+(Math.random()*4).toFixed(2)+'s';sw.style.animationDuration=(3.6+Math.random()*1.6).toFixed(2)+'s';
+  div('hk',sw);var bl=div('bl',sw);icon(bl,d);div('sh',bl);div('cap',sw);
+  it={key:key,box:box,sw:sw,x:p[0],y:p[1],count:n,cn:null};
+  items.push(it);byKey[key]=it;badge(it);burst(it);arm(it);wake();
+}
+// ---- подарки от FLOOR[0] монет: 4 коробки разного размера под ёлкой ----
+// размер коробки зависит от цены одного подарка: 100+, 500+, 2000+, 10000+ монет. На каждый размер одно место; новый подарок того же размера подпрыгивает и прибавляет счётчик.
+var FW=[58,72,88,106],FH=[58,68,80,94],FCX=[205,346,438,110],floors=[null,null,null,null];
+function boxSvg(k,w,h){
+  var bw=Math.round(w*.34),tot=h+bw,s=el('svg',{width:w+6,height:tot+4,viewBox:'-3 -2 '+(w+6)+' '+(tot+4)}),lid=Math.round(h*.22),y0=bw;
+  var C=[{b:'#3f8fd6',l:'#2f78b8',r:'#ff9f1c'},{b:'#dc2f33',l:'#b9262a',r:'#6fd1cb'},{b:'#f4b83a',l:'#d99a1f',r:'#e03131'},{b:'#8e48c9',l:'#7336a8',r:'#ffd23f'}][k];
+  el('rect',{x:0,y:y0,width:w,height:h,rx:2,fill:C.b},s);
+  if(k===2){var cp=el('clipPath',{id:'fc'},el('defs',{},s));el('rect',{x:0,y:y0,width:w,height:h},cp);var g=el('g',{'clip-path':'url(#fc)'},s);for(var x=-h;x<w+h;x+=w*.34)el('path',{d:'M'+x+' '+(y0+h)+'L'+(x+h)+' '+y0+'L'+(x+h+w*.17)+' '+y0+'L'+(x+w*.17)+' '+(y0+h)+'Z',fill:'#4d9f2a'},g);}
+  if(k===3){for(var q=0;q<9;q++)el('circle',{cx:(w*(.15+.35*((q*37)%3))).toFixed(1),cy:(y0+lid+(h-lid)*(.18+.3*((q*5)%3))).toFixed(1),r:(w*.05).toFixed(1),fill:'#ffd23f',opacity:.85},s);}
+  el('rect',{x:-3,y:y0,width:w+6,height:lid,rx:2,fill:C.l},s);
+  el('rect',{x:w/2-w*.09,y:y0,width:w*.18,height:h,fill:C.r},s);
+  // бант: две петли-лепестка, два хвостика и узелок (координаты в долях u)
+  var u=bw/3.1,bg=el('g',{transform:'translate('+(w/2)+' '+(y0+1)+') scale('+u.toFixed(2)+')'},s);
+  [-1,1].forEach(function(d){var q=el('g',{transform:'scale('+d+' 1)'},bg);
+    el('path',{d:'M.1 .2L2.1 2.3L1.2 2.4L.8 1.6L.2 1Z',fill:C.r},q);
+    el('path',{d:'M.1 .2L2.1 2.3L1.2 2.4L.8 1.6L.2 1Z',fill:'#000',opacity:.15},q);
+    el('path',{d:'M0 0C2 .2 3.1 -1.7 1.9 -2.6C1.1 -3.1 .2 -1.8 0 0Z',fill:C.r},q);
+    el('path',{d:'M.3 -.3C1.5 -.5 2.1 -1.5 1.7 -2.1C1.2 -2.3 .5 -1.4 .3 -.3Z',fill:'#000',opacity:.2},q);});
+  el('circle',{cx:0,cy:-.1,r:.62,fill:C.r},bg);
+  el('circle',{cx:-.15,cy:-.25,r:.2,fill:'#fff',opacity:.5},bg);
+  return s;
+}
+function nick(d){return String(d.name||'').slice(0,40);} // ник дарителя под коробкой (только текстом)
+function addFloor(d,n,coins){
+  var k=0;for(var i=0;i<FLOOR.length;i++)if(coins>=FLOOR[i])k=i;
+  var w=FW[k],h=FH[k],tot=h+Math.round(w*.34),f=floors[k];
+  if(f){f.nk.textContent=nick(d);f.count+=n;f.ic.textContent='';icon(f.ic,d);var c=f.cn;c.textContent='x'+f.count;c.style.display='block';c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');f.box.classList.remove('in','hop');void f.box.offsetWidth;f.box.classList.add('hop');wake();return;}
+  var box=div('fb in',floorL);box.style.cssText='left:'+(FCX[k]-w/2-3)+'px;top:'+(GY-tot-2)+'px;width:'+(w+6)+'px;height:'+(tot+4)+'px';
+  box.appendChild(boxSvg(k,w,h));
+  var fs=Math.round(w*.4),ic=div('fi',box);ic.style.cssText='width:'+fs+'px;height:'+fs+'px;left:'+Math.round((w+6-fs)/2)+'px;top:'+(tot-fs-6)+'px;font-size:'+Math.round(fs*.62)+'px';icon(ic,d);
+  var nk=div('fn',box);nk.textContent=nick(d);nk.style.top=(tot-fs-6-25)+'px'; // ник над круглой иконкой подарка
+  var cn=div('cn',box);cn.style.cssText='right:-6px;top:'+Math.round(w*.34*.5)+'px;display:none';
+  f={box:box,ic:ic,cn:cn,nk:nk,count:n};floors[k]=f;
+  if(n>1){cn.textContent='x'+n;cn.style.display='block';}
+  wake();
+}
+function clearAll(){items.slice().forEach(remove);byKey={};floors.forEach(function(f){if(f)f.box.remove();});floors=[null,null,null,null];}
+var flashT=null;
+function wake(){sc.classList.remove('flash');void sc.getBoundingClientRect();sc.classList.add('flash');clearTimeout(flashT);flashT=setTimeout(function(){sc.classList.remove('flash');},1000);} // звезда вспыхивает от подарка
+// ---- связь с приложением ----
+var told=false,nc=$('nc');
+var SHOWMSG=window.parent!==window||Q.has('debug');
+function tellReady(){if(told)return;told=true;try{if(window.parent&&window.parent!==window)window.parent.postMessage({echochat:'tree-ready'},'*');}catch(_){}}
+function online(){nc.style.display='none';}function offline(){if(SHOWMSG)nc.style.display='block';}
+function bind(es){
+  es.addEventListener('catsettings',function(){tellReady();});
+  es.addEventListener('treegift',function(e){try{var d=JSON.parse(e.data);addGift(d,d.count);}catch(_){}});
+  es.addEventListener('treeclear',function(){clearAll();});
+  es.addEventListener('clear',function(){clearAll();});
+}
+function connect(){
+  if(!REMOTE){bind(new EventSource('/events'));return;}
+  var r=PORTS.length>1?Math.floor(Math.random()*Math.min(5,PORTS.length)):0,order=PORTS.slice(r).concat(PORTS.slice(0,r)),i=0;
+  (function probe(){
+    var port=order[i%order.length];i++;
+    var es=new EventSource('http://127.0.0.1:'+port+'/events'),got=false,dead=false,t,rt=null;
+    function again(){if(dead)return;dead=true;clearTimeout(t);clearTimeout(rt);es.close();offline();setTimeout(probe,order.length>1&&i%order.length?30:2500);}
+    t=setTimeout(function(){if(!got)again();},1500);
+    es.addEventListener('settings',function(){if(!got){got=true;clearTimeout(t);online();}});
+    es.onerror=function(){if(!got){again();return;}offline();if(!rt)rt=setTimeout(function(){i=0;again();},6000);};
+    es.onopen=function(){if(got){online();clearTimeout(rt);rt=null;}};
+    bind(es);
+  })();
+}
+document.addEventListener('visibilitychange',function(){sc.classList.toggle('paused',document.hidden);});
+if(Q.has('demo')){setTimeout(function(){
+  [['🌹',5],['🍩',30],['❤️',1],['🌹',5],['🎁',500],['⭐',10],['🍭',99],['🧸',2000],['💎',10000],['🌸',20],['🍓',1],['🍩',30],['🍰',100]].forEach(function(e,k){setTimeout(function(){addGift({emoji:e[0],gift:e[0],diamonds:e[1],name:['Анна','vova_live','Мария','top_fan_2026'][k%4]},1);},k*350);});
+},400);}
+else connect();
+</script></body></html>
