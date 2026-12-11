@@ -110,7 +110,7 @@ body.notitle #tkw{-webkit-mask-image:none;mask-image:none}
 <div id="tick"><div id="tkl"><span id="tkt">ТОП ДОНАТЫ</span><span class="pr" id="tkp" hidden></span></div><div id="tkw"><div id="tkr"></div></div></div></div>
 <script>
 var Q=new URLSearchParams(location.search),KIND=Q.get('kind')==='da'?'da':Q.get('kind')==='all'?'all':'kaspi';
-var DESIGNS=['classic','gradient','minimal','ticker'],PERIODS={all:'',day:'24 ЧАСА',week:'7 ДНЕЙ',month:'30 ДНЕЙ'};
+var DESIGNS=['classic','gradient','minimal','ticker'],PERIODS={all:'',today:'СЕГОДНЯ',day:'24 ЧАСА',week:'7 ДНЕЙ',month:'30 ДНЕЙ'};
 var S={design:'classic',count:5,title:true,bg:true,period:'all',tFont:'segoe',tSize:32,tSpeed:4,tName:'#ffffff',tAmount:'#ffd978',tBar:'#171220'},PK=1,LIST=[],PREV={},BOX=null,EMBED=false;
 try{EMBED=window.parent&&window.parent!==window;}catch(_){}
 var board=document.getElementById('board'),rowsEl=document.getElementById('rows'),MAP={};
