@@ -45,11 +45,14 @@
     document.getElementById('hint').textContent = 'Программа спросит, применить ли код. Приложение должно быть установлено на этом компьютере. Не открылось? Скопируйте код и вставьте его на вкладке «Лицензия» в поле для кода.';
     document.getElementById('badTxt').textContent = 'В ссылке нет правильного кода. Попросите агентство прислать её ещё раз.';
   }
-  // клики по ссылке агентства для админки: один раз с браузера на каждый шаг, только код агентства
+  // каждый переход и каждое нажатие «Открыть» / «Скопировать» шлём серверу; он сам считает только коды агентств (обычные коды друзей игнорирует),
+  // поэтому работает и по старым ссылкам без from=agency. Повтор чаще раза в 3 секунды отбрасываем: защита от двойного срабатывания.
+  var lastClick = {};
   function click(step, code) {
-    if (!agency || !code) return;
-    var k = 'echo-agc-' + step + '-' + code;
-    try { if (localStorage.getItem(k)) return; localStorage.setItem(k, '1'); } catch (e) {}
+    if (!code) return;
+    var now = Date.now();
+    if (lastClick[step] && now - lastClick[step] < 3000) return;
+    lastClick[step] = now;
     try { navigator.sendBeacon('https://echochat-relay.vavanphoto.workers.dev/lic/ref/click', JSON.stringify({ code: code, step: step })); } catch (e) {}
   }
   var m = /^REF-[A-Z2-9]{6}$/.exec(String(new URLSearchParams(location.search).get('code') || '').toUpperCase().trim());
