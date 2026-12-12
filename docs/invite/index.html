@@ -45,12 +45,22 @@
     document.getElementById('hint').textContent = 'Программа спросит, применить ли код. Приложение должно быть установлено на этом компьютере. Не открылось? Скопируйте код и вставьте его на вкладке «Лицензия» в поле для кода.';
     document.getElementById('badTxt').textContent = 'В ссылке нет правильного кода. Попросите агентство прислать её ещё раз.';
   }
+  // клики по ссылке агентства для админки: один раз с браузера на каждый шаг, только код агентства
+  function click(step, code) {
+    if (!agency || !code) return;
+    var k = 'echo-agc-' + step + '-' + code;
+    try { if (localStorage.getItem(k)) return; localStorage.setItem(k, '1'); } catch (e) {}
+    try { navigator.sendBeacon('https://echochat-relay.vavanphoto.workers.dev/lic/ref/click', JSON.stringify({ code: code, step: step })); } catch (e) {}
+  }
   var m = /^REF-[A-Z2-9]{6}$/.exec(String(new URLSearchParams(location.search).get('code') || '').toUpperCase().trim());
   if (!m) { document.getElementById('bad').hidden = false; return; }
   var code = m[0], url = 'echochat://invite?code=' + encodeURIComponent(code);
   document.getElementById('code').textContent = code;
   document.getElementById('open').href = url;
   document.getElementById('ok').hidden = false;
+  click('view', code);
+  document.getElementById('open').addEventListener('click', function () { click('open', code); });
+  document.getElementById('copy').addEventListener('click', function () { click('open', code); });
   document.getElementById('copy').onclick = function () {
     var b = this;
     (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).catch(function () {}).then(function () { b.textContent = 'Скопировано'; });
