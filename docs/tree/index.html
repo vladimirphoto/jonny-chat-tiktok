@@ -95,8 +95,8 @@ function div(c,p){var e=document.createElement('div');if(c)e.className=c;if(p)p.
 var EMOJI=['🌹','🍩','❤️','🎁','⭐','🍭','🧸','💎','🌸','🍓','🫶','🍰'];
 // ---- параметры ----
 // LIFE: через сколько миллисекунд подарок пропадает с ёлки после последнего такого же. 0 = висит, пока не нажмут «Сбросить» (или пока ёлка не заполнится: тогда самый старый уступает место).
-// FLOOR: цена одного подарка в монетах, с которой он ложится коробкой под ёлку (4 размера коробок). Всё, что дешевле FLOOR[0], вешается на ёлку шарами.
-var LIFE=0,MAXG=36,CX=270,GY=552,FLOOR=[100,500,2000,10000,20000];
+// FLOOR: цена одного подарка в монетах, с которой он ложится коробкой под ёлку (4 размера коробок + пятая по центру). Всё, что дешевле FLOOR[0], вешается на ёлку шарами.
+var LIFE=0,MAXG=36,CX=270,GY=552,FLOOR=[100,500,2000,10000];
 // ---- ёлка рисуется один раз ----
 // ---- ёлка: готовая картинка в полном разрешении, webp без потерь (внутри страницы, без внешних файлов), рисуется один раз ----
 // IMG: где лежит картинка в координатах 540x600. HW: полуширина ёлки по картинке через каждые 6px сверху вниз.
@@ -179,8 +179,8 @@ function addGift(d,n){
   items.push(it);byKey[key]=it;badge(it);burst(it);arm(it);wake();
 }
 // ---- подарки от FLOOR[0] монет: 4 коробки разного размера под ёлкой ----
-// размер коробки зависит от цены одного подарка: 100+, 500+, 2000+, 10000+, 20000+ монет (последняя, самая высокая, стоит по центру). На каждый размер одно место; новый подарок того же размера подпрыгивает и прибавляет счётчик.
-var FW=[58,72,88,106,64],FH=[58,68,80,94,104],FCX=[205,346,438,110,272],floors=[null,null,null,null,null];
+// размер коробки зависит от цены одного подарка: 100+, 500+, 2000+, 10000+ монет. На каждый размер одно место; всего 5 мест, любой подарок от 100 монет (до 50 000 и больше) берёт своё место по цене, а если оно занято, любое свободное. У каждого места свой цвет и размер, поэтому одинаковых коробок нет. Тот же подарок подпрыгивает и прибавляет счётчик; если заняты все 5, заменяется самая старая.
+var FW=[58,72,88,106,64],FH=[58,68,80,94,72],FCX=[205,346,438,110,272],floors=[null,null,null,null,null];
 function boxSvg(k,w,h){
   var bw=Math.round(w*.34),tot=h+bw,s=el('svg',{width:w+6,height:tot+4,viewBox:'-3 -2 '+(w+6)+' '+(tot+4)}),lid=Math.round(h*.22),y0=bw;
   var C=[{b:'#3f8fd6',l:'#2f78b8',r:'#ff9f1c'},{b:'#dc2f33',l:'#b9262a',r:'#6fd1cb'},{b:'#f4b83a',l:'#d99a1f',r:'#e03131'},{b:'#8e48c9',l:'#7336a8',r:'#ffd23f'},{b:'#f6f1e7',l:'#ddd3bf',r:'#e0a526'}][k];
@@ -201,16 +201,23 @@ function boxSvg(k,w,h){
   return s;
 }
 function nick(d){return String(d.name||'').slice(0,40);} // ник дарителя под коробкой (только текстом)
+var gseq=0;
 function addFloor(d,n,coins){
   var k=0;for(var i=0;i<FLOOR.length;i++)if(coins>=FLOOR[i])k=i;
-  var w=FW[k],h=FH[k],tot=h+Math.round(w*.34),f=floors[k];
-  if(f){f.nk.textContent=nick(d);f.count+=n;f.ic.textContent='';icon(f.ic,d);var c=f.cn;c.textContent='x'+f.count;c.style.display='block';c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');f.box.classList.remove('in','hop');void f.box.offsetWidth;f.box.classList.add('hop');wake();return;}
-  var box=div('fb in',floorL);box.style.cssText='left:'+(FCX[k]-w/2-3)+'px;top:'+(GY-tot-2)+'px;width:'+(w+6)+'px;height:'+(tot+4)+'px';
-  box.appendChild(boxSvg(k,w,h));
+  var gk=String(d.gift||d.emoji||''),s=-1,j;
+  for(j=0;j<5;j++)if(floors[j]&&floors[j].gk===gk&&floors[j].k===k){s=j;break;} // тот же подарок: прибавляем счётчик
+  if(s<0&&!floors[k])s=k; // своё место по цене
+  if(s<0)for(j=0;j<5;j++)if(!floors[j]){s=j;break;} // любое свободное из 5
+  if(s<0){s=0;for(j=1;j<5;j++)if(floors[j].seq<floors[s].seq)s=j;} // все заняты: заменяем самую старую
+  if(floors[s]&&(floors[s].gk!==gk||floors[s].k!==k)){floors[s].box.remove();floors[s]=null;}
+  var w=FW[s],h=FH[s],tot=h+Math.round(w*.34),f=floors[s];
+  if(f){f.seq=++gseq;f.nk.textContent=nick(d);f.count+=n;f.ic.textContent='';icon(f.ic,d);var c=f.cn;c.textContent='x'+f.count;c.style.display='block';c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');f.box.classList.remove('in','hop');void f.box.offsetWidth;f.box.classList.add('hop');wake();return;}
+  var box=div('fb in',floorL);box.style.cssText='left:'+(FCX[s]-w/2-3)+'px;top:'+(GY-tot-2)+'px;width:'+(w+6)+'px;height:'+(tot+4)+'px';
+  box.appendChild(boxSvg(s,w,h));
   var fs=Math.round(w*.4),ic=div('fi',box);ic.style.cssText='width:'+fs+'px;height:'+fs+'px;left:'+Math.round((w+6-fs)/2)+'px;top:'+(tot-fs-6)+'px;font-size:'+Math.round(fs*.62)+'px';icon(ic,d);
-  var nk=div('fn',box);nk.textContent=nick(d);nk.style.top=(tot-fs-6-25-(k===4?24:0))+'px';if(k===4)nk.style.maxWidth=(w+10)+'px'; // у центральной коробки ник выше, чтобы не сталкиваться с соседними // ник над круглой иконкой подарка
+  var nk=div('fn',box);nk.textContent=nick(d);nk.style.top=(tot-fs-6-25-(s===4?24:0))+'px';if(s===4)nk.style.maxWidth=(w+10)+'px'; // у центральной коробки ник выше, чтобы не сталкиваться с соседними // ник над круглой иконкой подарка
   var cn=div('cn',box);cn.style.cssText='right:-6px;top:'+Math.round(w*.34*.5)+'px;display:none';
-  f={box:box,ic:ic,cn:cn,nk:nk,count:n};floors[k]=f;
+  f={box:box,ic:ic,cn:cn,nk:nk,count:n,gk:gk,k:k,seq:++gseq};floors[s]=f;
   if(n>1){cn.textContent='x'+n;cn.style.display='block';}
   wake();
 }
@@ -244,7 +251,7 @@ function connect(){
 }
 document.addEventListener('visibilitychange',function(){sc.classList.toggle('paused',document.hidden);});
 if(Q.has('demo')){setTimeout(function(){
-  [['🌹',5],['🍩',30],['❤️',1],['🌹',5],['🎁',500],['⭐',10],['🍭',99],['🧸',2000],['💎',10000],['🦁',29999],['🌸',20],['🍓',1],['🍩',30],['🍰',100]].forEach(function(e,k){setTimeout(function(){addGift({emoji:e[0],gift:e[0],diamonds:e[1],name:['Анна','vova_live','Мария','top_fan_2026'][k%4]},1);},k*350);});
+  [['🌹',5],['🍩',30],['❤️',1],['🌹',5],['🎁',500],['⭐',10],['🍭',99],['🧸',2000],['💎',10000],['🌸',20],['🍓',1],['🍩',30],['🍰',100],['🌟',250]].forEach(function(e,k){setTimeout(function(){addGift({emoji:e[0],gift:e[0],diamonds:e[1],name:['Анна','vova_live','Мария','top_fan_2026'][k%4]},1);},k*350);});
 },400);}
 else connect();
 </script></body></html>
