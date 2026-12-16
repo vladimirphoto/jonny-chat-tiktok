@@ -41,6 +41,7 @@ function offline(){if(REMOTE&&!ncT)ncT=setTimeout(function(){nc.style.display='b
 function online(){clearTimeout(ncT);ncT=null;nc.style.display='none';}
 var BASE='',S={},V={},tracking=false,lastFrame=0,STALE_MS=800;
 var T=null,VRMLIB=null,GLTFLoader=null,renderer=null,scene=null,camera=null,vrm=null,libsP=null,loadedKey='',gen=0,frame={cx:0,cy:1.2,d:2,fov:30};
+var breathNode=null,breathRest=null,BREATH_SCALE=0.04,BREATH_LIFT=0.010,BREATH_SEC=4.2;
 var arms=null,nextBlink=0,blinkT=-1,clockT=0,nextT=0,FRAME_MS=1000/30;
 function live(){return tracking&&Date.now()-lastFrame<STALE_MS;}
 function cl(v,a,b){return Math.max(a,Math.min(b,v));}
@@ -125,6 +126,15 @@ function detectAxes(){
 var SP=0,spT=0,spCur=0;
 function mouth(dt){var t=(S.speech&&Date.now()-spT<400)?SP:0;spCur+=(t-spCur)*(1-Math.exp(-dt/(t>spCur?0.03:0.08)));return spCur<0.02?0:spCur;} // рот по озвучке чата: быстро открывается, плавно закрывается
 function setExp(n,v){var m=vrm&&vrm.expressionManager;if(m&&m.getExpression(n))m.setValue(n,v);}
+// дыхание: у модели EchoGirl есть служебная кость 'breath' в центре груди (не humanoid). Масштабируем только её, голова и руки не растут.
+function breathe(now){
+  if(breathNode===null){breathNode=vrm.scene.getObjectByName('breath')||false;if(breathNode)breathRest=breathNode.position.clone();}
+  if(!breathNode)return;
+  var b=(1-Math.cos(now/1000*Math.PI*2/BREATH_SEC))/2; // 0..1: вдох и выдох
+  var k=1+BREATH_SCALE*b;
+  breathNode.scale.set(k,k,1);
+  breathNode.position.set(breathRest.x,breathRest.y+BREATH_LIFT*b,breathRest.z);
+}
 function drive(dt,now){
   if(!vrm)return;
   var sign=S.mirror?-1:1,r=Math.PI/180;
@@ -149,6 +159,7 @@ function drive(dt,now){
     if(now>nextBlink&&blinkT<0){blinkT=0;}
     if(blinkT>=0){blinkT+=dt;var ph=blinkT/0.18;setExp('blink',ph<1?Math.sin(ph*Math.PI):0);if(ph>=1){blinkT=-1;nextBlink=now+2500+Math.random()*3500;setExp('blink',0);}}
   }
+  breathe(now);
   if(S.speech){var m=mouth(dt);setExp('aa',m*0.9);setExp('oh',0.25*m*Math.abs(Math.sin(now*0.011)));setExp('ih',0.15*m*Math.abs(Math.sin(now*0.017+1)));} // рот по озвучке чата вместо камеры
   vrm.update(dt);
 }
@@ -185,7 +196,7 @@ function loadModel(){
     dispose();
     try{VRMLIB.VRMUtils.rotateVRM0(m);}catch(_){} // VRM 0.x смотрят в другую сторону: разворачиваем
     m.scene.traverse(function(o){o.frustumCulled=false;});
-    vrm=m;loadedKey=key;scene.add(m.scene);poseArms();detectAxes();vrm.update(0);frameModel();nextBlink=0;layout();say('');
+    vrm=m;loadedKey=key;breathNode=null;breathRest=null;scene.add(m.scene);poseArms();detectAxes();vrm.update(0);frameModel();nextBlink=0;layout();say('');
   }).catch(function(e){
     dispose();loadedKey='';
     say('Не удалось загрузить 3D-аватар. Откройте вкладку «Аватар» в ЭхоЧат, режим 3D, и проверьте компоненты и модель.');
