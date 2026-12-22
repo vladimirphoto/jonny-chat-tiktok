@@ -17,12 +17,13 @@ function draw(){
   [[s.title,'tt',s.name],[s.prog,'mm',f],[s.time,'tm',s.days?'Осталось '+(left>48?Math.ceil(left/24)+' дн.':left+' ч.'):'']].forEach(function(a){
     if(a[0]==='no'||!a[2])return;var d=document.createElement('div');d.className=a[1];d.textContent=a[2];$(a[0]).appendChild(d)});
   var W=v?200:440,H=v?Math.max(150,s.height*3):s.height,b=$('bar').style,F=$('fill').style;
-  $('mid').className=v?'v':'';b.width=W+'px';b.minHeight=H+'px';b.borderRadius=s.radius+'px';b.border=s.border+'px solid '+s.borderColor;
+  $('mid').className=v?'v':'';b.width=W+'px';b.height=H+'px';b.borderRadius=s.radius+'px';b.border=s.border+'px solid '+s.borderColor;
   b.background='linear-gradient('+s.angle+'deg,'+s.bg+','+s.bg2+')';F.background='linear-gradient('+s.angle+'deg,'+s.fill+','+s.fill2+')';
-  F.width=v?'100%':p+'%';F.height=v?p+'%':'100%';
+  var turn=$('fill').dataset.d!==s.dir;if(turn){$('fill').dataset.d=s.dir;F.transition='none'}
+  F.width=v?'100%':p+'%';F.height=v?p+'%':'100%';if(turn){$('fill').offsetWidth;F.transition=''}
   $('lim').style.display=s.limits?'flex':'none';$('max').textContent=T;
   $('g').style.background=s.back?s.backColor:'none';
-  var g=$('g');g.style.transform='scale('+Math.min(1,innerWidth/(g.offsetWidth+8),innerHeight/(g.offsetHeight+8))+')';
+  var g=$('g');if(innerWidth&&innerHeight)g.style.transform='scale('+Math.min(1,innerWidth/(g.offsetWidth+8),innerHeight/(g.offsetHeight+8))+')';
 }
 addEventListener('message',function(e){if(e.source===parent&&e.data&&e.data.fund){st=e.data.fund;st.preview=true;draw()}});
 var Q=new URLSearchParams(location.search),local=/^(127\.0\.0\.1|localhost)$/.test(location.hostname);
@@ -33,5 +34,5 @@ function connect(){
   es.onopen=function(){ok=true};es.onerror=function(){es.close();if(!ok)i++;setTimeout(connect,ok?2000:300)};
 }
 if(Q.get('preview')){}else if(local)bind(new EventSource('/events'));else connect();
-setInterval(draw,60000);
+addEventListener('resize',draw);setInterval(draw,60000);
 </script></body></html>
