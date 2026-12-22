@@ -1,29 +1,31 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Король стрима</title>
 <style>
 html,body{margin:0;background:transparent;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;height:100%}
-#box{position:fixed;left:50%;top:50%;width:320px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;text-align:center;transform:translate(-50%,-50%)}
-#title{max-width:100%;font-family:"Segoe Print","Segoe UI",Arial,sans-serif;font-size:30px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#ff8a2a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
-#pic{position:relative;width:170px;height:170px;display:grid;place-items:center;animation:float 3s ease-in-out infinite}
-#pic img,#pic svg{grid-area:1/1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+#box{position:fixed;left:50%;top:50%;width:320px;display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;text-align:center;transform:translate(-50%,-50%)}
+#head{max-width:100%;display:flex;align-items:center;gap:8px;padding:8px 18px;box-sizing:border-box;border-radius:999px;background:linear-gradient(90deg,#8b5cf6,#ec4899);font-size:17px;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+#head svg{flex:none;width:22px;height:22px}
+#title{min-width:0;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pic{width:188px;height:188px;display:grid;place-items:center;animation:float 3s ease-in-out infinite}
+#pic img,#pic svg{grid-area:1/1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
 #pic img[hidden],#pic svg[hidden]{display:none}
-#nick{max-width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font-size:30px;font-weight:800;line-height:1.3}
-#nick span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#nick b{flex:none;font-weight:400;color:#ffd54a}
-#coins{font-size:26px;font-weight:800;line-height:1.2;text-transform:uppercase;letter-spacing:1px}
-.sh #title,.sh #nick,.sh #coins{text-shadow:0 0 3px rgba(0,0,0,.95),0 1px 4px rgba(0,0,0,.9),0 2px 8px rgba(0,0,0,.8)}
+#nick{width:100%;font-size:34px;font-weight:800;line-height:46px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#coins{display:flex;align-items:center;gap:8px;padding:4px 18px;border:2px solid #f5b301;border-radius:999px;background:rgba(0,0,0,.6);color:#ffd978;font-size:26px;font-weight:800;line-height:34px;white-space:nowrap}
+#coins i{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#f5b301 70%);box-shadow:0 0 0 2px #b97a00 inset}
+.sh #nick{text-shadow:0 0 3px rgba(0,0,0,.95),0 1px 4px rgba(0,0,0,.9),0 2px 8px rgba(0,0,0,.8)}
 @keyframes float{50%{transform:translateY(-8px)}}
 @keyframes pop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:none}}
 #box.new #pic img,#box.new #pic svg{animation:pop .7s cubic-bezier(.2,1.3,.4,1)}
 #box.new #nick,#box.new #coins{animation:pop .7s .1s both}
 </style></head><body class="sh">
 <div id="nc" style="display:none;position:fixed;left:10px;top:10px;z-index:9999;background:rgba(0,0,0,.65);color:#fff;font:600 13px/1.3 'Segoe UI',Arial,sans-serif;padding:7px 12px;border-radius:999px">Нет связи с приложением ЭхоЧат — запустите его на этом компьютере</div>
-<div id="box"><div id="title"></div><div id="pic"><img id="img" alt="" referrerpolicy="no-referrer" hidden><svg id="crown" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 20l13 12 11-19 11 19 13-12-5 28H13z" fill="#ffc933" stroke="#b97a00" stroke-width="2" stroke-linejoin="round"/><rect x="13" y="50" width="38" height="6" rx="2" fill="#ff8a2a"/></svg></div><div id="nick"><b>★</b><span></span><b>★</b></div><div id="coins"></div></div>
+<div id="box"><div id="head"><svg viewBox="0 0 24 24" fill="#ffd54a" aria-hidden="true"><path d="M3 7l5 4 4-7 4 7 5-4-2 11H5z"/><rect x="5" y="19.5" width="14" height="2" rx="1"/></svg><span id="title"></span></div><div id="pic"><img id="img" alt="" referrerpolicy="no-referrer" hidden><svg id="crown" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 20l13 12 11-19 11 19 13-12-5 28H13z" fill="#ffc933" stroke="#b97a00" stroke-width="2" stroke-linejoin="round"/><rect x="13" y="50" width="38" height="6" rx="2" fill="#ff8a2a"/></svg></div><div id="nick"></div><div id="coins"><i></i><span></span></div></div>
 <script>
 var S={title:'Король стрима',showTitle:true,showCoins:true,shadow:true},PK=1,KING=null,SHOWN='';
 var box=document.getElementById('box'),img=document.getElementById('img'),crown=document.getElementById('crown');
-function word(n){var a=n%10,b=n%100;return a===1&&b!==11?'монета':a>=2&&a<=4&&(b<12||b>14)?'монеты':'монет';}
+// длинный заголовок или ник уменьшается, пока не поместится; многоточие — только если не помогло
+function fit(id,max,min){var e=document.getElementById(id),s=max;e.style.fontSize=s+'px';while(e.scrollWidth>e.clientWidth&&s>min)e.style.fontSize=(--s)+'px';}
 function scale(){
-  var k=Math.max(.2,Math.min(window.innerWidth/340,window.innerHeight/350));
+  var k=Math.max(.2,Math.min(window.innerWidth/340,window.innerHeight/370));
   if(window.parent!==window)k=Math.min(k,PK);
   box.style.transform='translate(-50%,-50%) scale('+k+')';
 }
@@ -31,11 +33,13 @@ function fallback(){img.hidden=true;crown.removeAttribute('hidden');}
 img.onerror=fallback;
 function render(){
   document.body.className=S.shadow?'sh':'';
-  var t=document.getElementById('title');t.textContent=S.title||'';t.style.display=S.showTitle&&S.title?'':'none';
+  document.getElementById('title').textContent=S.title||'';
+  document.getElementById('head').style.display=S.showTitle&&S.title?'':'none';
   var k=KING,url=k&&/^https?:\/\//.test(k.image||'')?k.image:'';
-  document.querySelector('#nick span').textContent=k?k.name||'Гость':'Стань королём';
+  document.getElementById('nick').textContent=k?k.name||'Гость':'Стань королём';
   var c=document.getElementById('coins');
-  c.textContent=k?k.coins+' '+word(k.coins):'от 1 монеты';c.style.display=S.showCoins?'':'none';
+  c.lastChild.textContent=k?String(k.coins).replace(/\B(?=(\d{3})+$)/g,' '):'от 1 монеты';c.style.display=S.showCoins?'':'none';
+  fit('title',17,11);fit('nick',34,17);
   if(url){if(img.getAttribute('src')!==url)img.src=url;img.hidden=false;crown.setAttribute('hidden','');}else fallback();
   var key=k?[k.name,k.coins,k.gift].join('|'):'';
   if(key&&key!==SHOWN){box.classList.remove('new');void box.offsetWidth;box.classList.add('new');}
