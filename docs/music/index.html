@@ -16,11 +16,13 @@ function apply() {
     if (st.paused) player.cueVideoById(st.id); else player.loadVideoById(st.id);
   } else if (st.id) { if (st.paused) player.pauseVideo(); else player.playVideo(); }
 }
-// раз в секунду: лимит длины считает только время игры (пауза не в счёт), а незапустившийся ролик пропускается
+// раз в секунду: лимит длины считает только время игры (пауза не в счёт), а незапустившийся ролик пропускается.
+// Ждём долго: пока идёт реклама YouTube, плеер считает ролик незапустившимся, а нажать «Пропустить рекламу» на стриме некому.
+// Удалённые и закрытые для встраивания ролики пропускаются сразу через onError
 setInterval(function () {
   if (!ready || !st || !st.id || st.paused) return;
   if (player.getPlayerState() === 1) { started = true; if (++played >= st.max) done(); }
-  else if (!started && ++waited >= 25) done();
+  else if (!started && ++waited >= 300) done();
 }, 1000);
 function onYouTubeIframeAPIReady() {
   player = new YT.Player('p', { width: '100%', height: '100%', playerVars: { autoplay: 1, controls: 0, rel: 0 }, events: {
