@@ -1,7 +1,7 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Донаты</title>
 <style>
 html,body{margin:0;background:transparent;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;height:100%}
-#stage{position:fixed;inset:0;display:flex;padding:18px;box-sizing:border-box}
+#stage{position:fixed;inset:0;display:flex;padding:28px 40px 64px;box-sizing:border-box}
 #stage.l{justify-content:flex-start}#stage.c{justify-content:center}#stage.r{justify-content:flex-end}
 #stage.t{align-items:flex-start}#stage.m{align-items:center}#stage.b{align-items:flex-end}
 .cw{position:relative}
@@ -109,8 +109,8 @@ function apply(){
   var c=stage.firstChild;
   if(c&&c.style){
     var z=zoomOf();
-    // только в предпросмотре: карточка (особенно «картинка сверху») подгоняется под рамку, чтобы не выходить за поля
-    if(PREVIEW){c.style.zoom=1;var h=c.offsetHeight||1,w=c.offsetWidth||1,fit=Math.min((window.innerHeight-16)/h,(window.innerWidth-16)/w);if(fit>0&&fit<z)z=fit;}
+    // поля оставлены под тень: без них она обрезается краем окна; на стриме в маленьком окне уменьшаем не больше чем до половины
+    c.style.zoom=1;var h=c.offsetHeight||1,w=c.offsetWidth||1,fit=Math.min((window.innerHeight-(PREVIEW?96:92))/h,(window.innerWidth-(PREVIEW?96:80))/w);if(!PREVIEW)fit=Math.max(.5,fit);if(fit>0&&fit<z)z=fit;
     c.style.zoom=z;
   }
 }
